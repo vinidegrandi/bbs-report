@@ -1,0 +1,51 @@
+"""Once-a-day read of BBS-Simulator news for a personal report. No bot-check workarounds."""
+import json, os, sys, datetime as dt
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+BASE = os.environ.get("BBS_BASE", "https://bbs-simulator.com").rstrip("/")
+OUT = Path("data"); OUT.mkdir(exist_ok=True)
+MAX_ITEMS = 8
+
+def load(page, url):
+    r = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    try:
+        page.wait_for_load_state("networkidle", timeout=20000)
+    except Exception:
+        pass
+    page.wait_for_timeout(3000)
+    return r.status if r else None
+
+def main():
+    result = {"fetched_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+              "ok": False, "pages": [], "items": []}
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(locale="en-US", viewport={"width": 1280, "height": 2000})
+        links = []
+        for path in ("/", "/news"):
+            try:
+                status = load(page, BASE + path)
+                text = page.inner_text("body")
+                result["pages"].append({"url": BASE + path, "status": status, "text": text[:20000]})
+                page.screenshot(path=str(OUT / f"page{len(result['pages'])}.png"))
+                for href in page.eval_on_selector_all("a[href*='news/details']", "a => a.map(x => x.href)"):
+                    if href not in links:
+                        links.append(href)
+            except Exception as e:
+                result["pages"].append({"url": BASE + path, "error": str(e)[:300]})
+        for url in links[:MAX_ITEMS]:
+            try:
+                status = load(page, url)
+                result["items"].append({"url": url, "status": status, "text": page.inner_text("body")[:15000]})
+            except Exception as e:
+                result["items"].append({"url": url, "error": str(e)[:300]})
+        browser.close()
+    result["ok"] = any(pg.get("status") == 200 and len(pg.get("text", "")) > 200 for pg in result["pages"])
+    (OUT / "latest.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("ok:", result["ok"], "| pages:", [(pg.get("status"), len(pg.get("text", ""))) for pg in result["pages"]],
+          "| news items:", len(result["items"]))
+    return 0 if result["ok"] else 1
+
+if __name__ == "__main__":
+    sys.exit(main())
