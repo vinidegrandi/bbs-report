@@ -1,7 +1,23 @@
 {
  "calls": [
   {
-   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MGT304KREP&gtm=45je6ca0h2v9118994899za20oxf1&_p=1797198508887&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAI&cid=1675120560.1797198509&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=3&sr=1280x2000&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938469~120213116~120385423~124706729~124706737&sid=1797198509&sct=1&seg=0&dl=https%3A%2F%2Fbbs-simulator.com%2F&dt=BBS-Simulator&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=715",
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MGT304KREP&gtm=45je6c91v9118994899za20oxf1&_p=1797198624528&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAI&cid=1542301833.1797198625&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=5&sr=1280x2000&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~124706729~124706737&sid=1797198624&sct=1&seg=0&dl=https%3A%2F%2Fbbs-simulator.com%2F&dt=BBS-Simulator&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=851",
+   "method": "POST"
+  },
+  {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxXxA8iKq9Uuwd4iK2bFZcgvb8bxg18bgUa4__cFHGd2SjfFa3UqEpkKs6hi75VgRtooI9p5u2r3HmeR8u2hY_Kri_Px3YC52DZXI3WeszffBdcOsuhmLVdml4YrOJVGcOd3H0tajQ==",
+   "method": "POST"
+  },
+  {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxXxA8iKq9Uuwd4iK2bFZcgvb8bxg18bgUa4__cFHGd2SjfFa3UqEpkKs6hi75VgRtooI9p5u2r3HmeR8u2hY_Kri_Px3YC52DZXI3WeszffBdcOsuhmLVdml4YrOJVGcOd3H0tajQ==",
+   "method": "POST"
+  },
+  {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxXxA8iKq9Uuwd4iK2bFZcgvb8bxg18bgUa4__cFHGd2SjfFa3UqEpkKs6hi75VgRtooI9p5u2r3HmeR8u2hY_Kri_Px3YC52DZXI3WeszffBdcOsuhmLVdml4YrOJVGcOd3H0tajQ==",
+   "method": "POST"
+  },
+  {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWsvKWRSYPGWFgqYDBur4PN4X9e62hMQneB1uR7gaQPQJUcRtQtkm1BTMnGgY8t4KqS_XzvvMcYqFXre8CammRBW6884wd4FYpiqloWcg0SKElfAtM1x1BYc5c13xr_fjIjnYi63g==",
    "method": "POST"
   },
   {
@@ -9,25 +25,49 @@
    "method": "POST"
   },
   {
-   "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261210&st=env&sjk=6567891884214766",
+   "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261210&st=env&sjk=6453537525899295",
    "method": "GET",
    "post": "",
    "body": {
-    "sodar_query_id": "rRIfa72OF-LDjbYP8ur_4AI",
+    "sodar_query_id": "IRMfa_XiHbSckPIPpLa8wA0",
     "injector_basename": "sodar2",
-    "bg_hash_basename": "yZ0Z_j-ix9FQla7E-qwkpypJAqk7VG-l0tHreVq6bHI",
-    "bg_binary": "StPJ6wA1EsraZymnwWUSDlSb5jrfuCGU3p4Q1KsGjdjd0UDPmVAea4jsVxDgiP+CopGZvHlrRRrmLCv5P6qecDwvmI0pLZRYYsCpA2BmebD7qrY1nc8ObO+R",
+    "bg_hash_basename": "sN_1sgh4cM0AeAIPmX4hm9W2Az5UXR-OelvmUNfaKwE",
+    "bg_binary": "utP7HyuW1tWTgd9u+CPys1NWhH8kqY61Q2KrcH2+aPvkoE546p6rDeheCy5hjDyt0uvA/buBOOOV4lvdpHTUH2RVhVLMkdXLvMX/pWy+RjThtP2V6GqlRZLt",
     "rc_enable": "y",
     "bg_snapshot_delay_ms": "500",
     "is_gen_204": "0"
    }
   },
   {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxXxA8iKq9Uuwd4iK2bFZcgvb8bxg18bgUa4__cFHGd2SjfFa3UqEpkKs6hi75VgRtooI9p5u2r3HmeR8u2hY_Kri_Px3YC52DZXI3WeszffBdcOsuhmLVdml4YrOJVGcOd3H0tajQ==",
+   "method": "POST"
+  },
+  {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxXxA8iKq9Uuwd4iK2bFZcgvb8bxg18bgUa4__cFHGd2SjfFa3UqEpkKs6hi75VgRtooI9p5u2r3HmeR8u2hY_Kri_Px3YC52DZXI3WeszffBdcOsuhmLVdml4YrOJVGcOd3H0tajQ==",
+   "method": "POST"
+  },
+  {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxXxA8iKq9Uuwd4iK2bFZcgvb8bxg18bgUa4__cFHGd2SjfFa3UqEpkKs6hi75VgRtooI9p5u2r3HmeR8u2hY_Kri_Px3YC52DZXI3WeszffBdcOsuhmLVdml4YrOJVGcOd3H0tajQ==",
+   "method": "POST"
+  },
+  {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxXxA8iKq9Uuwd4iK2bFZcgvb8bxg18bgUa4__cFHGd2SjfFa3UqEpkKs6hi75VgRtooI9p5u2r3HmeR8u2hY_Kri_Px3YC52DZXI3WeszffBdcOsuhmLVdml4YrOJVGcOd3H0tajQ==",
+   "method": "POST"
+  },
+  {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxUY9LgZZjACjp4s6ZDJ6dB6exfVNAu9mmthvnorf0qyp-Afi1Um8kzlO_A21wVUWnGb0z3DLjepKIZ6_HVUB6yWwgHJQAPFndmMVBaj_NCDMHfsaCTKvW2eqeOedy8w7XUGi54oeA==",
+   "method": "POST"
+  },
+  {
+   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxXxA8iKq9Uuwd4iK2bFZcgvb8bxg18bgUa4__cFHGd2SjfFa3UqEpkKs6hi75VgRtooI9p5u2r3HmeR8u2hY_Kri_Px3YC52DZXI3WeszffBdcOsuhmLVdml4YrOJVGcOd3H0tajQ==",
+   "method": "POST"
+  },
+  {
    "url": "https://api.bbs-simulator.com/fetch",
    "method": "POST",
-   "post": "{\"string\":\"99c8dc885af34412a8967319210b565db10a76c90a6746628576e8ca1d485deaf5e7bd54fdfd4d35b7afb930f941c3823c3d590312144e458c03ab36e0ed9822\",\"parsed\":\"aa_\\\\`ZZ[XVWTWTQSRRMQOKLMJKHGDBFAD@???<99;:8\",\"de",
+   "post": "{\"string\":\"fc8b9a88615b43419ed8c83d34a36e96597f2e97712f43f8b4ea798eef150d79765c0d13aab24d93acd947ca6c6b9c65e62fb1e1eb1a4a9c9799729c6016e94c\",\"parsed\":\"d`^\\\\\\\\^\\\\ZZVYYWWVQSNQPPMKKGFFGCDDB?@>>??:<;75454",
    "body": {
-    "code": "2KI4WKRSLNNFTMMKUM42FOK2Y7KI4WKRSLNNFTMMKUM42FOK2Y4KI4WKRSLNNFTMMKUM42FOK2Y7KI4WKRSLNNFTMMKUM42FOK2Y6KI4WKRSLNNFTMMKUM42",
+    "code": "8O5BWYRCUMJEDOMTGO54EK3CI8O5BWYRCUMJEDOMTGO54EK3CI3O5BWYRCUMJEDOMTGO54EK3CI4O5BWYRCUMJEDOMTGO54EK3CI8O5BWYRCUMJEDOMTGO54",
     "maintenance": {
      "value": false,
      "message": "Site is under maintenance for v3.6.0, please try after 2-10 minutes"
@@ -36,7 +76,31 @@
   },
   {
    "url": "https://api.bbs-simulator.com/home",
-   "method": "POST"
+   "method": "POST",
+   "post": "{\"token\":\"8O5BWYRCUMJEDOMTGO54EK3CI8O5BWYRCUMJEDOMTGO54EK3CI3O5BWYRCUMJEDOMTGO54EK3CI4O5BWYRCUMJEDOMTGO54EK3CI8O5BWYRCUMJEDOMTGO54EK3CI0JF\"}",
+   "body": {
+    "data": [
+     11,
+     {
+      "title": "Accessories",
+      "text": "Accessory information",
+      "type": "danger",
+      "link": "/accessories",
+      "image": {
+       "image": "https://bucket.bbs-simulator.com/accessory/home_6-789f5e3d-40aa-4507-bdf4-b79d86a8902d.png"
+      }
+     },
+     {
+      "title": "Artwork",
+      "text": "Organized artwork in zip files",
+      "type": "success",
+      "link": "/artwork",
+      "image": {
+       "image": "https://bucket.bbs-simulator.com/news/10134-cf71e9d3-5164-4bbc-8418-179da928633f.png"
+      }
+     }
+    ]
+   }
   },
   {
    "url": "https://bbs-simulator.com/cdn-cgi/rum?",
@@ -45,9 +109,9 @@
   {
    "url": "https://api.bbs-simulator.com/fetch",
    "method": "POST",
-   "post": "{\"string\":\"b4715b86f83d4ee2822b7f648f1dc1e9c045d67fafca4f119f0b8b7d6604894cf4c42351f0d2423bb1bfd911a09de061a123fa1bc66f455ca25688786c557108\",\"parsed\":\"`_b__^Z]\\\\YWXUUVPTPMQPKJKIKGIFCBADA=??:>888:634\",",
+   "post": "{\"string\":\"0a6e9e0a35b44906af55e4e04ee041cd971984ad8e7c40c29a70adc1bf0222becaaba11764f44d7882a20b1f9aa2c0f4c6334572bdb24f1485007b0a0ea53769\",\"parsed\":\"_ba\\\\\\\\Z^\\\\[ZYVVRTTQPMLNLJMHJGDCCAEB>>A;:;=978583",
    "body": {
-    "code": "3MRUTKTLZJI3VMUCUJR2EG3CV0MRUTKTLZJI3VMUCUJR2EG3CV8MRUTKTLZJI3VMUCUJR2EG3CV0MRUTKTLZJI3VMUCUJR2EG3CV4MRUTKTLZJI3VMUCUJR2",
+    "code": "6NR3ESM2GHF3VIL2WONEEKV2P1NR3ESM2GHF3VIL2WONEEKV2P3NR3ESM2GHF3VIL2WONEEKV2P5NR3ESM2GHF3VIL2WONEEKV2P8NR3ESM2GHF3VIL2WONE",
     "maintenance": {
      "value": false,
      "message": "Site is under maintenance for v3.6.0, please try after 2-10 minutes"
@@ -57,7 +121,7 @@
   {
    "url": "https://api.bbs-simulator.com/senkaimon/list",
    "method": "POST",
-   "post": "{\"token\":\"3MRUTKTLZJI3VMUCUJR2EG3CV0MRUTKTLZJI3VMUCUJR2EG3CV8MRUTKTLZJI3VMUCUJR2EG3CV0MRUTKTLZJI3VMUCUJR2EG3CV4MRUTKTLZJI3VMUCUJR2EG3CV1KQ\"}",
+   "post": "{\"token\":\"6NR3ESM2GHF3VIL2WONEEKV2P1NR3ESM2GHF3VIL2WONEEKV2P3NR3ESM2GHF3VIL2WONEEKV2P5NR3ESM2GHF3VIL2WONEEKV2P8NR3ESM2GHF3VIL2WONEEKV2P6GB\"}",
    "body": {
     "data": {
      "Quests": [
@@ -105,11 +169,114 @@
   {
    "url": "https://pagead2.googlesyndication.com/pagead/ping?e=1",
    "method": "POST"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/ping?e=1",
+   "method": "POST"
+  },
+  {
+   "url": "https://api.bbs-simulator.com/fetch",
+   "method": "POST",
+   "post": "{\"string\":\"55f9bedafb2b425d9f31b9c6bb8e5ef2fb9a87c516d148b19f1f84dae53a209266a1e8dd1fbd4ca38d84005f29a38e88f10ec784bd5345259cedb3b0146ca7df\",\"parsed\":\"d_a_[_ZYZ[VVTSUTTSNLMMJMLIEHCBECBC>?=:<=7::853423",
+   "body": {
+    "code": "6ORVFE4LBGMZU2USDOZMWQMDG1ORVFE4LBGMZU2USDOZMWQMDG3ORVFE4LBGMZU2USDOZMWQMDG5ORVFE4LBGMZU2USDOZMWQMDG8ORVFE4LBGMZU2USDOZM",
+    "maintenance": {
+     "value": false,
+     "message": "Site is under maintenance for v3.6.0, please try after 2-10 minutes"
+    }
+   }
+  },
+  {
+   "url": "https://api.bbs-simulator.com/senkaimon/details",
+   "method": "POST",
+   "post": "{\"id\":10029,\"token\":\"6ORVFE4LBGMZU2USDOZMWQMDG1ORVFE4LBGMZU2USDOZMWQMDG3ORVFE4LBGMZU2USDOZMWQMDG5ORVFE4LBGMZU2USDOZMWQMDG8ORVFE4LBGMZU2USDOZMWQMDG6HB\"}",
+   "body": {
+    "data": {
+     "_id": "6b198201eaaffcf3b6f318d5",
+     "id": 10029,
+     "name": "Senkaimon (Soul Reaper Tower - Heart)",
+     "floors": [
+      70,
+      {
+       "title": "Soul Reaper Tower - Heart: Stage 1 ★",
+       "seal": 1,
+       "rules": [
+        2,
+        "Soul Reaper Affiliation only",
+        "Mind Attribute only"
+       ],
+       "boss": [
+        1,
+        "{…}"
+       ],
+       "mobs": [
+        6,
+        "{…}",
+        "{…}"
+       ],
+       "rewards": [
+        1,
+        "{…}"
+       ],
+       "list": {
+        "perfect": "[…]",
+        "okay": "[…]",
+        "hard": "[…]"
+       },
+       "groups": [
+        0
+       ]
+      },
+      {
+       "title": "Soul Reaper Tower - Heart: Stage 2 ★",
+       "seal": 1,
+       "rules": [
+        2,
+        "Soul Reaper Affiliation only",
+        "Mind Attribute only"
+       ],
+       "boss": [
+        1,
+        "{…}"
+       ],
+       "mobs": [
+        5,
+        "{…}",
+        "{…}"
+       ],
+       "rewards": [
+        1,
+        "{…}"
+       ],
+       "list": {
+        "perfect": "[…]",
+        "okay": "[…]",
+        "hard": "[…]"
+       },
+       "groups": [
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/ping?e=1",
+   "method": "POST"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/ping?e=1",
+   "method": "POST"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/ping?e=1",
+   "method": "POST"
   }
  ],
  "home": {
   "url": "https://bbs-simulator.com/",
-  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\nSomething bad happened. Please try again.\n\nRefresh\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \nBBS-Simulator\n(Souldex)\nAccessories\nAccessory information\nArtwork\nOrganized artwork in zip files\nBuilder\nVirtual calculation of damage\nCharacters\nCharacter informational breakdown\nEpic Raid\nEpic Raid details\nExtreme Co-op\nEx co-op wave info\nGuild Quest\nGuild quest details\nNews\nRecord of released characters\nSenkaimon\nRules and optimal units\nSimulator\nSimulations of gacha and ticket pulls\nStory\nStory details\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
   "links": [
    "/",
    "/accessories",
@@ -129,7 +296,7 @@
   ]
  },
  "list": {
-  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\n\n\n\nQuests\nMain\nExtra Floors\n\n\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 42\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nName\nNo Affiliation\nHumans\nHollows\nArrancars/Espadas\nQuincies/Stern Ritters\nCaptains/Squad Zero\nSoul Reapers\nHuman Tower (Mind)\nHuman Tower (Speed)\nHuman Tower (Power)\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nShowing 1-10 results of 42\n5\n10\n15\n20\n25\n50\n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\n\nQuests\nMain\nExtra Floors\n\n\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 42\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nName\nNo Affiliation\nHumans\nHollows\nArrancars/Espadas\nQuincies/Stern Ritters\nCaptains/Squad Zero\nSoul Reapers\nHuman Tower (Mind)\nHuman Tower (Speed)\nHuman Tower (Power)\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nShowing 1-10 results of 42\n5\n10\n15\n20\n25\n50\n\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
   "links": [
    [
     "No Affiliation",
@@ -253,5 +420,120 @@
    ]
   ]
  },
- "list_error": "Locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator(\"a[href='/senkaimon/details?id=MTAwMjk=']\").first\n    - locator resolved to <a class=\"special-link-light\" href=\"/senkaimon/details?id=MTAwMjk=\">…</a>\n  - attempting click action\n    2 × waiting for element to be visible, enab"
+ "tower": {
+  "url": "https://bbs-simulator.com/senkaimon/details?id=MTAwMjk=",
+  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nGame character replicas\nCopyright Services\nAnime merchandise\n\n\nSenkaimon (Soul Reaper Tower - Heart)\nPrevious Floor\nNext Floor\n\n\nSoul Reaper Tower - Heart: Stage 1 ★\nSoul Reaper Tower - Heart: Stage 2 ★\nSoul Reaper Tower - Heart: Stage 3 ★\nSoul Reaper Tower - Heart: Stage 4 ★\nSoul Reaper Tower - Heart: Stage 5 ★\nSoul Reaper Tower - Heart: Stage 6 ★\nSoul Reaper Tower - Heart: Stage 7 ★\nSoul Reaper Tower - Heart: Stage 8 ★\nSoul Reaper Tower - Heart: Stage 9 ★\nSoul Reaper Tower - Heart: Stage 10 ★★\nSoul Reaper Tower - Heart: Stage 11 ★\nSoul Reaper Tower - Heart: Stage 12 ★\nSoul Reaper Tower - Heart: Stage 13 ★\nSoul Reaper Tower - Heart: Stage 14 ★\nSoul Reaper Tower - Heart: Stage 15 ★★\nSoul Reaper Tower - Heart: Stage 16 ★\nSoul Reaper Tower - Heart: Stage 17 ★\nSoul Reaper Tower - Heart: Stage 18 ★\nSoul Reaper Tower - Heart: Stage 19 ★\nSoul Reaper Tower - Heart: Stage 20 ★★\nSoul Reaper Tower - Heart: Stage 21 ★\nSoul Reaper Tower - Heart: Stage 22 ★\nSoul Reaper Tower - Heart: Stage 23 ★\nSoul Reaper Tower - Heart: Stage 24 ★★\nSoul Reaper Tower - Heart: Stage 25 ★★\nSoul Reaper Tower - Heart: Stage 26 ★\nSoul Reaper Tower - Heart: Stage 27 ★\nSoul Reaper Tower - Heart: Stage 28 ★★\nSoul Reaper Tower - Heart: Stage 29 ★★\nSoul Reaper Tower - Heart: Stage 30 ★★★\nSoul Reaper Tower - Heart: Stage 31 ★\nSoul Reaper Tower - Heart: Stage 32 ★\nSoul Reaper Tower - Heart: Stage 33 ★★\nSoul Reaper Tower - Heart: Stage 34 ★★\nSoul Reaper Tower - Heart: Stage 35 ★★★\nSoul Reaper Tower - Heart: Stage 36 ★\nSoul Reaper Tower - Heart: Stage 37 ★★\nSoul Reaper Tower - Heart: Stage 38 ★★\nSoul Reaper Tower - Heart: Stage 39 ★★\nSoul Reaper Tower - Heart: Stage 40 ★★★\nSoul Reaper Tower - Heart: Stage 41 ★\nSoul Reaper Tower - Heart: Stage 42 ★★\nSoul Reaper Tower - Heart: Stage 43 ★★★\nSoul Reaper Tower - Heart: Stage 44 ★★\nSoul Reaper Tower - Heart: Stage 45 ★★\nSoul Reaper Tower - Heart: Stage 46 ★★★\nSoul Reaper Tower - Heart: Stage 47 ★★\nSoul Reaper Tower - Heart: Stage 48 ★★\nSoul Reaper Tower - Heart: Stage 49 ★★★\nSoul Reaper Tower - Heart: Stage 50 ★★★★\nSoul Reaper Tower - Heart: Stage 51 ★★\nSoul Reaper Tower - Heart: Stage 52 ★★\nSoul Reaper Tower - Heart: Stage 53 ★★★\nSoul Reaper Tower - Heart: Stage 54 ★★★\nSoul Reaper Tower - Heart: Stage 55 ★★★★\nSoul Reaper Tower - Heart: Stage 56 ★★\nSoul Reaper Tower - Heart: Stage 57 ★★★\nSoul Reaper Tower - Heart: Stage 58 ★★★\nSoul Reaper Tower - Heart: Stage 59 ★★★\nSoul Reaper Tower - Heart: Stage 60 ★★★★\nSoul Reaper Tower - Heart: Stage 61 ★★\nSoul Reaper Tower - Heart: Stage 62 ★★★\nSoul Reaper Tower - Heart: Stage 63 ★★★\nSoul Reaper Tower - Heart: Stage 64 ★★★\nSoul Reaper Tower - Heart: Stage 65 ★★★★\nSoul Reaper Tower - Heart: Stage 66 ★★\nSoul Reaper Tower - Heart: Stage 67 ★★★\nSoul Reaper Tower - Heart: Stage 68 ★★\nSoul Reaper Tower - Heart: Stage 69 ★★★\nSoul Reaper Tower - Heart: Stage 70 ★★★★\n\n\nSoul Reaper Tower - Heart: Stage 1 ★\nRules\nSoul Reaper Affiliation only\nMind Attribute only\nMission groups\n-\nRewards\n1\nBoss\n\nStaminaAttack\n\n412\n148.94K\nMobs\n\nStaminaAttack\n\n308\n29.85K\n259\n12.03K\n209\n7.58K\n259\n12.03K\n209\n7.58K\n259\n12.03K\nPerfect\nOkay\nHard\n\n\nDiscover more\nSimulation Software\nShueisha Manga\nMobile game guides\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+  "imgs": [
+   "https://bucket.bbs-simulator.com/character/0091-52612acf-bf8c-4857-8268-fdfebcff2976.png",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1024-1c11f884-b7d8-4f39-8dfb-ae021a4dd9af.png",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1023-1e0d1374-b733-4746-b7ff-26b1a22eb3a9.png",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_0022-f206e376-a0aa-4c89-a2c7-3d9a561ae0b4.png",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_0023-33179599-9a59-4a18-8cca-1c1942e35f27.png",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1021-194baefa-5ee5-47ab-91b4-33179a8c9b1e.png",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_0023-33179599-9a59-4a18-8cca-1c1942e35f27.png",
+   "https://bucket.bbs-simulator.com/character/0558-0b1ca2d8-1272-4458-ae9d-97c4fda62b4f.png",
+   "https://bucket.bbs-simulator.com/character/1927-083343db-73ba-4cf9-8e66-6b1cc904d915.png",
+   "https://bucket.bbs-simulator.com/character/1918-a13d7e58-e494-406e-bf56-04ed1a24a2bb.png",
+   "https://bucket.bbs-simulator.com/character/1672-d808dee0-d8f9-4b29-b7d2-1266b2f34958.png",
+   "https://bucket.bbs-simulator.com/character/1593-44c15fd1-6718-4f6d-b14f-749d3e83b7b1.png",
+   "https://bucket.bbs-simulator.com/character/1549-bb604ffb-ffbd-4832-a3ab-83d4defecd6e.png",
+   "https://bucket.bbs-simulator.com/character/1516-e3418c57-6fe7-4bf5-9357-9902d37f3dc8.png",
+   "https://bucket.bbs-simulator.com/character/1331-cd58aef1-c911-4847-b9c1-a3833b68c64a.png",
+   "https://bucket.bbs-simulator.com/character/1195-87a62a46-aca2-4200-ab04-87f05ec3b6bd.png",
+   "https://bucket.bbs-simulator.com/character/1190-90823511-dac1-49a6-b05f-2c1b3faa37d4.png",
+   "https://bucket.bbs-simulator.com/character/1180-769d666f-135a-4744-9176-7b7a45de780c.png",
+   "https://bucket.bbs-simulator.com/character/1090-7805e1ff-3ff3-444d-b11c-6286417f3ea8.png",
+   "https://bucket.bbs-simulator.com/character/1088-bd157a62-db54-4e2b-b3fd-063cbe3275b3.png",
+   "https://bucket.bbs-simulator.com/character/1050-a922837e-74ed-4521-93d8-0d7920d7404f.png",
+   "https://bucket.bbs-simulator.com/character/1031-2182ece9-1915-468a-89bd-33899c30b448.png",
+   "https://bucket.bbs-simulator.com/character/0936-d477f06b-e87d-49da-9863-a2ef93d23af2.png",
+   "https://bucket.bbs-simulator.com/character/0863-295ea6b6-88ce-4bd6-a064-2d90f7803120.png",
+   "https://bucket.bbs-simulator.com/character/0720-a2b0516e-3c3b-4a00-9c86-70d738cee070.png",
+   "https://bucket.bbs-simulator.com/character/0455-87f39b2f-fea1-4882-a3aa-5f19c3a1e3cc.png",
+   "https://bucket.bbs-simulator.com/character/0423-645c9a7a-6622-4518-bdf3-8a199ae1936a.png",
+   "https://bucket.bbs-simulator.com/character/0320-5d6125ab-a299-4357-8086-54c93290a200.png",
+   "https://bucket.bbs-simulator.com/character/1144-3b36a112-a50c-4340-bbe7-75ce39b3974a.png",
+   "https://bucket.bbs-simulator.com/character/0744-ac9300b2-27ed-42c4-b932-18eb711d6254.png",
+   "https://bucket.bbs-simulator.com/character/1026-6046cf4a-aa2c-4bd8-9b8b-0a05953f83a2.png",
+   "https://bucket.bbs-simulator.com/character/2053-92776ea4-af9e-413e-bc3d-3a79d48e1ba3.png",
+   "https://bucket.bbs-simulator.com/character/1656-af632361-9e21-4df8-a5d6-33183144c48d.png",
+   "https://bucket.bbs-simulator.com/character/1988-e1cec53e-3cd8-4a79-96a0-b5c72019f1d4.png",
+   "https://bucket.bbs-simulator.com/character/1986-2e658331-ffbe-4551-beed-64d09bdba565.png",
+   "https://bucket.bbs-simulator.com/character/1961-12dd70b8-a0ba-4ddd-bedf-28f9d7a0d547.png",
+   "https://bucket.bbs-simulator.com/character/1977-b77c3679-adc0-4fcd-982a-86b48b60e4e5.png",
+   "https://bucket.bbs-simulator.com/character/1948-7e748acb-305b-493d-8b35-7226903cdd48.png",
+   "https://bucket.bbs-simulator.com/character/1939-f3eb8437-74c9-465a-9118-8efb58fa527b.png",
+   "https://bucket.bbs-simulator.com/character/1937-5e691c93-285a-4ddc-b0ab-2928ae19f923.png",
+   "https://bucket.bbs-simulator.com/character/1863-6df35309-f774-4427-a04a-c2d694d0c73a.png",
+   "https://bucket.bbs-simulator.com/character/1859-b49cd5f4-0e28-416b-a626-39eccc23db74.png",
+   "https://bucket.bbs-simulator.com/character/1836-652235b0-8922-4e8b-93b0-1ac1652d5a90.png",
+   "https://bucket.bbs-simulator.com/character/1800-05b025e3-f319-4e3d-bcfc-eb4c471428af.png",
+   "https://bucket.bbs-simulator.com/character/1730-4b68abfe-cf06-4fea-9a17-9bb272cbed39.png",
+   "https://bucket.bbs-simulator.com/character/1784-d14825cb-d792-4a1c-8932-54997cd6ea7f.png",
+   "https://bucket.bbs-simulator.com/character/1767-5fa59d71-a443-412f-b9e9-8af0e23e6aec.png",
+   "https://bucket.bbs-simulator.com/character/1753-66ae829c-7e3c-435b-8742-0aef1ccb172a.png",
+   "https://bucket.bbs-simulator.com/character/1735-e26c8d4a-2189-45dc-9217-f009423531e7.png",
+   "https://bucket.bbs-simulator.com/character/1734-4ef117e3-d767-4573-be71-5dcf0ced061c.png",
+   "https://bucket.bbs-simulator.com/character/1677-fa61ceef-5ad3-4d24-a338-1f1ff273d5c7.png",
+   "https://bucket.bbs-simulator.com/character/1653-da2521a5-d572-492a-ab79-76e7fbdb81f4.png",
+   "https://bucket.bbs-simulator.com/character/1639-6570ff76-61ad-4a1b-80c4-660d348f1161.png",
+   "https://bucket.bbs-simulator.com/character/1636-a0641785-c7c6-4c94-a18d-a3bc73733032.png",
+   "https://bucket.bbs-simulator.com/character/1611-4d162b93-d8fd-4ab8-9633-3aabf3787961.png",
+   "https://bucket.bbs-simulator.com/character/1599-2e704928-70df-4d23-9357-57187711c13f.png",
+   "https://bucket.bbs-simulator.com/character/1581-d76286ec-ef01-48e8-92eb-a787b14e499e.png",
+   "https://bucket.bbs-simulator.com/character/1577-a880dcfa-c696-4419-9147-a12f5b5a49da.png",
+   "https://bucket.bbs-simulator.com/character/1544-72f78a4a-8ca7-4ce1-be86-70ba21833130.png",
+   "https://bucket.bbs-simulator.com/character/1518-d2f3811b-47fa-47b7-be5f-c9f4d6523f56.png",
+   "https://bucket.bbs-simulator.com/character/0137-05d1a4d7-c4b6-435e-adbc-2ce1ade89bc6.png",
+   "https://bucket.bbs-simulator.com/character/1510-e3acea50-3e20-4a2e-8d41-1bc36b50d913.png",
+   "https://bucket.bbs-simulator.com/character/0049-a9e4cc46-bb74-42fb-a536-7165594356a7.png",
+   "https://bucket.bbs-simulator.com/character/1454-d52f3ec7-a3bb-49cf-af39-ba81a3e48340.png",
+   "https://bucket.bbs-simulator.com/character/1414-293ceec6-f642-4d15-adc2-d9684ddcd724.png",
+   "https://bucket.bbs-simulator.com/character/1388-212b6f1d-66d1-482b-a3ab-162259028c5d.png",
+   "https://bucket.bbs-simulator.com/character/1364-6bc03200-38ed-457d-a4f8-56c6834a4368.png",
+   "https://bucket.bbs-simulator.com/character/1300-bad17f37-31b3-4a44-b047-37345c803670.png",
+   "https://bucket.bbs-simulator.com/character/1259-fb5fb623-3c48-4f5c-aa6a-f94b873296a7.png",
+   "https://bucket.bbs-simulator.com/character/1252-1021f692-e2f9-4e52-8ed6-a01f0484f937.png",
+   "https://bucket.bbs-simulator.com/character/1241-a8b982a0-39ad-49f6-9d9c-eaebf7702e97.png",
+   "https://bucket.bbs-simulator.com/character/1186-1b14e1b0-3e7c-4f36-bd41-cc8e7f83b212.png",
+   "https://bucket.bbs-simulator.com/character/1177-a323f415-f38f-45bf-b1a6-deb8fb2c11ef.png",
+   "https://bucket.bbs-simulator.com/character/1150-bac1fde4-ebd7-46e3-ae31-57edf46e6755.png",
+   "https://bucket.bbs-simulator.com/character/1173-5546b903-6046-4728-9f12-a6f06de09406.png",
+   "https://bucket.bbs-simulator.com/character/1120-81d65848-6e19-4724-8693-d843a412ab5e.png",
+   "https://bucket.bbs-simulator.com/character/1077-d38bfbe1-24ff-43ae-8cdf-94809a5f6a1d.png",
+   "https://bucket.bbs-simulator.com/character/1052-609a5273-ac45-4514-997e-d141a7bba176.png",
+   "https://bucket.bbs-simulator.com/character/1055-c0d318ab-96c6-4bf3-a1bc-9283c756900c.png",
+   "https://bucket.bbs-simulator.com/character/0947-2b5aad49-06fd-4da3-9d84-37a0903f7d62.png",
+   "https://bucket.bbs-simulator.com/character/0909-2a31e635-1435-4b43-94fb-736b72ae967f.png",
+   "https://bucket.bbs-simulator.com/character/0899-e84a32b1-1890-493d-9037-0ead88e959f9.png",
+   "https://bucket.bbs-simulator.com/character/0887-9861406c-e846-40b1-a097-e09adca9a1d4.png",
+   "https://bucket.bbs-simulator.com/character/0879-7fe8277f-1bbd-4740-a7c3-0f20b35e587e.png",
+   "https://bucket.bbs-simulator.com/character/0865-f5716c41-4b29-40fe-af6c-e1dbf31578e9.png",
+   "https://bucket.bbs-simulator.com/character/0844-8ae440a5-0067-4670-a389-c4d60d698de3.png",
+   "https://bucket.bbs-simulator.com/character/0803-c01da7d0-696d-416d-b47f-f57893455a57.png",
+   "https://bucket.bbs-simulator.com/character/0787-17c67b04-da0e-4e2e-bd2d-8e79fbc8c9d4.png",
+   "https://bucket.bbs-simulator.com/character/0786-a9f0a07e-c7db-4ec6-af54-d9485e7b13c0.png",
+   "https://bucket.bbs-simulator.com/character/0754-8cad9e42-40aa-4993-8a0c-464fa4f68617.png",
+   "https://bucket.bbs-simulator.com/character/0695-7205bf53-9490-47af-89f3-04e6a600ba41.png",
+   "https://bucket.bbs-simulator.com/character/0674-e48b22aa-7716-4a1c-a6de-e43800e0d837.png",
+   "https://bucket.bbs-simulator.com/character/0637-99439ff2-e1b5-4ec2-83dc-d721406b5ea3.png",
+   "https://bucket.bbs-simulator.com/character/0622-dc6db21a-c054-49a7-9337-7ec7abaaa734.png",
+   "https://bucket.bbs-simulator.com/character/0585-fd30ecf5-c0d3-4e66-91e8-47e35c35273c.png",
+   "https://bucket.bbs-simulator.com/character/0580-39eb29bf-35c7-43e7-9cc5-928907547e0f.png",
+   "https://bucket.bbs-simulator.com/character/0564-440b5aa8-31dd-4b72-847a-9e617a8943c5.png",
+   "https://bucket.bbs-simulator.com/character/0528-95ff327f-b0c1-4d08-856c-13ed0941b051.png",
+   "https://bucket.bbs-simulator.com/character/0544-937dd8a0-5585-49c0-9465-d17033f586d6.png",
+   "https://bucket.bbs-simulator.com/character/0519-9f26ade8-1e83-4dd3-9101-1000bfcd295b.png",
+   "https://bucket.bbs-simulator.com/character/0263-86f494af-f0c0-497a-9201-8129b9212eb7.png",
+   "https://bucket.bbs-simulator.com/character/0483-87f1cc07-f487-424e-b256-c782c431dfd7.png",
+   "https://bucket.bbs-simulator.com/character/0467-707671a7-4af5-4217-9982-9bd00d8b374d.png",
+   "https://bucket.bbs-simulator.com/character/0193-8d4e4755-7d91-4138-a3ea-64082c1cc626.png",
+   "https://bucket.bbs-simulator.com/character/0195-d7ca914d-5b30-4fa0-9cc2-4deaa194c1b2.png",
+   "https://bucket.bbs-simulator.com/character/0380-f5fed980-ab2a-4b1e-ab31-fbeb7110d674.png",
+   "https://bucket.bbs-simulator.com/character/0376-99887217-73fe-41bd-a3b7-b8717b87a0b4.png",
+   "https://bucket.bbs-simulator.com/character/0141-6ed2ccd6-67b1-4441-bb65-77628e8dad00.png",
+   "https://bucket.bbs-simulator.com/character/0248-5be74cf9-d166-4512-a412-2e9121d0eabf.png",
+   "https://bucket.bbs-simulator.com/character/0032-10164804-a229-496d-b4f4-e529d6272dea.png"
+  ]
+ }
 }
