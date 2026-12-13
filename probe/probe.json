@@ -1,0 +1,542 @@
+{
+ "calls": [
+  {
+   "url": "https://urahara-shop.red/tv-static-thumb.webp?v=2",
+   "method": "GET"
+  },
+  {
+   "url": "https://urahara-shop.red/index.html",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/MetaLoad/home",
+   "method": "GET",
+   "post": "",
+   "body": {
+    "thumbUrl": "https://urahara-shop.red/img-kisuke-pet.png",
+    "appUrlBase": "https://urahara-shop.red/home",
+    "title": {
+     "en": "Urahara Shop",
+     "fr": "Urahara Shop",
+     "ja": "Urahara Shop"
+    },
+    "description": {
+     "en": "Bleach Brave Souls character database. Explore stats, art, and guides.",
+     "fr": "Base de données de personnages Bleach Brave Souls. Explorez les stats, les illustrations et les guides.",
+     "ja": "BLEACH Brave Souls（ブレソル）キャラクター図鑑。ステータス、イラスト、攻略情報をチェック。"
+    }
+   }
+  },
+  {
+   "url": "https://api.urahara-shop.red/DataLoad/AppVersion",
+   "method": "GET",
+   "post": "",
+   "body": {
+    "bundleVersion": "18.3.0",
+    "updateDate": 1797001217337,
+    "failflag": ""
+   }
+  },
+  {
+   "url": "https://api.urahara-shop.red/DataLoad/GetGlobalValues",
+   "method": "GET",
+   "post": "",
+   "body": {
+    "general": {
+     "brn": {
+      "content_ja": "火傷",
+      "content_en": "Burn",
+      "content_fr": "Feu"
+     },
+     "brn_plus": {
+      "content_ja": "火傷＋",
+      "content_en": "Burn+",
+      "content_fr": "Feu+"
+     },
+     "cnf": {
+      "content_ja": "混乱",
+      "content_en": "Confusion",
+      "content_fr": "Confusion"
+     },
+     "cnf_plus": {
+      "content_ja": "混乱＋",
+      "content_en": "Confusion+",
+      "content_fr": "Confusion+"
+     },
+     "frz": {
+      "content_ja": "氷結",
+      "content_en": "Freeze",
+      "content_fr": "Gel"
+     },
+     "frz_plus": {
+      "content_ja": "氷結＋",
+      "content_en": "Freeze+",
+      "content_fr": "Gel+"
+     },
+     "inj": {
+      "content_ja": "裂傷",
+      "content_en": "Lacerate",
+      "content_fr": "Lacération"
+     },
+     "inj_plus": {
+      "content_ja": "裂傷＋",
+      "content_en": "Lacerate+",
+      "content_fr": "Lacération+"
+     },
+     "par": {
+      "content_ja": "麻痺",
+      "content_en": "Paralysis",
+      "content_fr": "Paralysie"
+     },
+     "par_plus": {
+      "content_ja": "麻痺＋",
+      "content_en": "Paralysis+",
+      "content_fr": "Paralysie+"
+     },
+     "psn": {
+      "content_ja": "毒",
+      "content_en": "Poison",
+      "content_fr": "Poison"
+     },
+     "psn_plus": {
+      "content_ja": "毒＋",
+      "content_en": "Poison+",
+      "content_fr": "Poison+"
+     },
+     "spd": {
+      "content_ja": "減速",
+      "content_en": "Slow",
+      "content_fr": "Ralentissement"
+     },
+     "spd_plus": {
+      "content_ja": "減速＋",
+      "content_en": "Slow+",
+      "content_fr": "Ralentissement+"
+     }
+    },
+    "skills": {
+     "accompany_dmg_up_rate_heavy_615841": {
+      "key": "accompany_dmg_up_rate_heavy_615841",
+      "content_ja": "【破面所属同行キャラ数】強攻撃ダメージ{value}%UP",
+      "content_en": "(Arrancar Resonance) Strong Attack Damage +{value}%",
+      "content_fr": "Résonance des attaques puissantes (Arrancar) +{value}[nbsp]%",
+      "format": "percent"
+     },
+     "accompany_dmg_up_rate_heavy_616042": {
+      "key": "accompany_dmg_up_rate_heavy_616042",
+      "content_ja": "【破面所属同行キャラ数】強攻撃ダメージ{value}%UP",
+      "content_en": "(Arrancar Resonance) Strong Attack Damage +{value}%",
+      "content_fr": "Résonance des attaques puissantes (Arrancar) +{value}[nbsp]%",
+      "format": "percent"
+     },
+     "accompany_dmg_up_rate_heavy_616161": {
+      "key": "accompany_dmg_up_rate_heavy_616161",
+      "content_ja": "【破面所属同行キャラ数】強攻撃ダメージ{value}%UP",
+      "content_en": "(Arrancar Resonance) Strong Attack Damage +{value}%",
+      "content_fr": "Résonance des attaques puissantes (Arrancar) +{value}[nbsp]%",
+      "format": "percent"
+     },
+     "accompany_dmg_up_rate_heavy_616271": {
+      "key": "accompany_dmg_up_rate_heavy_616271",
+      "content_ja": "【破面所属同行キャラ数】強攻撃ダメージ{value}%UP",
+      "content_en": "(Arrancar Resonance) Strong Attack Damage +{value}%",
+      "content_fr": "Résonance des attaques puissantes (Arrancar) +{value}[nbsp]%",
+      "format": "percent"
+     },
+     "accompany_dmg_up_rate_heavy_616862": {
+      "key": "accompany_dmg_up_rate_heavy_616862",
+      "content_ja": "【死神所属同行キャラ数】強攻撃ダメージ{value}%UP",
+      "content_en": "(Soul Reaper Resonance) Strong Attack Damage +{value}%",
+      "content_fr": "Résonance des attaques puissantes (Shinigami) +{value}[nbsp]%",
+      "format": "percent"
+     },
+     "accompany_dmg_up_rate_heavy_617432": {
+      "key": "accompany_dmg_up_rate_heavy_617432",
+      "content_ja": "【死神所属同行キャラ数】強攻撃ダメージ{value}%UP",
+      "content_en": "(Soul Reaper Resonance) Strong Attack Damage +{value}%",
+      "content_fr": "Résonance des attaques puissantes (Shinigami) +{value}[nbsp]%",
+      "format": "percent"
+     },
+     "accompany_dmg_up_rate_heavy_617542": {
+      "key": "accompany_dmg_up_rate_heavy_617542",
+      "content_ja": "【死神所属同行キャラ数】強攻撃ダメージ{value}%UP",
+      "content_en": "(Soul Reaper Resonance) Strong Attack Damage +{value}%",
+      "content_fr": "Résonance des attaques puissantes (Shinigami) +{value}[nbsp]%",
+      "format": "percent"
+     },
+     "accompany_dmg_up_rate_heavy_617682": {
+      "key": "accompany_dmg_up_rate_heavy_617682",
+      "content_ja": "【死神所属同行キャラ数】強攻撃ダメージ{value}%UP",
+      "content_en": "(Soul Reaper Resonance) Strong Attack Damage +{value}%",
+      "content_fr": "Résonance des attaques puissantes (Shinigami) +{value}[nbsp]%",
+      "format": "percent"
+     },
+     "accompany_dmg_up_rate_normal_6174511": {
+      "key": "accompany_dmg_up_rate_normal_6174511",
+      "content_ja": "【死神所属同行キャラ数】通常攻撃ダメージ{value}%UP",
+      "content_en": "(Soul Reaper Resonance) Normal Attack Damage +{value}%",
+      "content_fr": "Résonance des attaques normales (Shinigami) +{value}[nbsp]%",
+      "format": "percent"
+     },
+     "attribute_bad_status_probability_615331": {
+      "key": "attribute_bad_status_probability_615331",
+      "content_ja": "知属性への状態異常確率UP",
+      "content_en": "Increased Status Ailment Chance Against Mind Attribute Enemies",
+      "content_fr": "Gêneur de personnage connaissance",
+      "format": "percent"
+     },
+     "attribute_bad_status_probability_615511": {
+      "key": "attribute_bad_status_probability_615511",
+      "content_ja": "心属性への状態異常確率UP",
+      "content_en": "Increased Status Ailment Chance Against Heart Attribute Enemies",
+      "content_fr": "Gêneur de personnage instinct",
+      "format": "percent"
+     },
+     "attribute_bad_status_probability_615571": {
+      "key": "attribute_bad_status_probability_615571",
+      "content_ja": "技属性への状態異常確率UP",
+      "content_en": "Increased Status Ailment Chance Against Technique Attribute Enemies",
+      "content_fr": "Gêneur de personnage technique",
+      "format": "percent"
+     },
+     "attribute_bad_status_probability_615601": {
+      "key": "attribute_bad_status_probability_615601",
+      "content_ja": "力属性への状態異常確率UP",
+      "content_en": "Increased Status Ailment Chance Against Power Attribute Enemies",
+      "content_fr": "Gêneur de personnage force",
+      "format": "percent"
+     },
+     "attribute_bad_status_probability_615631": {
+      "key": "attribute_bad_status_probability_615631",
+      "content_ja": "速属性への状態異常確率UP",
+      "content_en": "Increased Status Ailment Chance Against Speed Attribute Enemies",
+      "content_fr": "Gêneur de personnage vitesse",
+      "format": "percent"
+     }
+    }
+   }
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetRarityBg?bgAsset=default_raritybg_6",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/DataLoad/GetCharacters",
+   "method": "POST",
+   "post": "[\"nQDu\",\"nP4z\",\"nQDA\",\"nP72\",\"nP8G\",\"nP8F\",\"nP8v\",\"nP9l\",\"nQAV\"]",
+   "body": {
+    "nP4z": {
+     "full_name": {
+      "content_en": "White Ichigo",
+      "content_fr": "White Ichigo",
+      "content_ja": "白一護"
+     },
+     "name": {
+      "content_en": "White Ichigo",
+      "content_fr": "White Ichigo",
+      "content_ja": "白一護"
+     },
+     "char_ver": {
+      "content_en": "Fully-Hollowfied version",
+      "content_fr": "version transformation totale",
+      "content_ja": "完全虚化ver."
+     },
+     "id": "nP4z::White_Ichigo",
+     "character_element": 2,
+     "is_resurrect": 0,
+     "rarity": 6,
+     "character_category": "normal",
+     "resource_2d_id": "n1-Mg",
+     "background_image_path": ""
+    },
+    "nP72": {
+     "full_name": {
+      "content_en": "Rukia Kuchiki",
+      "content_fr": "Rukia Kuchiki",
+      "content_ja": "朽木ルキア"
+     },
+     "name": {
+      "content_en": "Rukia",
+      "content_fr": "Rukia",
+      "content_ja": "朽木ルキア"
+     },
+     "char_ver": {
+      "content_en": "",
+      "content_fr": "",
+      "content_ja": ""
+     },
+     "id": "nP72::Rukia",
+     "character_element": 1,
+     "is_resurrect": 0,
+     "rarity": 6,
+     "character_category": "normal",
+     "resource_2d_id": "nTJ",
+     "background_image_path": ""
+    },
+    "nP8F": {
+     "full_name": {
+      "content_en": "Sosuke Aizen",
+      "content_fr": "Sôsuke Aizen",
+      "content_ja": "藍染惣右介"
+     },
+     "name": {
+      "content_en": "Aizen",
+      "content_fr": "Aizen",
+      "content_ja": "藍染惣右介"
+     },
+     "char_ver": {
+      "content_en": "Fierce Battle version",
+      "content_fr": "version Fierce Battle",
+      "content_ja": "Fierce battle ver."
+     },
+     "id": "nP8F::Aizen",
+     "character_element": 1,
+     "is_resurrect": 0,
+     "rarity": 6,
+     "character_category": "normal",
+     "resource_2d_id": "nUC",
+     "background_image_path": ""
+    },
+    "nP8G": {
+     "full_name": {
+      "content_en": "Kenpachi Zaraki",
+      "content_fr": "Kenpachi Zaraki",
+      "content_ja": "更木剣八"
+     },
+     "name": {
+      "content_en": "Kenpachi",
+      "content_fr": "Kenpachi",
+      "content_ja": "更木剣八"
+     },
+     "char_ver": {
+      "content_en": "Fierce Battle version",
+      "content_fr": "version Fierce Battle",
+      "content_ja": "Fierce battle ver."
+     },
+     "id": "nP8G::Kenpachi",
+     "character_element": 2,
+     "is_resurrect": 0,
+     "rarity": 6,
+     "character_category": "normal",
+     "resource_2d_id": "nUD",
+     "background_image_path": ""
+    },
+    "nP8v": {
+     "full_name": {
+      "content_en": "Kisuke Urahara",
+      "content_fr": "Kisuke Urahara",
+      "content_ja": "浦原喜助"
+     },
+     "name": {
+      "content_en": "Kisuke",
+      "content_fr": "Kisuke",
+      "content_ja": "浦原喜助"
+     },
+     "char_ver": {
+      "content_en": "Fierce Battle version",
+      "content_fr": "version Fierce Battle",
+      "content_ja": "Fierce battle ver."
+     },
+     "id": "nP8v::Kisuke",
+     "character_element": 5,
+     "is_resurrect": 0,
+     "rarity": 6,
+     "character_category": "normal",
+     "resource_2d_id": "nVd",
+     "background_image_path": ""
+    },
+    "nP9l": {
+     "full_name": {
+      "content_en": "Yoruichi & Soi Fon",
+      "content_fr": "Yoruichi/Soi Fon",
+      "content_ja": "夜一＆砕蜂"
+     },
+     "name": {
+      "content_en": "Yoruichi & Soi Fon",
+      "content_fr": "Yoruichi/Soi Fon",
+      "content_ja": "夜一＆砕蜂"
+     },
+     "char_ver": {
+      "content_en": "Redux version",
+      "content_fr": "version Redux",
+      "content_ja": "Reboot scene ver."
+     },
+     "id": "nP9l::Yoruichi_&_Soi_Fon",
+     "character_element": 5,
+     "is_resurrect": 0,
+     "rarity": 6,
+     "character_category": "normal",
+     "resource_2d_id": "nW7",
+     "background_image_path": ""
+    },
+    "nQAV": {
+     "full_name": {
+      "content_en": "Byakuya Kuchiki",
+      "content_fr": "Byakuya Kuchiki",
+      "content_ja": "朽木白哉"
+     },
+     "name": {
+      "content_en": "Byakuya",
+      "content_fr": "Byakuya",
+      "content_ja": "朽木白哉"
+     },
+     "char_ver": {
+      "content_en": "Fierce Battle version",
+      "content_fr": "version Fierce Battle",
+      "content_ja": "Fierce battle ver."
+     },
+     "id": "nQAV::Byakuya",
+     "character_element": 5,
+     "is_resurrect": 0,
+     "rarity": 6,
+     "character_category": "normal",
+     "resource_2d_id": "n1-CN",
+     "background_image_path": ""
+    },
+    "nQDA": {
+     "full_name": {
+      "content_en": "Ichigo Kurosaki",
+      "content_fr": "Ichigo Kurosaki",
+      "content_ja": "黒崎一護"
+     },
+     "name": {
+      "content_en": "Ichigo",
+      "content_fr": "Ichigo",
+      "content_ja": "黒崎一護"
+     },
+     "char_ver": {
+      "content_en": "9th Anniversary Renewed version",
+      "content_fr": "version spéciale 9 ans Renewed",
+      "content_ja": "9周年記念Special anew ver."
+     },
+     "id": "nQDA::Ichigo",
+     "character_element": 3,
+     "is_resurrect": 0,
+     "rarity": 6,
+     "character_category": "normal",
+     "resource_2d_id": "nck",
+     "background_image_path": ""
+    },
+    "nQDu": {
+     "full_name": {
+      "content_en": "Ichigo Kurosaki",
+      "content_fr": "Ichigo Kurosaki",
+      "content_ja": "黒崎一護"
+     },
+     "name": {
+      "content_en": "Ichigo",
+      "content_fr": "Ichigo",
+      "content_ja": "黒崎一護"
+     },
+     "char_ver": {
+      "content_en": "Crescent Veil version",
+      "content_fr": "version Crescent Veil",
+      "content_ja": "Crescent Veil ver."
+     },
+     "id": "nQDu::Ichigo",
+     "character_element": 4,
+     "is_resurrect": 0,
+     "rarity": 6,
+     "character_category": "normal",
+     "resource_2d_id": "ndv",
+     "background_image_path": ""
+    }
+   }
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nTJ&isThumb=false",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=n1-Mg&isThumb=false",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nUD&isThumb=false",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nUC&isThumb=false",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nW7&isThumb=false",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nVd&isThumb=false",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=n1-CN&isThumb=false",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=ndv&isThumb=false",
+   "method": "GET"
+  },
+  {
+   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nck&isThumb=false",
+   "method": "GET"
+  },
+  {
+   "url": "https://bbs-simulator.com/cdn-cgi/rum?",
+   "method": "POST"
+  }
+ ],
+ "urahara_home": {
+  "url": "https://urahara-shop.red/home/en",
+  "text": "Urahara Shop\n\nBleach Brave Souls character database. Explore stats, art, and guides.\n\nUrahara Shop\n\nBLEACH Brave Souls（ブレソル）キャラクター図鑑。ステータス、イラスト、攻略情報をチェック。\n\nUrahara Shop\n\nBase de données de personnages Bleach Brave Souls. Explorez les stats, les illustrations et les guides.\n\nUrahara Shop\nStorefront\nNotices\nCharacters\nAccessories\nDamage Calculator\nGuides\nFind Player\nGuild Rankings\nCredits\n English \n Français \n 日本語 \nSITE LAST UPDATED:\n12/11/2026\n3:00:17 PM\nAUTO UPDATE [OK]\nGAME VERSION\n18.3.0\n[2026-10-13] Updates\nNew:\nGuild Page\n– View guild members and guild details\n– Share your guild via URL\n– Guild page is accessible from Find Player and Guild Rankings\nGuild Rankings\n– View previous week rankings and scores\nBugfixes:\n– Corrected calculation for Enemies Defeated Bonus skills\n◄\nClose\n►\n© 2026 Urahara Shop > admin@urahara-shop.red\nBLEACH™ and Bleach: Brave Souls™ are the property of their respective owners.\n  ©Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot\n  ©KLabGames\nUrahara Shop is an unofficial fan site and is not affiliated with, endorsed by, or sponsored by Tite Kubo, Shueisha, TV TOKYO, dentsu, Pierrot, KLabGames, or any other official parties. All trademarks and copyrights belong to their respective owners.",
+  "links": [
+   "/home/en",
+   "/notices/en",
+   "/characters/en",
+   "/accessories/en",
+   "/calculator/en",
+   "/guides/en",
+   "/player/en",
+   "/guildranking/en",
+   "/credits/en"
+  ]
+ },
+ "senkaimon": {
+  "url": "https://bbs-simulator.com/senkaimon",
+  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nLight\n \n\n\n\n\nMainExtra Floors\n\n\n51015202550\nShowing 1-6 results of 6\n\n\nName\nSenkaimon (Path of Valor)\nSenkaimon (Warrior's Path)\nSenkaimon (4th Anniversary Tower of Forging)\nSenkaimon (Tower of Ordeals)\nSenkaimon (3rd Anniversary Tower of Forging)\nSenkaimon (Tower of Forging)\n\n\n<1>\n\n\n51015202550\nShowing 1-10 results of 24\n\n\nName\nSenkaimon Round 24 Extra Floors\nSenkaimon Round 23 Extra Floors\nSenkaimon Round 22 Extra Floors\nSenkaimon Round 21 Extra Floors\nSenkaimon Round 20 Extra Floors\nSenkaimon Round 19 Extra Floors\nSenkaimon Round 18 Extra Floors\nSenkaimon Round 17 Extra Floors\nSenkaimon Round 16 Extra Floors\nSenkaimon Round 15 Extra Floors\n\n\n<123>\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv2.10.1",
+  "links": [
+   "/",
+   "/accessories",
+   "/artwork",
+   "/builder",
+   "/characters",
+   "/epic_raid",
+   "/excoop",
+   "/guild_quest",
+   "/news",
+   "/senkaimon",
+   "/simulator",
+   "/story",
+   "/thanks",
+   "https://www.patreon.com/Souldex",
+   "#",
+   "/senkaimon/details?id=MTAwMDY=",
+   "/senkaimon/details?id=MTAwMDU=",
+   "/senkaimon/details?id=MTAwMDQ=",
+   "/senkaimon/details?id=MTAwMDM=",
+   "/senkaimon/details?id=MTAwMDI=",
+   "/senkaimon/details?id=MTAwMDE=",
+   "/senkaimon/details?id=MjAwMjQ=",
+   "/senkaimon/details?id=MjAwMjM=",
+   "/senkaimon/details?id=MjAwMjI=",
+   "/senkaimon/details?id=MjAwMjE=",
+   "/senkaimon/details?id=MjAwMjA=",
+   "/senkaimon/details?id=MjAwMTk=",
+   "/senkaimon/details?id=MjAwMTg=",
+   "/senkaimon/details?id=MjAwMTc=",
+   "/senkaimon/details?id=MjAwMTY=",
+   "/senkaimon/details?id=MjAwMTU="
+  ]
+ },
+ "tower": {
+  "error": "Locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Human Tower (Mind)\", exact=True).first\n"
+ }
+}
