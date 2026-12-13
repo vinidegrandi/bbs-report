@@ -20,15 +20,16 @@ def urahara(page):
     """Guild Quest rules and rankings from urahara-shop.red (unofficial fan site)."""
     base, out = "https://urahara-shop.red", {}
     try:
-        out["status"] = load(page, base + "/guildquest/en")
+        out["status"] = load(page, base + "/guides/en")
         out["text"] = page.inner_text("body")[:4000]
-        out["links"] = page.eval_on_selector_all("a[href*='/guildquest/']", "a => [...new Set(a.map(x => x.href))]")[:12]
+        out["links"] = page.eval_on_selector_all("a[href]", "a => [...new Set(a.map(x => x.href))]")[:80]
         page.screenshot(path=str(OUT / "urahara.jpg"), type="jpeg", quality=55)
-        if out["links"]:
-            url = out["links"][0]
-            load(page, url)
-            out["latest"] = {"url": url, "text": page.inner_text("body")[:30000]}
-            page.screenshot(path=str(OUT / "urahara_latest.jpg"), type="jpeg", quality=55)
+        quests = [u for u in out["links"] if "/guildquest" in u]
+        url = quests[0] if quests else base + "/guildquest/nBF0u/en"
+        load(page, url)
+        page.wait_for_timeout(5000)
+        out["quest"] = {"url": page.url, "text": page.inner_text("body")[:30000]}
+        page.screenshot(path=str(OUT / "urahara_quest.jpg"), type="jpeg", quality=55)
     except Exception as e:
         out["error"] = str(e)[:300]
     return out
