@@ -1,23 +1,29 @@
-name: probe
+name: senkaimon rankings
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 8 * * 6"   # Saturdays, after the Friday stage additions
   push:
-    paths: ["probe/probe.py", ".github/workflows/probe.yml"]
+    paths: ["senkaimon.py", ".github/workflows/senkaimon.yml"]
 permissions:
   contents: write
+concurrency:
+  group: senkaimon
 jobs:
-  probe:
+  senkaimon:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install playwright && playwright install --with-deps chromium
-      - run: python probe/probe.py
-      - run: |
+      - run: python senkaimon.py
+      - if: always()
+        run: |
           git config user.name "bbs-bot"
           git config user.email "bbs-bot@users.noreply.github.com"
-          git add -A probe
-          git diff --cached --quiet || git commit -m "probe"
+          git add -A data
+          git diff --cached --quiet || git commit -m "senkaimon rankings"
           git pull --rebase -q && git push
