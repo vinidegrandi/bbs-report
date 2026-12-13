@@ -19,7 +19,8 @@ Sources: in-game Help and notices (mirrored at urahara-shop.red/notices/en), off
 - Release (6*, lv150, 100% tree): needs The Hogyoku's Will; new tree uses Droplets (or unique crystals); raises cap to 200; adds Soul Trait.
 - Resurrection: eligible 6* at lv200, then a solo Resurrection Challenge (no accessories, no links, no Soul Tickets). Level, ascension and tree reset; Link Slot and Special Move levels carry over.
 - Transcendence: 6* only; number of stat slots depends on Special Move level.
-- Link/inherit: linked unit needs lv150+, 100% tree, same attribute.
+- Link/inherit (official how-to): the linked unit lends its Soul Trait to the base unit, plus part of its stats (up to 30% at link slot level 20). Stat inherit needs lv150+, 100% tree; same attribute.
+- Resurrected units unlock a second Soul Trait, which makes many of them strong links. Judge them on combat AND link value.
 - Attribute Trees: Crests power up every unit of an attribute (crests come from daily orders, per players).
 
 ## Accessories

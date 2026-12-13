@@ -6,6 +6,7 @@ rating and tier: ranked units from rankings plus kit, the rest estimated from th
 Re-runs only when a new week or new character appears.
 """
 import datetime as dt, json, re, sys
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from pathlib import Path
 import numpy as np
@@ -88,6 +89,68 @@ def kit_scores(chars, gq):
     return {c["id"]: round(100 * order[i] / (len(chars) - 1)) for i, c in enumerate(chars)}
 
 
+TRAIT_WEIGHT = {"cool_time_reudction_rate": 1.0, "last_atk_dmg_up_rate_heavy": .9, "full_hp_dmg_up_rate_heavy": .85,
+                "full_hp_dmg_up_rate": .85, "last_atk_dmg_up_rate_normal": .8, "last_atk_dmg_up_rate_ex": .8,
+                "full_hp_dmg_up_rate_normal": .7, "last_dmg_down_rate_all": .6, "dmg_invalid_probability": .6, "atk": .6,
+                "enemy_": .55, "dying_survival_probability": .55, "lower_hp_dmg_up_rate": .5, "drop_up": .5,
+                "block_start_healing_rate": .45, "regist_": .35, "hp": .3}
+UTILITY_WEIGHT = {"penetrate": 3, "invalid_guard": 2, "invalid_gurard": 3, "evade_invalid": 2, "belong_dmg_invalid": 2,
+                  "regist_": 1, "super_armor": 1, "auto_start_barrier": 1, "sp_atk_hit_up": 1, "range_up": .5, "shunpo_up_num": .5,
+                  "hit_hidden": 1, "killer_effect": 2, "attribute_damage_up": 1.5, "belong_attribute_damage": 1.5,
+                  "red_damage_rate": 1, "debuff_def": 1, "bad_status_up_time": .5, "invincible_penetration": 1}
+
+
+def weight(table, name):
+    return table.get(name) or next((w for k, w in table.items() if k in name), 0)
+
+
+def percentile(values):
+    """id -> 0-100 rank of each value within the given group (ties share the same number)."""
+    ordered = sorted(values.values())
+    n = max(1, len(ordered) - 1)
+    return {i: round(100 * (bisect_left(ordered, v) + bisect_right(ordered, v) - 1) / 2 / n) for i, v in values.items()}
+
+
+def link_scores(chars):
+    """Value of a unit placed in a link slot: it lends its Soul Trait(s) to the base unit, plus some stats."""
+    top = {}
+    for c in chars:
+        for name, val in c["traits"]:
+            top[name] = max(top.get(name, 0), abs(val))
+    raw = {c["id"]: sum(weight(TRAIT_WEIGHT, n) * abs(v) / top[n] for n, v in c["traits"] if top[n])
+           + 0.1 * max(c["stats"].get("ATK", 0), c["stats"].get("SP", 0)) / 1000 for c in chars}
+    return percentile(raw)
+
+
+def resurrected_ratings(chars, seen, kit, link):
+    """Resurrected units are benchmarked against each other first, then placed on the shared scale:
+    roughly the best 4% reach A, the next 16% B, the next 25% C."""
+    res = [c for c in chars if c["resurrected"]]
+    best = max((seen[c["id"]]["score"] for c in res if c["id"] in seen), default=0) or 1
+    kit_r = percentile({c["id"]: kit[c["id"]] for c in res})
+    util_r = percentile({c["id"]: sum(weight(UTILITY_WEIGHT, n) for n in {x[0] for x in c["skills"] + c["innate"]})
+                         + 1.5 * len(c["killers"]) for c in res})
+    link_r = percentile({c["id"]: link[c["id"]] for c in res})
+    composite = {}
+    for c in res:
+        s = seen.get(c["id"])
+        proof = 60 * s["score"] / best + 40 * min(1, s["top10"] / 6) if s else 0
+        composite[c["id"]] = .35 * proof + .25 * kit_r[c["id"]] + .2 * util_r[c["id"]] + .2 * link_r[c["id"]]
+    out = {}
+    ranked = percentile(composite)
+    order = sorted(composite, key=composite.get, reverse=True)
+    anchors = [(0, 0), (30, 25), (55, 40), (80, 55), (96, 75), (100, 86)]
+    for i, p in ranked.items():
+        (a, ra), (b, rb) = next((l, h) for l, h in zip(anchors, anchors[1:]) if p <= h[0])
+        rating = round(ra + (rb - ra) * (p - a) / (b - a))
+        if i not in seen:
+            rating = min(rating, 69)  # never ranked: no A on paper alone
+        elif not seen[i]["top10"]:
+            rating = min(rating, 74)  # A needs at least one top-10 finish
+        out[i] = (rating, order.index(i) + 1)
+    return out
+
+
 def tier_of(r):
     return "S" if r >= 90 else "A" if r >= 75 else "B" if r >= 55 else "C" if r >= 40 else "D" if r >= 25 else "E"
 
@@ -110,6 +173,8 @@ def write_scores(chars, lists):
                 s["score"] = share
                 s["where"] = f"{l['week']} {'/'.join(l['enemy_types'])} {l['boosted']} {l['bosses']}"
     kit = kit_scores(chars, {i: s["score"] for i, s in seen.items()})
+    link = link_scores(chars)
+    revived = resurrected_ratings(chars, seen, kit, link)
     out = []
     for c in chars:
         s = seen.get(c["id"], {"score": 0, "best_rank": None, "lists": 0, "top3": 0, "top10": 0, "types": set(), "where": ""})
@@ -121,10 +186,16 @@ def write_scores(chars, lists):
                 rating = max(rating, 85)
         else:
             # untested: kit only, capped at B; resurrected units capped at C
-            rating, basis = min(round(0.6 * k), 54 if c["resurrected"] else 69), "kit estimate"
+            rating, basis = min(round(0.6 * k), 69), "kit estimate"
+        res_rank = None
+        if c["resurrected"]:
+            rating, res_rank = revived[c["id"]]
+            basis = "resurrected: GQ rankings + kit + link" if s["lists"] else "resurrected: kit + link estimate"
         out.append({"id": c["id"], "name": c["name"], "version": c["version"], "element": c["element"],
                     "resurrected": bool(c["resurrected"]), "killers": [x[0] for x in c["killers"]],
                     "rating": rating, "tier": tier_of(rating), "basis": basis, "kit": k,
+                    "res_rank": res_rank, "link": link[c["id"]], "link_grade": "great" if link[c["id"]] >= 80 else "good" if link[c["id"]] >= 50 else "niche",
+                    "soul_traits": c["traits"],
                     "score": s["score"], "best_rank": s["best_rank"], "lists": s["lists"], "top3": s["top3"], "top10": s["top10"],
                     "support": sorted({n for n, _ in c.get("skills", []) + c.get("innate", []) if n in ("barrier_increased", "heal_range_up", "heal_up_rate", "buff_up_rate", "buff_time_up")}),
                     "enemy_types": sorted(s["types"]), "best_in": s["where"], "released": c["released"]})
