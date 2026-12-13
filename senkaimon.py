@@ -31,6 +31,9 @@ def main():
                 page.eval_on_selector(f"a[href='{path}']", "a => a.click()")
             data = info.value.json()["data"]
             page.wait_for_timeout(2500)
+            if path == "/senkaimon":  # the tables show 10 rows; ask for 50 so every tower has a link
+                page.evaluate("() => [...document.querySelectorAll('button')].filter(b => b.innerText.trim() === '50').forEach(b => b.click())")
+                page.wait_for_timeout(2000)
             return data
 
         page.goto(BASE + "/", wait_until="domcontentloaded", timeout=120000)
@@ -44,13 +47,13 @@ def main():
             except Exception as e:
                 print("characters:", str(e)[:200])
         listed = menu("/senkaimon", "/senkaimon/list")
-        wanted = [(kind, q) for kind in ("Main", "Extra Floors") for q in listed.get(kind, [])[1:]]
+        wanted = [(kind, q) for kind in ("Main", "Extra Floors") for q in listed.get(kind, [])]
         failures = 0
         for kind, q in wanted:
             key = str(q["id"])
             if key in store["quests"]:
                 continue
-            if time.time() - started > LIMIT_SECONDS or failures >= 4:
+            if time.time() - started > LIMIT_SECONDS or failures >= 6:
                 break
             link = "/senkaimon/details?id=" + __import__("base64").b64encode(key.encode()).decode()
             try:
