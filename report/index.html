@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul Report</title>
+<meta name="claude:search" content="A daily Bleach Brave Souls briefing with a summon verdict, banner art, unit icons with tiers, expiring rewards, new units, events, a Guild Quest team and remaining orb sources. Dark, manga-styled, made for phones.">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ink black, shihakusho panels, reiatsu orange; single column, verdict first */
+:root{color-scheme:dark;--ink:#0d0d10;--panel:#17171c;--line:#2c2c35;--paper:#f3efe6;--mute:#9c98a3;--fire:#ff7a1a;--gold:#f2c14e;--violet:#b48cff;--blue:#6fb3ff;
+--head:'Shippori Mincho B1',Georgia,serif;--body:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.4 var(--body)}
+main{max-width:620px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3,p{margin:0}
+h2{font:800 20px var(--head);border-bottom:2px solid var(--paper);padding-bottom:4px;margin-bottom:10px}
+img{max-width:100%;display:block}
+.mute{color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.hero{border:2px solid var(--paper);background:var(--panel);border-top:6px solid var(--fire);padding:16px}
+.hero .top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
+.hero h1{font:800 34px/1.1 var(--head);margin:10px 0 6px;text-wrap:balance}
+.plan{margin-top:14px}
+.bar{height:10px;background:var(--line);display:flex;margin:6px 0}
+.bar i{display:block;height:100%}
+.plan div.row{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+</style>
+<section class="hero">
+<div class="top"><span>Soul Report</span><span id="asof"></span></div>
+<h1 id="headline">Loading today's report</h1>
+<p id="sub"></p>
+<div class="plan" id="plan"></div>
+</section>
+<style>
+.now{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;align-items:center;gap:12px;background:var(--panel);border-left:4px solid var(--line);padding:8px 10px}
+.task.hot{border-left-color:var(--fire)}
+.task b{display:block}
+.left{min-width:64px;font:800 18px var(--head);font-variant-numeric:tabular-nums}
+.hot .left{color:var(--fire)}
+.task img{width:100%;margin-top:6px}
+</style>
+<style>
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.orow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.orow span:nth-child(2){text-align:right;font-weight:700;white-space:nowrap}
+</style>
+<section id="s-today"><h2>Today</h2><ul id="today"></ul></section>
+<section id="s-now"><h2>Before it expires</h2><div class="now" id="now"></div></section>
+<section id="s-news"><h2>New</h2><div id="news"></div></section>
+<style>
+.ban{background:var(--panel);border:1px solid var(--line);margin-bottom:14px}
+.art{width:100%;aspect-ratio:3/1;object-fit:cover}
+.ban .pad{padding:10px}
+.vr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ban h3{font:800 17px var(--head)}
+.stamp{font-weight:700;font-size:13px;padding:3px 10px;border:2px solid currentColor;transform:rotate(-3deg);white-space:nowrap}
+.go .stamp{color:var(--fire)} .maybe .stamp{color:var(--gold)} .skip .stamp{color:var(--mute)}
+.ban.go{border-color:var(--fire)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-top:10px}
+.u{position:relative;border:2px solid var(--fire);aspect-ratio:1;padding:0;background:none;cursor:pointer}
+.u.own{border-color:var(--line)}
+.u.own img{filter:saturate(.35) brightness(.7)}
+.u img{width:100%;height:100%;object-fit:cover}.u span{font-size:10px;color:var(--paper)}
+[hidden]{display:none!important}
+.u b,.u em{position:absolute;font:700 11px/1 var(--body);padding:2px 4px;font-style:normal}
+.u b{top:0;left:0;background:#444;color:#fff}
+.u em{bottom:0;right:0;background:var(--fire);color:#111}
+.u.own em{background:#000c;color:var(--paper)}
+.t-S b{background:var(--gold);color:#111}.t-A b{background:var(--violet);color:#111}.t-B b{background:var(--blue);color:#111}
+#picked{position:sticky;bottom:8px;background:var(--paper);color:#111;padding:8px 10px;font-weight:600}
+#picked:empty{display:none}
+</style>
+<section id="s-banners"><h2>Banners</h2><p class="mute" style="margin-bottom:10px">Orange frame: you don't have it. Faded: you own it (SM level). Tap a unit for its name.</p><div id="banners"></div></section>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{border:1px solid var(--line);padding:2px 9px;font-size:13px}
+.pick{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pick img{width:60px;height:60px;border:1px solid var(--line)}
+.pick b{display:block}
+.role{margin-left:auto;font:800 14px var(--head);color:var(--fire);text-align:right}
+</style>
+<section id="s-gq"><h2>Guild Quest team</h2><p id="gqwhen"></p><div class="chips" id="rules"></div><div id="team"></div>
+<p class="mute" style="margin-top:8px" id="gqnote"></p></section>
+<section id="s-events"><h2>Events and rewards</h2><div id="events"></div></section>
+<section id="s-orbs"><h2>Orbs you can still earn</h2><div id="orbsleft"></div></section>
+<section id="s-unv"><h2>Not verified</h2><ul id="unverified" class="mute"></ul></section>
+<p id="picked" aria-live="polite"></p>
+<p class="mute">Tiers for new units come from current rankings and can change.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const day=d=>new Date(d).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Sao_Paulo"});
+const left=d=>{const h=(new Date(d)-Date.now())/36e5;return h<=0?"Over":h<48?Math.max(1,Math.floor(h))+"h":Math.floor(h/24)+"d"};
+const img=(src,alt,cls)=>{const i=el("img",cls);i.src=src;i.alt=alt;return i};
+function tile(u){
+  const full=u.name+" ("+u.ver+", "+u.att+") · tier "+u.tier+(u.sm?" · you have it, SM"+u.sm+(u.res&&u.stars==="Gold"?" in gold, not resurrected yet":""):" · not in your box");
+  const b=el("button","u t-"+u.tier+(u.sm?" own":""));b.title=full;b.setAttribute("aria-label",full);
+  b.append(u.img?img(u.img,""):el("span","",u.name.split(" ").pop()),el("b","",u.tier),el("em","",u.sm?"SM"+u.sm:"NEW"));
+  b.onclick=()=>$("picked").textContent=full;return b;
+}
+fetch("data.json").then(r=>r.json()).then(d=>{
+  $("asof").textContent=d.asOf;$("headline").textContent=d.headline;$("sub").textContent=d.sub;
+  const total=d.plan.reduce((s,p)=>s+p[1],0),bar=el("div","bar"),rows=el("div");
+  d.plan.forEach((p,i)=>{const s=el("i");s.style.width=p[1]/d.orbs*100+"%";s.style.background=i?"var(--gold)":"var(--fire)";bar.append(s);
+    const r=el("div","row");r.append(el("span","",p[0]),el("span","",p[1].toLocaleString("en-US")));rows.append(r)});
+  $("plan").append(el("div","mute",d.orbs.toLocaleString("en-US")+" orbs · "+(d.orbs-total).toLocaleString("en-US")+" left after both"),bar,rows);
+  const show=(id,list)=>{$(id).hidden=!(list&&list.length);return list||[]};
+  const units=list=>{const g=el("div","units");list.forEach(u=>g.append(tile(u)));return g};
+  const card=(n,box)=>{const c=el("article","ban");if(n.art)c.append(img(n.art,n.title,"art"));const p=el("div","pad");
+    p.append(el("h3","",n.title),el("p","",n.text));if(n.end)p.append(el("p","mute","ends "+day(n.end)+" ("+left(n.end)+")"));
+    if(n.units)p.append(units(n.units));c.append(p);$(box).append(c)};
+  show("s-today",d.today).forEach(t=>$("today").append(el("li","",t)));
+  show("s-now",d.expiring).filter(t=>new Date(t.end)>Date.now()).forEach(t=>{const h=(new Date(t.end)-Date.now())/36e5;const row=el("div","task"+(h<72?" hot":""));const body=el("div");body.style.flex="1";
+    body.append(el("b","",t.what),el("span","mute",t.gain+" · ends "+day(t.end)));if(t.art)body.append(img(t.art,t.what));
+    row.append(el("div","left",left(t.end)),body);$("now").append(row)});
+  show("s-news",d.news).forEach(n=>card(n,"news"));
+  show("s-events",d.events).forEach(n=>card(n,"events"));
+  show("s-orbs",d.orbsLeft).forEach(o=>{const r=el("div","orow"),a=el("span","",o.what);a.append(el("div","mute",o.until));r.append(a,el("span","",o.amount));$("orbsleft").append(r)});
+  show("s-unv",d.unverified).forEach(t=>$("unverified").append(el("li","",t)));
+  show("s-banners",d.banners);show("s-gq",d.gq&&d.gq.team);
+  d.banners.forEach(b=>{const c=el("article","ban "+b.verdict);if(b.art)c.append(img(b.art,b.title+" banner","art"));
+    const p=el("div","pad"),v=el("div","vr");v.append(el("h3","",b.title),el("span","stamp",b.label));
+    p.append(v,el("p","",b.why),el("p","mute",(b.cost?b.cost+" · ":"")+"ends "+day(b.end)+" ("+left(b.end)+")"),units(b.units));c.append(p);$("banners").append(c)});
+  if(d.gq){$("gqnote").textContent=d.gq.note||"";
+  $("gqwhen").textContent=day(d.gq.start)+" to "+day(d.gq.end);
+  d.gq.rules.forEach(r=>$("rules").append(el("span","",r)));
+  d.gq.team.forEach(u=>{const r=el("div","pick"),m=el("div");m.append(el("b","",u.name),el("span","mute",u.att+" · SM"+u.sm+" · "+u.note));
+    r.append(u.img?img(u.img,u.name):el("span"),m,el("span","role",u.role));$("team").append(r)});}
+}).catch(()=>{$("headline").textContent="The report did not load. Reload the page."});
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+{
+ "asOf": "Sunday, December 13",
+ "orbs": 8389,
+ "headline": "Summon on Refined 3",
+ "sub": "Two S and one A unit you don't have, for 1,250 orbs to step 5.",
+ "plan": [
+  [
+   "Refined 3",
+   1250
+  ],
+  [
+   "Virtuous, if Christmas doesn't beat it",
+   2550
+  ]
+ ],
+ "today": [
+  "PvP reopened at 18:00 today.",
+  "Guild Quest reopens Monday 12:00.",
+  "Daily missions reset at 12:00.",
+  "One free x10 summon is available every day."
+ ],
+ "expiring": [
+  {
+   "end": "2026-12-14T03:59:00-03:00",
+   "what": "Path to ★5+ Accessories quests",
+   "gain": "Accessories"
+  },
+  {
+   "end": "2026-12-15T03:59:00-03:00",
+   "what": "Tower of Ordeals",
+   "gain": "200 orbs, none cleared as of today"
+  },
+  {
+   "end": "2026-12-15T11:59:00-03:00",
+   "what": "CFYOW login bonus",
+   "gain": "50 orbs"
+  }
+ ],
+ "news": [
+  {
+   "title": "New resurrections",
+   "text": "You have Christmas 2022 Halibel (B) and Yoruichi (C) in gold, so both can be resurrected once at level 200. Both are good links. Tiers are for the resurrected forms.",
+   "units": [
+    {
+     "name": "Tier Halibel",
+     "ver": "Christmas 2022 version",
+     "att": "Heart",
+     "res": true
+    },
+    {
+     "name": "Yoruichi Shihoin",
+     "ver": "Christmas 2022 version",
+     "att": "Power",
+     "res": true
+    }
+   ]
+  }
+ ],
+ "banners": [
+  {
+   "name": "Thousand-Year Blood War Summons: Refined 3",
+   "title": "TYBW Refined 3",
+   "verdict": "go",
+   "label": "Summon",
+   "cost": "1,250 orbs to step 5",
+   "why": "Refined Ichigo, Giselle and Äs Nödt are all missing from your box."
+  },
+  {
+   "name": "Virtuous Summons: Thousand-Year Blood War",
+   "title": "Virtuous TYBW",
+   "verdict": "maybe",
+   "label": "Decide by Dec 20",
+   "cost": "2,550 orbs to step 12",
+   "why": "Rukia (S) and Riruka (A) are new to you. Wait to see the Christmas reveal."
+  },
+  {
+   "name": "Bright Summons: Burn the Witch Collaboration",
+   "title": "Burn the Witch",
+   "verdict": "skip",
+   "label": "Skip",
+   "cost": "",
+   "why": "You already own 7 of its 9 units."
+  },
+  {
+   "name": "CFYOW Glory Summons: The Alternate Rebirth, New Phase 1",
+   "title": "CFYOW Glory",
+   "verdict": "skip",
+   "label": "Skip",
+   "cost": "",
+   "why": "40 steps is too deep, even with Nnoitora missing."
+  },
+  {
+   "name": "The Calamity Tie-In Project Summons: Round 2 Redux",
+   "title": "Calamity Redux",
+   "verdict": "skip",
+   "label": "Skip",
+   "cost": "",
+   "why": "Your best unit here, TYBW 2026 Ichigo, is already yours."
+  }
+ ],
+ "gq": {
+  "start": "2026-12-14T12:00:00-03:00",
+  "end": "2026-12-17T12:00:00-03:00",
+  "rules": [
+   "Enemies: Human",
+   "Ranged up",
+   "Melee resisted",
+   "Watch for Freeze"
+  ],
+  "team": [
+   {
+    "name": "Ichigo Kurosaki",
+    "ver": "Thousand-Year Blood War 2026 version",
+    "att": "Speed",
+    "role": "Main",
+    "note": "Tops the regular boss rankings"
+   },
+   {
+    "name": "Bambietta Basterbine",
+    "ver": "Thousand-Year Blood War 2026 version",
+    "att": "Technique",
+    "role": "Extra boss",
+    "note": "Your best ranked pick there"
+   },
+   {
+    "name": "Ichigo Kurosaki",
+    "ver": "Thousand-Year Blood War 2026 version",
+    "att": "Power",
+    "role": "Backup",
+    "note": "Extra boss"
+   },
+   {
+    "name": "Balgo Ywain Parks and Osushi",
+    "ver": "Burn the Witch Parasol version",
+    "att": "Mind",
+    "role": "Backup",
+    "note": "Regular boss"
+   }
+  ],
+  "note": "Check transcendence on each pick: Nightmare needs more than 10 slot levels and yours aren't recorded. Score rewards (90 orbs) can be claimed again in this window."
+ },
+ "events": [
+  {
+   "title": "Free Brave Souls Summons",
+   "text": "One free x10 a day. Step 10 guarantees a ★5.",
+   "end": "2026-12-25T03:59:00-03:00",
+   "notice": "9492"
+  },
+  {
+   "title": "Limit Breaker (Speed)",
+   "text": "No Soul Tickets used. Stage 6 gives a Speed ★5 accessory ticket, stage 12 Golden Hammers and a Speed ★5 summons ticket.",
+   "end": "2026-12-31T03:59:00-03:00",
+   "notice": "9512"
+  },
+  {
+   "title": "Path of Unity co-op",
+   "text": "Event orders give up to 12 Secret Link Slot Potions.",
+   "end": "2026-12-20T03:59:00-03:00",
+   "notice": "9513"
+  },
+  {
+   "title": "Conquest Challenge",
+   "text": "Event point rewards include about 100 orbs.",
+   "end": "2026-12-31T03:59:00-03:00",
+   "notice": "9525"
+  },
+  {
+   "title": "Special Senkaimon: new stages",
+   "text": "Soul Reaper (Mind) stages 6 to 10 and Captain (Technique) stages 6 to 8. Medals buy scrolls, Secret Link Slot Potions and Lucky Box tickets.",
+   "notice": "9651"
+  },
+  {
+   "title": "Lucky Box season",
+   "text": "15 Golden Hammers in box 7, alternate Tsukishima in box 10.",
+   "end": "2027-02-28T03:59:00-03:00",
+   "notice": "9503"
+  }
+ ],
+ "orbsLeft": [
+  {
+   "what": "Permanent Special Senkaimon, first clears (estimate)",
+   "amount": "about 875",
+   "until": "no end"
+  },
+  {
+   "what": "Tower of Ordeals",
+   "amount": "200",
+   "until": "Dec 15"
+  },
+  {
+   "what": "December login bonus",
+   "amount": "110",
+   "until": "Dec 31"
+  },
+  {
+   "what": "Conquest Challenge rewards",
+   "amount": "100",
+   "until": "Dec 31"
+  },
+  {
+   "what": "Guild Quest score, Nightmare",
+   "amount": "90 twice a week",
+   "until": "recurring"
+  },
+  {
+   "what": "CFYOW login bonus",
+   "amount": "50",
+   "until": "Dec 15"
+  },
+  {
+   "what": "Resurrections you haven't done",
+   "amount": "75 each",
+   "until": "no end"
+  },
+  {
+   "what": "Each new ★5 pulled and maxed",
+   "amount": "125",
+   "until": "on pull"
+  }
+ ],
+ "unverified": [
+  "How much of each login bonus you already collected.",
+  "Transcendence on the Guild Quest picks.",
+  "Your orb count since December 13."
+ ]
+}

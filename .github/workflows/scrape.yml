@@ -4,7 +4,7 @@ on:
     - cron: "17 7 * * *"   # 04:17 Sao Paulo
   workflow_dispatch:
   push:
-    paths: ["scrape.py", "benchmark.py", "notices.py", ".github/workflows/scrape.yml"]
+    paths: ["scrape.py", "benchmark.py", "notices.py", "art.py", ".github/workflows/scrape.yml"]
 permissions:
   contents: write
 concurrency:
@@ -18,9 +18,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright numpy && playwright install --with-deps chromium
+      - run: pip install playwright numpy pillow && playwright install --with-deps chromium
       - run: python scrape.py
       - run: python notices.py
+        continue-on-error: true
+      - run: python art.py
         continue-on-error: true
       - run: python benchmark.py
         continue-on-error: true
