@@ -1,41 +1,20 @@
 {
  "calls": [
   {
+   "url": "https://bbs-simulator.com/cdn-cgi/rum?",
+   "method": "POST"
+  },
+  {
+   "url": "https://bbs-simulator.com/cdn-cgi/rum?",
+   "method": "POST"
+  },
+  {
    "url": "https://urahara-shop.red/tv-static-thumb.webp?v=2",
    "method": "GET"
   },
   {
    "url": "https://urahara-shop.red/index.html",
    "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/MetaLoad/home",
-   "method": "GET",
-   "post": "",
-   "body": {
-    "thumbUrl": "https://urahara-shop.red/img-kisuke-pet.png",
-    "appUrlBase": "https://urahara-shop.red/home",
-    "title": {
-     "en": "Urahara Shop",
-     "fr": "Urahara Shop",
-     "ja": "Urahara Shop"
-    },
-    "description": {
-     "en": "Bleach Brave Souls character database. Explore stats, art, and guides.",
-     "fr": "Base de données de personnages Bleach Brave Souls. Explorez les stats, les illustrations et les guides.",
-     "ja": "BLEACH Brave Souls（ブレソル）キャラクター図鑑。ステータス、イラスト、攻略情報をチェック。"
-    }
-   }
-  },
-  {
-   "url": "https://api.urahara-shop.red/DataLoad/AppVersion",
-   "method": "GET",
-   "post": "",
-   "body": {
-    "bundleVersion": "18.3.0",
-    "updateDate": 1797001217337,
-    "failflag": ""
-   }
   },
   {
    "url": "https://api.urahara-shop.red/DataLoad/GetGlobalValues",
@@ -217,288 +196,25 @@
    }
   },
   {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetRarityBg?bgAsset=default_raritybg_6",
-   "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/DataLoad/GetCharacters",
-   "method": "POST",
-   "post": "[\"nQDu\",\"nP4z\",\"nQDA\",\"nP72\",\"nP8G\",\"nP8F\",\"nP8v\",\"nP9l\",\"nQAV\"]",
+   "url": "https://api.urahara-shop.red/MetaLoad/guides",
+   "method": "GET",
+   "post": "",
    "body": {
-    "nP4z": {
-     "full_name": {
-      "content_en": "White Ichigo",
-      "content_fr": "White Ichigo",
-      "content_ja": "白一護"
-     },
-     "name": {
-      "content_en": "White Ichigo",
-      "content_fr": "White Ichigo",
-      "content_ja": "白一護"
-     },
-     "char_ver": {
-      "content_en": "Fully-Hollowfied version",
-      "content_fr": "version transformation totale",
-      "content_ja": "完全虚化ver."
-     },
-     "id": "nP4z::White_Ichigo",
-     "character_element": 2,
-     "is_resurrect": 0,
-     "rarity": 6,
-     "character_category": "normal",
-     "resource_2d_id": "n1-Mg",
-     "background_image_path": ""
+    "thumbUrl": "https://urahara-shop.red/img-kisuke-pet.png",
+    "appUrlBase": "https://urahara-shop.red/guides",
+    "title": {
+     "en": "Guides",
+     "fr": "Guides",
+     "ja": "Guides"
     },
-    "nP72": {
-     "full_name": {
-      "content_en": "Rukia Kuchiki",
-      "content_fr": "Rukia Kuchiki",
-      "content_ja": "朽木ルキア"
-     },
-     "name": {
-      "content_en": "Rukia",
-      "content_fr": "Rukia",
-      "content_ja": "朽木ルキア"
-     },
-     "char_ver": {
-      "content_en": "",
-      "content_fr": "",
-      "content_ja": ""
-     },
-     "id": "nP72::Rukia",
-     "character_element": 1,
-     "is_resurrect": 0,
-     "rarity": 6,
-     "character_category": "normal",
-     "resource_2d_id": "nTJ",
-     "background_image_path": ""
-    },
-    "nP8F": {
-     "full_name": {
-      "content_en": "Sosuke Aizen",
-      "content_fr": "Sôsuke Aizen",
-      "content_ja": "藍染惣右介"
-     },
-     "name": {
-      "content_en": "Aizen",
-      "content_fr": "Aizen",
-      "content_ja": "藍染惣右介"
-     },
-     "char_ver": {
-      "content_en": "Fierce Battle version",
-      "content_fr": "version Fierce Battle",
-      "content_ja": "Fierce battle ver."
-     },
-     "id": "nP8F::Aizen",
-     "character_element": 1,
-     "is_resurrect": 0,
-     "rarity": 6,
-     "character_category": "normal",
-     "resource_2d_id": "nUC",
-     "background_image_path": ""
-    },
-    "nP8G": {
-     "full_name": {
-      "content_en": "Kenpachi Zaraki",
-      "content_fr": "Kenpachi Zaraki",
-      "content_ja": "更木剣八"
-     },
-     "name": {
-      "content_en": "Kenpachi",
-      "content_fr": "Kenpachi",
-      "content_ja": "更木剣八"
-     },
-     "char_ver": {
-      "content_en": "Fierce Battle version",
-      "content_fr": "version Fierce Battle",
-      "content_ja": "Fierce battle ver."
-     },
-     "id": "nP8G::Kenpachi",
-     "character_element": 2,
-     "is_resurrect": 0,
-     "rarity": 6,
-     "character_category": "normal",
-     "resource_2d_id": "nUD",
-     "background_image_path": ""
-    },
-    "nP8v": {
-     "full_name": {
-      "content_en": "Kisuke Urahara",
-      "content_fr": "Kisuke Urahara",
-      "content_ja": "浦原喜助"
-     },
-     "name": {
-      "content_en": "Kisuke",
-      "content_fr": "Kisuke",
-      "content_ja": "浦原喜助"
-     },
-     "char_ver": {
-      "content_en": "Fierce Battle version",
-      "content_fr": "version Fierce Battle",
-      "content_ja": "Fierce battle ver."
-     },
-     "id": "nP8v::Kisuke",
-     "character_element": 5,
-     "is_resurrect": 0,
-     "rarity": 6,
-     "character_category": "normal",
-     "resource_2d_id": "nVd",
-     "background_image_path": ""
-    },
-    "nP9l": {
-     "full_name": {
-      "content_en": "Yoruichi & Soi Fon",
-      "content_fr": "Yoruichi/Soi Fon",
-      "content_ja": "夜一＆砕蜂"
-     },
-     "name": {
-      "content_en": "Yoruichi & Soi Fon",
-      "content_fr": "Yoruichi/Soi Fon",
-      "content_ja": "夜一＆砕蜂"
-     },
-     "char_ver": {
-      "content_en": "Redux version",
-      "content_fr": "version Redux",
-      "content_ja": "Reboot scene ver."
-     },
-     "id": "nP9l::Yoruichi_&_Soi_Fon",
-     "character_element": 5,
-     "is_resurrect": 0,
-     "rarity": 6,
-     "character_category": "normal",
-     "resource_2d_id": "nW7",
-     "background_image_path": ""
-    },
-    "nQAV": {
-     "full_name": {
-      "content_en": "Byakuya Kuchiki",
-      "content_fr": "Byakuya Kuchiki",
-      "content_ja": "朽木白哉"
-     },
-     "name": {
-      "content_en": "Byakuya",
-      "content_fr": "Byakuya",
-      "content_ja": "朽木白哉"
-     },
-     "char_ver": {
-      "content_en": "Fierce Battle version",
-      "content_fr": "version Fierce Battle",
-      "content_ja": "Fierce battle ver."
-     },
-     "id": "nQAV::Byakuya",
-     "character_element": 5,
-     "is_resurrect": 0,
-     "rarity": 6,
-     "character_category": "normal",
-     "resource_2d_id": "n1-CN",
-     "background_image_path": ""
-    },
-    "nQDA": {
-     "full_name": {
-      "content_en": "Ichigo Kurosaki",
-      "content_fr": "Ichigo Kurosaki",
-      "content_ja": "黒崎一護"
-     },
-     "name": {
-      "content_en": "Ichigo",
-      "content_fr": "Ichigo",
-      "content_ja": "黒崎一護"
-     },
-     "char_ver": {
-      "content_en": "9th Anniversary Renewed version",
-      "content_fr": "version spéciale 9 ans Renewed",
-      "content_ja": "9周年記念Special anew ver."
-     },
-     "id": "nQDA::Ichigo",
-     "character_element": 3,
-     "is_resurrect": 0,
-     "rarity": 6,
-     "character_category": "normal",
-     "resource_2d_id": "nck",
-     "background_image_path": ""
-    },
-    "nQDu": {
-     "full_name": {
-      "content_en": "Ichigo Kurosaki",
-      "content_fr": "Ichigo Kurosaki",
-      "content_ja": "黒崎一護"
-     },
-     "name": {
-      "content_en": "Ichigo",
-      "content_fr": "Ichigo",
-      "content_ja": "黒崎一護"
-     },
-     "char_ver": {
-      "content_en": "Crescent Veil version",
-      "content_fr": "version Crescent Veil",
-      "content_ja": "Crescent Veil ver."
-     },
-     "id": "nQDu::Ichigo",
-     "character_element": 4,
-     "is_resurrect": 0,
-     "rarity": 6,
-     "character_category": "normal",
-     "resource_2d_id": "ndv",
-     "background_image_path": ""
+    "description": {
+     "en": "View guides and character rankings for Guild Quests, Limit Breaker Quests, and Senkaimon Quests.",
+     "fr": "Consultez les guides et les classements de personnages pour les Quêtes de groupe, les Quêtes de suppression de limite et",
+     "ja": "グループバトル、限界討伐クエスト、穿界門クエストの攻略情報とキャラクターランキングをチェック。"
     }
    }
-  },
-  {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nTJ&isThumb=false",
-   "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=n1-Mg&isThumb=false",
-   "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nUD&isThumb=false",
-   "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nUC&isThumb=false",
-   "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nW7&isThumb=false",
-   "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nVd&isThumb=false",
-   "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=n1-CN&isThumb=false",
-   "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=ndv&isThumb=false",
-   "method": "GET"
-  },
-  {
-   "url": "https://api.urahara-shop.red/AssetLoad/GetCharaImg?characterAsset=nck&isThumb=false",
-   "method": "GET"
-  },
-  {
-   "url": "https://bbs-simulator.com/cdn-cgi/rum?",
-   "method": "POST"
   }
  ],
- "urahara_home": {
-  "url": "https://urahara-shop.red/home/en",
-  "text": "Urahara Shop\n\nBleach Brave Souls character database. Explore stats, art, and guides.\n\nUrahara Shop\n\nBLEACH Brave Souls（ブレソル）キャラクター図鑑。ステータス、イラスト、攻略情報をチェック。\n\nUrahara Shop\n\nBase de données de personnages Bleach Brave Souls. Explorez les stats, les illustrations et les guides.\n\nUrahara Shop\nStorefront\nNotices\nCharacters\nAccessories\nDamage Calculator\nGuides\nFind Player\nGuild Rankings\nCredits\n English \n Français \n 日本語 \nSITE LAST UPDATED:\n12/11/2026\n3:00:17 PM\nAUTO UPDATE [OK]\nGAME VERSION\n18.3.0\n[2026-10-13] Updates\nNew:\nGuild Page\n– View guild members and guild details\n– Share your guild via URL\n– Guild page is accessible from Find Player and Guild Rankings\nGuild Rankings\n– View previous week rankings and scores\nBugfixes:\n– Corrected calculation for Enemies Defeated Bonus skills\n◄\nClose\n►\n© 2026 Urahara Shop > admin@urahara-shop.red\nBLEACH™ and Bleach: Brave Souls™ are the property of their respective owners.\n  ©Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot\n  ©KLabGames\nUrahara Shop is an unofficial fan site and is not affiliated with, endorsed by, or sponsored by Tite Kubo, Shueisha, TV TOKYO, dentsu, Pierrot, KLabGames, or any other official parties. All trademarks and copyrights belong to their respective owners.",
-  "links": [
-   "/home/en",
-   "/notices/en",
-   "/characters/en",
-   "/accessories/en",
-   "/calculator/en",
-   "/guides/en",
-   "/player/en",
-   "/guildranking/en",
-   "/credits/en"
-  ]
- },
  "senkaimon": {
   "url": "https://bbs-simulator.com/senkaimon",
   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nLight\n \n\n\n\n\nMainExtra Floors\n\n\n51015202550\nShowing 1-6 results of 6\n\n\nName\nSenkaimon (Path of Valor)\nSenkaimon (Warrior's Path)\nSenkaimon (4th Anniversary Tower of Forging)\nSenkaimon (Tower of Ordeals)\nSenkaimon (3rd Anniversary Tower of Forging)\nSenkaimon (Tower of Forging)\n\n\n<1>\n\n\n51015202550\nShowing 1-10 results of 24\n\n\nName\nSenkaimon Round 24 Extra Floors\nSenkaimon Round 23 Extra Floors\nSenkaimon Round 22 Extra Floors\nSenkaimon Round 21 Extra Floors\nSenkaimon Round 20 Extra Floors\nSenkaimon Round 19 Extra Floors\nSenkaimon Round 18 Extra Floors\nSenkaimon Round 17 Extra Floors\nSenkaimon Round 16 Extra Floors\nSenkaimon Round 15 Extra Floors\n\n\n<123>\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv2.10.1",
@@ -537,6 +253,442 @@
   ]
  },
  "tower": {
-  "error": "Locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Human Tower (Mind)\", exact=True).first\n"
+  "url": "https://bbs-simulator.com/senkaimon/details?id=MTAwMDY=",
+  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nLight\n \n\n\n\nSenkaimon (Path of Valor)\nPrevious Floor\nNext Floor\n\n\nThe Path of Valor: Stage 1\nThe Path of Valor: Stage 2\nThe Path of Valor: Stage 3\nThe Path of Valor: Stage 4\nThe Path of Valor: Stage 5\nThe Path of Valor: Stage 6\nThe Path of Valor: Stage 7\nThe Path of Valor: Stage 8\nThe Path of Valor: Stage 9\nThe Path of Valor: Stage 10\nThe Path of Valor: Stage 11\nThe Path of Valor: Stage 12\nThe Path of Valor: Stage 13\nThe Path of Valor: Stage 14\nThe Path of Valor: Stage 15\nThe Path of Valor: Stage 16\nThe Path of Valor: Stage 17\nThe Path of Valor: Stage 18\nThe Path of Valor: Stage 19\nThe Path of Valor: Stage 20\nThe Path of Valor: Stage 21\nThe Path of Valor: Stage 22\nThe Path of Valor: Stage 23\nThe Path of Valor: Stage 24\nThe Path of Valor: Stage 25\n\n\nThe Path of Valor: Stage 1\nRules\nMelee resistance\nPower Attribute damage x2\nKiller Effect x5\nRewards\n600\n600\n600\n600\n600\nBoss\n\nStaminaAttack\n\n500\n1M\nMobs\n\nStaminaAttack\n\n350\n50K\n388\n200K\n330\n80K\n350\n50K\n325\n80K\n350\n50K\n325\n80K\n330\n80K\n352\n150K\n350\n50K\nPerfectOkayHard\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv2.10.1",
+  "links": [
+   "/",
+   "/accessories",
+   "/artwork",
+   "/builder",
+   "/characters",
+   "/epic_raid",
+   "/excoop",
+   "/guild_quest",
+   "/news",
+   "/senkaimon",
+   "/simulator",
+   "/story",
+   "/thanks",
+   "https://www.patreon.com/Souldex",
+   "#"
+  ]
+ },
+ "tower_imgs": [
+  [
+   "",
+   "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png",
+   null
+  ],
+  [
+   "Item",
+   "https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png",
+   null
+  ],
+  [
+   "Item Overlay",
+   "https://bucket.bbs-simulator.com/item/5501-d6f11f48-3966-4c8b-9ab5-547106e28c9b.png",
+   null
+  ],
+  [
+   "Item Frame",
+   "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png",
+   null
+  ],
+  [
+   "Item",
+   "https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png",
+   null
+  ],
+  [
+   "Item Overlay",
+   "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png",
+   null
+  ],
+  [
+   "Item Frame",
+   "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png",
+   null
+  ],
+  [
+   "Item",
+   "https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png",
+   null
+  ],
+  [
+   "Item Overlay",
+   "https://bucket.bbs-simulator.com/item/5401-2b8a1795-a049-47c8-99e9-e42a1675d5c9.png",
+   null
+  ],
+  [
+   "Item Frame",
+   "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png",
+   null
+  ],
+  [
+   "Item",
+   "https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png",
+   null
+  ],
+  [
+   "Item Overlay",
+   "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png",
+   null
+  ],
+  [
+   "Item Frame",
+   "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png",
+   null
+  ],
+  [
+   "Item",
+   "https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png",
+   null
+  ],
+  [
+   "Item Overlay",
+   "https://bucket.bbs-simulator.com/item/5301-dc8443ee-25ab-49d7-b9f4-2ba9b0924d39.png",
+   null
+  ],
+  [
+   "Item Frame",
+   "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/character/bg_5-46da8a2a-d62f-470f-bae0-4d448c56f41d.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/0857-d968fe81-5513-4796-bd15-8e89728f3c41.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/frame_5-48b1418d-2dd8-4768-adee-793c66c32cca.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_0001-1cce5c4f-118f-4531-9433-5d6ecc9377ea.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1012-2a22367a-d918-4769-97d9-7a763ec5250d.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1010-15c814ed-19f9-464a-84c0-e485c6de3700.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_0001-1cce5c4f-118f-4531-9433-5d6ecc9377ea.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1009-2a89759d-d8f2-438e-b46f-511db32e875d.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1001-cf6d720d-b24b-4f29-afc5-72fb2e6e3bb3.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1009-2a89759d-d8f2-438e-b46f-511db32e875d.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1010-15c814ed-19f9-464a-84c0-e485c6de3700.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_0004-07e1a51d-2cd0-4b6c-8bf8-b4a1d513070d.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/enemy_ZK_1001-cf6d720d-b24b-4f29-afc5-72fb2e6e3bb3.png",
+   null
+  ],
+  [
+   "Character Frame",
+   "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/0556-18c6aa2d-2890-42fc-ac7b-d8b62f9c6007.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/1222-af80ecb5-1399-4a04-858d-25bdb880d271.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/1175-8ad205c6-4eb9-46f8-a13d-f47950229ebc.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/1114-d7a4331a-88a4-4210-b912-ff808209d43d.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/1095-728eaae4-0019-46a8-970b-e5d781c9aab0.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/1049-218dbaa9-4f0f-47eb-a7e5-94f45db0bd77.png",
+   null
+  ],
+  [
+   "Character Attribute",
+   "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png",
+   null
+  ],
+  [
+   "Character Background",
+   "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png",
+   null
+  ],
+  [
+   "Character Portrait",
+   "https://bucket.bbs-simulator.com/character/0999-6c8e7b1b-e9bb-4b94-bee7-ff5660d4778b.png",
+   null
+  ]
+ ],
+ "tower_html": "<html lang=\"en\"><head><base href=\"/\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,shrink-to-fit=no\"><meta name=\"author\" content=\"Souldex\"><link rel=\"shortcut icon\" href=\"/favicon.ico\" type=\"image/x-icon\"><link rel=\"icon\" href=\"/favicon.ico\" type=\"image/x-icon\"><link rel=\"manifest\" href=\"/manifest.json\"><meta name=\"theme-color\" content=\"#000000\"><meta content=\"text/html; charset=UTF-8\"><link rel=\"manifest\" href=\"/manifest.json\"><title>Senkaimon Path of Valor</title><link href=\"https://bbs-simulator.com/static/css/main.0231ff4b.chunk.css\" rel=\"stylesheet\"><link rel=\"preload\" href=\"https://adservice.google.co.in/adsid/integrator.js?domain=bbs-simulator.com\"><link rel=\"preload\" href=\"https://adservice.google.com/adsid/integrator.js?domain=bbs-simulator.com\"><meta charset=\"utf-8\"><meta name=\"description\" content=\"Senkaimon (Path of Valor) details for 25 stages\"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id=\"root\" style=\"height: auto !important;\"><div class=\"body dark-theme\" style=\"height: auto !important; min-height: 0px !important;\"><nav class=\"header dark-theme navbar navbar-expand-lg navbar-dark sticky-top\"><button type=\"button\" class=\"navbar-toggler collapsed\"><span class=\"navbar-toggler-icon\"></span></button><div class=\"navbar-collapse collapse\" id=\"responsive-navbar-nav\"><div class=\"mr-auto navbar-nav\"><a href=\"/\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Home</div></a><a href=\"/accessories\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Accessories</div></a><a href=\"/artwork\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Artwork</div></a><a href=\"/builder\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Builder</div></a><a href=\"/characters\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Characters</div></a><a href=\"/epic_raid\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Epic Raid</div></a><a href=\"/excoop\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Ex Co-op</div></a><a href=\"/guild_quest\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Guild Quest</div></a><a href=\"/news\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">News</div></a><a href=\"/senkaimon\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"header-button-active\">Senkaimon</div></a><a href=\"/simulator\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Simulator</div></a><a href=\"/story\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Story</div></a><a href=\"/thanks\" class=\"header-dark text-center active nav-link nav-link\"><div class=\"\">Thanks</div></a></div><br><div class=\"navbar-nav\"><div class=\"nav-item\"><button type=\"button\" class=\"btn btn-light\">Light</button></div>&nbsp;<div class=\"nav-item\"><a href=\"https://www.patreon.com/Souldex\"><img src=\"https://c5.patreon.com/external/logo/become_a_patron_button@2x.png\" class=\"\" style=\"height: 36px;\"></a></div></div></div></nav><div class=\"body dark-theme\" style=\"height: auto !important; min-height: 0px !important;\"><div class=\"container\" style=\"height: auto !important;\"><br><br><div class=\"card\"><div class=\"w-100 card-title-dark card-header\"><b>Senkaimon (Path of Valor)</b></div><div class=\"w-100 card-body\"><div class=\"row\"><div class=\"col\"><button disabled=\"\" type=\"button\" class=\"warning-dark btn btn-warning\"><b>Previous Floor</b></button></div><div class=\"col\"><button type=\"button\" class=\"warning-dark btn btn-warning\"><b>Next Floor</b></button></div></div><br><div class=\"row\"><div class=\"col\"><select class=\"form-control\"><option value=\"0\">The Path of Valor: Stage 1</option><option value=\"1\">The Path of Valor: Stage 2</option><option value=\"2\">The Path of Valor: Stage 3</option><option value=\"3\">The Path of Valor: Stage 4</option><option value=\"4\">The Path of Valor: Stage 5</option><option value=\"5\">The Path of Valor: Stage 6</option><option value=\"6\">The Path of Valor: Stage 7</option><option value=\"7\">The Path of Valor: Stage 8</option><option value=\"8\">The Path of Valor: Stage 9</option><option value=\"9\">The Path of Valor: Stage 10</option><option value=\"10\">The Path of Valor: Stage 11</option><option value=\"11\">The Path of Valor: Stage 12</option><option value=\"12\">The Path of Valor: Stage 13</option><option value=\"13\">The Path of Valor: Stage 14</option><option value=\"14\">The Path of Valor: Stage 15</option><option value=\"15\">The Path of Valor: Stage 16</option><option value=\"16\">The Path of Valor: Stage 17</option><option value=\"17\">The Path of Valor: Stage 18</option><option value=\"18\">The Path of Valor: Stage 19</option><option value=\"19\">The Path of Valor: Stage 20</option><option value=\"20\">The Path of Valor: Stage 21</option><option value=\"21\">The Path of Valor: Stage 22</option><option value=\"22\">The Path of Valor: Stage 23</option><option value=\"23\">The Path of Valor: Stage 24</option><option value=\"24\">The Path of Valor: Stage 25</option></select></div></div><br><div class=\"row\"><div class=\"col\"><div class=\"card\"><div class=\"card-title h5\"><b>The Path of Valor: Stage 1</b></div><div class=\"w-100 card-body\"><div class=\"card\"><div class=\"w-100 card-title-dark card-header\"><b>Rules</b></div><div class=\"w-100 card-body\"><div class=\"list-group list-group-flush\"><div class=\"list-group-item\"><b>Melee resistance</b></div><div class=\"list-group-item\"><b>Power Attribute damage x2</b></div><div class=\"list-group-item\"><b>Killer Effect x5</b></div></div></div></div><div class=\"card\"><div class=\"w-100 card-title-dark card-header\"><b>Rewards</b></div><div class=\"card-body\"><div class=\"row\"><div class=\"col\"><div class=\"card-deck\"><div class=\"row\"><div class=\"col\"><div class=\"card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png\" alt=\"Item\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/item/5501-d6f11f48-3966-4c8b-9ab5-547106e28c9b.png\" alt=\"Item Overlay\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png\" alt=\"Item Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><span class=\"dark-dark badge badge-dark\" style=\"position: absolute; top: 0px; right: 0px; z-index: 5;\">600</span></div></div></div><div class=\"col\"><div class=\"card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png\" alt=\"Item\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png\" alt=\"Item Overlay\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png\" alt=\"Item Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><span class=\"dark-dark badge badge-dark\" style=\"position: absolute; top: 0px; right: 0px; z-index: 5;\">600</span></div></div></div><div class=\"col\"><div class=\"card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png\" alt=\"Item\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/item/5401-2b8a1795-a049-47c8-99e9-e42a1675d5c9.png\" alt=\"Item Overlay\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png\" alt=\"Item Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><span class=\"dark-dark badge badge-dark\" style=\"position: absolute; top: 0px; right: 0px; z-index: 5;\">600</span></div></div></div><div class=\"col\"><div class=\"card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png\" alt=\"Item\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png\" alt=\"Item Overlay\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png\" alt=\"Item Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><span class=\"dark-dark badge badge-dark\" style=\"position: absolute; top: 0px; right: 0px; z-index: 5;\">600</span></div></div></div><div class=\"col\"><div class=\"card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png\" alt=\"Item\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/item/5301-dc8443ee-25ab-49d7-b9f4-2ba9b0924d39.png\" alt=\"Item Overlay\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png\" alt=\"Item Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><span class=\"dark-dark badge badge-dark\" style=\"position: absolute; top: 0px; right: 0px; z-index: 5;\">600</span></div></div></div></div></div></div></div></div></div><div class=\"card\"><div class=\"w-100 card-title-dark card-header\"><b>Boss</b></div><p class=\"card-text\"><span class=\"success-dark badge badge-success\">Stamina</span><span class=\"danger-dark badge badge-danger\">Attack</span></p><div class=\"card-body\"><div class=\"row\"><div class=\"col\"><div class=\"card-deck\"><div class=\"row\"><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_5-46da8a2a-d62f-470f-bae0-4d448c56f41d.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/0857-d968fe81-5513-4796-bd15-8e89728f3c41.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/frame_5-48b1418d-2dd8-4768-adee-793c66c32cca.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">500</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">1M</span></div></div></div><div class=\"col\"></div><div class=\"col\"></div><div class=\"col\"></div><div class=\"col\"></div></div></div></div></div></div></div><div class=\"card\"><div class=\"w-100 card-title-dark card-header\"><b>Mobs</b></div><p class=\"card-text\"><span class=\"success-dark badge badge-success\">Stamina</span><span class=\"danger-dark badge badge-danger\">Attack</span></p><div class=\"card-body\"><div class=\"row\"><div class=\"col\"><div class=\"card-deck\"><div class=\"row\"><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_0001-1cce5c4f-118f-4531-9433-5d6ecc9377ea.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">350</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">50K</span></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_1012-2a22367a-d918-4769-97d9-7a763ec5250d.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">388</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">200K</span></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_1010-15c814ed-19f9-464a-84c0-e485c6de3700.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">330</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">80K</span></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_0001-1cce5c4f-118f-4531-9433-5d6ecc9377ea.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">350</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">50K</span></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_1009-2a89759d-d8f2-438e-b46f-511db32e875d.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">325</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">80K</span></div></div></div></div></div><div class=\"card-deck\"><div class=\"row\"><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_1001-cf6d720d-b24b-4f29-afc5-72fb2e6e3bb3.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">350</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">50K</span></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_1009-2a89759d-d8f2-438e-b46f-511db32e875d.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">325</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">80K</span></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_1010-15c814ed-19f9-464a-84c0-e485c6de3700.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">330</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">80K</span></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_0004-07e1a51d-2cd0-4b6c-8bf8-b4a1d513070d.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">352</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">150K</span></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/enemy/1-35c1f52e-3af4-4992-8c4a-d6a0725c1b38.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/enemy_ZK_1001-cf6d720d-b24b-4f29-afc5-72fb2e6e3bb3.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png\" alt=\"Character Frame\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 3;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"><span class=\"danger-dark badge badge-danger\" style=\"font-size: 10px; position: absolute; bottom: 0px; right: 0px; z-index: 6;\">350</span><span class=\"success-dark badge badge-success\" style=\"font-size: 10px; position: absolute; top: 0px; left: 0px; z-index: 6;\">50K</span></div></div></div></div></div></div></div></div></div><nav class=\"nav-tabs-dark nav card-header-tabs nav-tabs nav-fill\"><a href=\"#\" class=\"nav-item nav-link active\">Perfect</a><a href=\"#\" tabindex=\"-1\" class=\"nav-item nav-link\">Okay</a><a href=\"#\" tabindex=\"-1\" class=\"nav-item nav-link\">Hard</a></nav><div class=\"tab-content\"><div class=\"fade nav-tabs-dark tab-pane active show\"><div class=\"card\"><div class=\"card-body\"><div class=\"row\"><div class=\"col\"><div class=\"card-deck\"><div class=\"row\"><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/0556-18c6aa2d-2890-42fc-ac7b-d8b62f9c6007.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/1222-af80ecb5-1399-4a04-858d-25bdb880d271.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/1175-8ad205c6-4eb9-46f8-a13d-f47950229ebc.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/1114-d7a4331a-88a4-4210-b912-ff808209d43d.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/1095-728eaae4-0019-46a8-970b-e5d781c9aab0.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div></div></div><div class=\"card-deck\"><div class=\"row\"><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/1049-218dbaa9-4f0f-47eb-a7e5-94f45db0bd77.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/0999-6c8e7b1b-e9bb-4b94-bee7-ff5660d4778b.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/0962-f31982c7-b88e-40de-9fd2-a4fd3f97c69d.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/0944-b516ca5c-03ef-4f3b-898d-07899ee99849.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/0859-682bac64-e823-4406-8cb8-1411efd151e9.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div></div></div><div class=\"card-deck\"><div class=\"row\"><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/0741-6b423acc-8ef9-4e5c-9045-583419c231d0.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/0465-4d4e2adb-57a8-4d24-8bbc-d11b0dee05ab.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"></div><div class=\"col\"></div><div class=\"col\"></div></div></div></div></div></div></div></div><div class=\"fade nav-tabs-dark tab-pane\"><div class=\"card\"><div class=\"card-body\"><div class=\"row\"><div class=\"col\"><div class=\"card-deck\"><div class=\"row\"><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/0560-8a6ecb66-3453-41a6-88ba-63b47d153d5b.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/1255-94aac7d4-a6ee-4e75-817f-917420379558.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/1184-9e45304d-07a3-42bf-8524-9fe2d44ae91d.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/1126-c3336387-c3f6-4976-b707-9caffec9b8df.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card-img-overlay\" style=\"position: relative; width: 128px; height: 128px; top: 0%; left: 0%; z-index: 1;\"><img src=\"https://bucket.bbs-simulator.com/character/1080-925fb6bf-e6d3-4eb2-969e-3469a13c4957.png\" alt=\"Character Portrait\" style=\"position: absolute; width: 100%; height: 100%; top: 0%; left: 0%; z-index: 2;\"><img src=\"https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png\" alt=\"Character Attribute\" style=\"position: absolute; width: 34px; height: 38px; bottom: 4px; left: 3px; z-index: 4;\"></div></div></div></div></div><div class=\"card-deck\"><div class=\"row\"><div class=\"col\"><div class=\"card card\"><img class=\"card-img\" src=\"https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png\" alt=\"Character Background\" style=\"width: 128px; position: absolute;\"><div class=\"card",
+ "guides": {
+  "url": "https://urahara-shop.red/guides/en",
+  "text": "Guides\n\nView guides and character rankings for Guild Quests, Limit Breaker Quests, and Senkaimon Quests.\n\nGuides\n\nグループバトル、限界討伐クエスト、穿界門クエストの攻略情報とキャラクターランキングをチェック。\n\nGuides\n\nConsultez les guides et les classements de personnages pour les Quêtes de groupe, les Quêtes de suppression de limite et les Quêtes Senkaimon.\n\nUrahara Shop\nStorefront\nNotices\nCharacters\nAccessories\nDamage Calculator\nGuides\nFind Player\nGuild Rankings\nCredits\n English \n Français \n 日本語 \nQuest Guides\n[2026-10-13] Updates\nNew:\nGuild Page\n– View guild members and guild details\n– Share your guild via URL\n– Guild page is accessible from Find Player and Guild Rankings\nGuild Rankings\n– View previous week rankings and scores\nBugfixes:\n– Corrected calculation for Enemies Defeated Bonus skills\n◄\nClose\n►\n© 2026 Urahara Shop > admin@urahara-shop.red\nBLEACH™ and Bleach: Brave Souls™ are the property of their respective owners.\n  ©Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot\n  ©KLabGames\nUrahara Shop is an unofficial fan site and is not affiliated with, endorsed by, or sponsored by Tite Kubo, Shueisha, TV TOKYO, dentsu, Pierrot, KLabGames, or any other official parties. All trademarks and copyrights belong to their respective owners.",
+  "links": [
+   "/home/en",
+   "/notices/en",
+   "/characters/en",
+   "/accessories/en",
+   "/calculator/en",
+   "/guides/en",
+   "/player/en",
+   "/guildranking/en",
+   "/credits/en"
+  ]
  }
 }
