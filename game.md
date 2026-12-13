@@ -42,5 +42,32 @@ Sources: in-game Help and notices (mirrored at urahara-shop.red/notices/en), off
 - Exchanges: Guild Quest Medals (some limits reset every 4 weeks), Senkaimon medals, event/conquest medals, raid medals.
 - Paid monthly packs ("Vol."): about 126 / 216 / 435 orbs (22 / 41 / 77 free), with tickets and potions.
 
-## Not yet researched
-Extreme Co-Op, exact daily/weekly order rewards, current exchange shop contents, lv200 orb amount.
+## Extreme Co-Op
+- Periodic (12/6 to 12/13 12:00 run is over; next from 1/4 19:00 game time). Needs Brave Battle 7th Seat or above. One attribute boosted, others at half stats; bosses may resist melee or ranged.
+- Rewards: Editing Brushes, accessory tickets, medals. Medals carry over; the exchange resets each run.
+
+## Brave Battles (PvP)
+- 11 leagues (10th to 3rd Seat, Lieutenant, Captain, Head Captain); weekly promotion/demotion; rewards better in higher leagues; win streaks multiply score.
+- Arena: real-time, 6* only, no tickets.
+
+## Accessories (more)
+- Two effects at 5* and 5+; second effect is random. Re-roll by fusing another 5* or using Editing Brushes (Super Brushes guarantee an all-stat or max single-stat roll). Fodder is spent even if you keep the old effect.
+- 5+ keeps the second effect. Same accessory in 5* and 5+ cannot be worn together.
+- Recycle two 4* into a different random 4* (40,000 coins).
+
+## More growth resources
+- Special Move level: duplicate, Special Move Source, or Special Move Points (resurrected units, Training Grounds). Carries through Ascension and Resurrection.
+- Transcendence: attribute and affiliation Scrolls, Essence and Quintessence Scrolls.
+- Link slots: Link Slot Potions.
+- Proficiency Slots: 3 per 5*+ unit (not raid drops), random rolls with Proficiency Points; kept through Awakening/Resurrection.
+- Familiars: matter in Epic Raids only; powered with coins and Spirits.
+- Path of Unity co-op (12/11 to 12/20): Secret Link Slot Potions from event orders.
+
+## Lucky Box
+- Season 12/9 to 2/28, 10 boxes, progress resets between seasons; points and tickets carry over. Rewards include 5* tickets, scrolls, Secret Link Slot Potions, 15 Golden Hammers (box 7), Tsukishima alternate attribute (box 10).
+
+## Accessory events
+- Path to 5+: quests 12/7 to 12/14 03:59 (one extra quest per day), point lottery to 12/21 03:59. Golden and Silver Hammers, 5* accessory tickets.
+
+## Still unknown
+Daily/weekly order rewards and exchange shop item lists (icons in notices, need screenshots), lv200 orb amount, league reward tables.
