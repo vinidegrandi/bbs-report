@@ -1,18 +1,1036 @@
 {
- "fetched_at_utc": "2026-12-13T17:30:16+00:00",
+ "fetched_at_utc": "2026-12-13T17:32:48+00:00",
  "ok": true,
  "pages": [
   {
    "url": "https://bbs-simulator.com/",
    "status": 200,
-   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \nBBS-Simulator\n(Souldex)\nAccessories\nAccessory information\nArtwork\nOrganized artwork in zip files\nBuilder\nVirtual calculation of damage\nCharacters\nCharacter informational breakdown\nEpic Raid\nEpic Raid details\nExtreme Co-op\nEx co-op wave info\nGuild Quest\nGuild quest details\nNews\nRecord of released characters\nSenkaimon\nRules and optimal units\nSimulator\nSimulations of gacha and ticket pulls\nStory\nStory details\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1"
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \nBBS-Simulator\n(Souldex)\nAccessories\nAccessory information\nArtwork\nOrganized artwork in zip files\nBuilder\nVirtual calculation of damage\nCharacters\nCharacter informational breakdown\nEpic Raid\nEpic Raid details\nExtreme Co-op\nEx co-op wave info\nGuild Quest\nGuild quest details\nNews\nRecord of released characters\nSenkaimon\nRules and optimal units\nSimulator\nSimulations of gacha and ticket pulls\nStory\nStory details\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise"
   },
   {
    "url": "https://bbs-simulator.com/news",
-   "error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://bbs-simulator.com/news\", waiting until \"domcontentloaded\"\n"
+   "status": 200,
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nRead Manga\n\n\n\nBanners\nResurrections\nCharacter Packs\nTicket Packs\n\n\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 285\n\n\n<\n1\n2\n...\n28\n29\n>\n\n\nImage\nName\nThousand-Year Blood War Summons: Refined 3\nNov 30 2026\nCFYOW Glory Summons: The Alternate Rebirth, New Phase 1\nNov 17 2026\nThousand-Year Blood War Glory Summons: Light and Shadow\nOct 31 2026\nThe Spirit Society Glory Summons: Flight of the Demons\nOct 24 2026\nThousand-Year Blood War Summons: Refined 2\nOct 17 2026\nHalloween Glory Summons: Trick\nSep 30 2026\nThousand-Year Blood War Glory Summons: White Poppy\nSep 25 2026\nThousand-Year Blood War Summons: Refined\nSep 18 2026\nThousand-Year Blood War Glory Summons: Awe\nSep 12 2026\nThe Calamity Tie-In Project Summons: Round 3\n\n\n<\n1\n2\n...\n28\n29\n>\n\n\nShowing 1-10 results of 285\n5\n10\n15\n20\n25\n50\n\n\nDiscover more\nTry Action Games\nPlay Tabletop RPGs\nKLabGames merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1"
   }
  ],
- "items": [],
+ "items": [
+  {
+   "url": "https://bbs-simulator.com/news/details?id=MTAyODU=",
+   "status": 200,
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\n\nAffiliation\nSoul Reaper\nSTA\n1250\nATK\n653\nDEF\n406\nFCS\n392\nSP\n966\nKiller\nArrancar+\nSoul Trait\nStrong attack recharge time -14%\nArena Soul Trait\nStrong attack damage +17%\nSpiritual Pressure +120\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nLast-Ditch Survival rate +100%\nStrong attack damage +50%\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nIchigo\nFull Name\nIchigo Kurosaki\nVariation\nThousand-Year Blood War: Refined version 5\nGacha Quote\nThat's a load of crap and you know it!\nProfile\nHaving finished his training at the Royal Palace, Ichigo returns to the Soul Society and shows the invading Stern Ritter his true strength.\nSpecial Move Name\nGetsuga Jujisho\nSpecial Move Info\nIchigo causes immense damage and inflicts Weaken+.\nSpecial Move Subtitle\nKept you waitin', huh?\nGetsuga Jujisho!\nAlbum Id\n4135\nRelease Date\n2026-12-11\n\n\nDiscover more\nMobile game guides\nGame character replicas\nAnime merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "images": [
+    [
+     "",
+     "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/2053-92776ea4-af9e-413e-bc3d-3a79d48e1ba3.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_5-56024be7-3804-4ef9-abd0-14490d991c9b.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Soul Reaper-0d60bac9-6143-418a-b601-fbadeb7ecdb9.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sta-d63bca8a-25b5-4f26-bd97-00acf6c34068.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/atk-fb35960c-d0d0-428e-9308-4f874c22ea29.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/def-0cce77b6-696b-4c82-9815-ac70595097d7.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/fcs-b7fae6ce-7355-47a3-b927-5b427aaaaafb.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sp-b8240a57-06af-4d04-b3ed-c59d71b3d338.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Arrancar-eec2de8d-bb23-49df-be4c-c0390ea6cb35.png"
+    ],
+    [
+     "Killer Effect",
+     "https://bucket.bbs-simulator.com/basic/killer_plus-ded15e84-b439-409c-8dde-94f913a33094.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5102-d19b647c-04eb-4727-afd5-cb3e1ba3ef71.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5103-ed77aaba-c92c-4a26-bec8-28b67d01283a.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5202-6532be49-95c6-4257-abd1-fe509f537b05.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5203-1ce6ade3-49cc-4c8f-b436-f259eb0d14fa.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5301-dc8443ee-25ab-49d7-b9f4-2ba9b0924d39.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5302-44d532af-3308-4178-b74f-eab4096b8e36.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5303-27188cc0-b6b3-4e85-aa03-2da9f9a2512c.png"
+    ]
+   ]
+  },
+  {
+   "url": "https://bbs-simulator.com/news/details?id=MTAyODQ=",
+   "status": 200,
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\n\nAffiliation\nNo Affiliation\nSTA\n1256\nATK\n653\nDEF\n399\nFCS\n397\nSP\n966\nKiller\nEspada+\nSoul Trait\nDamage to Lacerated enemies +40%\nStrong attack recharge time -12%\nArena Soul Trait\nStrong attack recharge time -7%\nStrong attack damage +17%\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nLast-Ditch Survival rate +100%\nStrong attack damage +50%\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nHikone\nFull Name\nHikone Ubuginu\nVariation\nCFYOW 2026 version\nGacha Quote\nI'm told that fighting is how I can be of use to Lord Tokinada.\nProfile\nThis original version of Hikone was created as part of the \"Can't Fear Your Own World\" novel tie-in. A child imbued with the Spiritual Pressure of Soul Reapers, Hollows, and Quincies, he fuses with Ikomikidomoe to obtain even greater power.\nSpecial Move Name\nTenkaihangen\nSpecial Move Info\nHikone attacks, causing immense damage and inflicting Lacerate+.\nSpecial Move Subtitle\nHere I come!\nAlbum Id\n4120\nRelease Date\n2026-11-30\n\n\nDiscover more\nMobile game guides\nGame character replicas\nAnime merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "images": [
+    [
+     "",
+     "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1992-9cce637b-1808-47c2-be31-8c4750a7c41a.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_4-3755fbad-d960-42c1-b893-71e2d8a70209.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1993-e7bf88d1-122d-4102-a0ff-0efae3b6bd2d.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_5-56024be7-3804-4ef9-abd0-14490d991c9b.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/No Affiliation-e370cb05-1609-4fe5-9bba-fadbca1c30c3.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sta-d63bca8a-25b5-4f26-bd97-00acf6c34068.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/atk-fb35960c-d0d0-428e-9308-4f874c22ea29.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/def-0cce77b6-696b-4c82-9815-ac70595097d7.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/fcs-b7fae6ce-7355-47a3-b927-5b427aaaaafb.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sp-b8240a57-06af-4d04-b3ed-c59d71b3d338.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Espada-8a1111ac-2ebb-4b95-8f7f-3117543e5c0c.png"
+    ],
+    [
+     "Killer Effect",
+     "https://bucket.bbs-simulator.com/basic/killer_plus-ded15e84-b439-409c-8dde-94f913a33094.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5102-d19b647c-04eb-4727-afd5-cb3e1ba3ef71.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5103-ed77aaba-c92c-4a26-bec8-28b67d01283a.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5202-6532be49-95c6-4257-abd1-fe509f537b05.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5203-1ce6ade3-49cc-4c8f-b436-f259eb0d14fa.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5301-dc8443ee-25ab-49d7-b9f4-2ba9b0924d39.png"
+    ]
+   ]
+  },
+  {
+   "url": "https://bbs-simulator.com/news/details?id=MTAyODM=",
+   "status": 200,
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nMobile game guides\nGame character replicas\nAnime merchandise\n\n\n\nAffiliation\nSoul Reaper\nSTA\n1297\nATK\n868\nDEF\n460\nFCS\n361\nSP\n665\nKiller\nSquad Zero+\nSoul Trait\nDamage to Paralyzed enemies +40%\nArena Soul Trait\nNormal attack damage +17%\nAttack +120\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nNormal attack damage +50%\nLast-Ditch Survival rate +100%\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nIzuru\nFull Name\nIzuru Kira\nVariation\nThousand-Year Blood War 2026 version\nGacha Quote\nIt seems there's still something even someone like me can do.\nProfile\nIzuru is the lieutenant of Squad 3. While timid and little gloomy, he is also diligent by nature. He studied at the Soul Reaper Academy alongside Renji and Momo. Gravely wounded in battle, he was revived by Mayuri and has returned to the battlefield once more.\nSpecial Move Name\nThis New Hole Aches\nSpecial Move Info\nIzuru attacks, causing immense damage and inflicting Paralysis+.\nSpecial Move Subtitle\nWhat's with all the noise? ...This new hole aches.\nAlbum Id\n4110\nRelease Date\n2026-11-17\n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "images": [
+    [
+     "",
+     "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1990-5005dbd0-37f8-45ff-9dc2-f5110fa8df2e.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1991-96b8cdc9-0e8e-4b66-8ed2-0b2db733ffaf.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Soul Reaper-0d60bac9-6143-418a-b601-fbadeb7ecdb9.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sta-d63bca8a-25b5-4f26-bd97-00acf6c34068.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/atk-fb35960c-d0d0-428e-9308-4f874c22ea29.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/def-0cce77b6-696b-4c82-9815-ac70595097d7.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/fcs-b7fae6ce-7355-47a3-b927-5b427aaaaafb.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sp-b8240a57-06af-4d04-b3ed-c59d71b3d338.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Royal Guard-6cde70ee-a82a-4e47-b955-90ac2c4dc793.png"
+    ],
+    [
+     "Killer Effect",
+     "https://bucket.bbs-simulator.com/basic/killer_plus-ded15e84-b439-409c-8dde-94f913a33094.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5102-d19b647c-04eb-4727-afd5-cb3e1ba3ef71.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5103-ed77aaba-c92c-4a26-bec8-28b67d01283a.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5202-6532be49-95c6-4257-abd1-fe509f537b05.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5203-1ce6ade3-49cc-4c8f-b436-f259eb0d14fa.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5301-dc8443ee-25ab-49d7-b9f4-2ba9b0924d39.png"
+    ]
+   ]
+  },
+  {
+   "url": "https://bbs-simulator.com/news/details?id=MTAyODI=",
+   "status": 200,
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\n\nAffiliation\nSoul Reaper\nCaptain\nSTA\n1262\nATK\n653\nDEF\n394\nFCS\n392\nSP\n962\nKiller\nSoul Reaper+\nSoul Trait\nStrong attack recharge time -14%\nArena Soul Trait\nStrong attack damage +17%\nSpiritual Pressure +120\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nLast-Ditch Survival rate +100%\nStrong attack damage +50%\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nToshiro\nFull Name\nToshiro Hitsugaya\nVariation\nSpirit Society version\nGacha Quote\nOne arrow is all I need to put you down.\nProfile\nA tengu who lives in the Spirit Society alternate dimension. He is so gifted that he was hailed as a child prodigy in his hometown, but he never grows arrogant or lets his training slide. He is fond of sweet beans, and is said to live with his grandmother.\nSpecial Move Name\nPhantom Fire Volley\nSpecial Move Info\nToshiro attacks, causing immense damage and inflicting Burn+.\nSpecial Move Subtitle\nI'll show you...\n...just how much I've trained.\nAlbum Id\n4100\nRelease Date\n2026-10-31\n\n\nDiscover more\nMobile game guides\nGame character replicas\nAnime merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "images": [
+    [
+     "",
+     "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1988-e1cec53e-3cd8-4a79-96a0-b5c72019f1d4.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_5-56024be7-3804-4ef9-abd0-14490d991c9b.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1989-56a531f3-c361-4087-973f-ef4285aa21bf.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_1-93c64410-ee23-4bb0-87fc-cc10a897b74f.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Soul Reaper-0d60bac9-6143-418a-b601-fbadeb7ecdb9.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Captain-54dceb8b-d79a-4c39-96eb-a2f39e21cb83.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sta-d63bca8a-25b5-4f26-bd97-00acf6c34068.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/atk-fb35960c-d0d0-428e-9308-4f874c22ea29.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/def-0cce77b6-696b-4c82-9815-ac70595097d7.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/fcs-b7fae6ce-7355-47a3-b927-5b427aaaaafb.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sp-b8240a57-06af-4d04-b3ed-c59d71b3d338.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Soul Reaper-0d60bac9-6143-418a-b601-fbadeb7ecdb9.png"
+    ],
+    [
+     "Killer Effect",
+     "https://bucket.bbs-simulator.com/basic/killer_plus-ded15e84-b439-409c-8dde-94f913a33094.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5102-d19b647c-04eb-4727-afd5-cb3e1ba3ef71.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5103-ed77aaba-c92c-4a26-bec8-28b67d01283a.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5202-6532be49-95c6-4257-abd1-fe509f537b05.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5203-1ce6ade3-49cc-4c8f-b436-f259eb0d14fa.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ]
+   ]
+  },
+  {
+   "url": "https://bbs-simulator.com/news/details?id=MTAyODE=",
+   "status": 200,
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\n\n\n\nAffiliation\nSoul Reaper\nSTA\n1256\nATK\n657\nDEF\n392\nFCS\n390\nSP\n958\nKiller\nQuincy+\nSoul Trait\nStrong attack recharge time -14%\nArena Soul Trait\nStrong attack damage +17%\nSpiritual Pressure +120\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nLast-Ditch Survival rate +100%\nStrong attack damage +50%\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nIchigo\nFull Name\nIchigo Kurosaki\nVariation\nThousand-Year Blood War: Refined version 2\nGacha Quote\nFrom here on out, I'll fight on my own. Thank you, Zangetsu. You are me.\nProfile\nHaving accepted the true form of his transformed Zanpakuto, both Old Man Zangetsu and his Inner Hollow, Ichigo turns his attention to what will come.\nSpecial Move Name\nBlack Blade\nSpecial Move Info\nIchigo attacks, causing immense damage and inflicting Lacerate+.\nSpecial Move Subtitle\nI'll take you down.\nWith my own power.\nAlbum Id\n4095\nRelease Date\n2026-10-24\n\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "images": [
+    [
+     "",
+     "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/2052-7c9985c9-243a-47d0-ab68-6c5ae89f1f45.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_4-3755fbad-d960-42c1-b893-71e2d8a70209.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Soul Reaper-0d60bac9-6143-418a-b601-fbadeb7ecdb9.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sta-d63bca8a-25b5-4f26-bd97-00acf6c34068.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/atk-fb35960c-d0d0-428e-9308-4f874c22ea29.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/def-0cce77b6-696b-4c82-9815-ac70595097d7.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/fcs-b7fae6ce-7355-47a3-b927-5b427aaaaafb.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sp-b8240a57-06af-4d04-b3ed-c59d71b3d338.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Quincy-d116a306-3c10-4c0e-8736-f4f5229230e2.png"
+    ],
+    [
+     "Killer Effect",
+     "https://bucket.bbs-simulator.com/basic/killer_plus-ded15e84-b439-409c-8dde-94f913a33094.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5102-d19b647c-04eb-4727-afd5-cb3e1ba3ef71.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5103-ed77aaba-c92c-4a26-bec8-28b67d01283a.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5202-6532be49-95c6-4257-abd1-fe509f537b05.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5203-1ce6ade3-49cc-4c8f-b436-f259eb0d14fa.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5301-dc8443ee-25ab-49d7-b9f4-2ba9b0924d39.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5302-44d532af-3308-4178-b74f-eab4096b8e36.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5303-27188cc0-b6b3-4e85-aa03-2da9f9a2512c.png"
+    ]
+   ]
+  },
+  {
+   "url": "https://bbs-simulator.com/news/details?id=MTAyODA=",
+   "status": 200,
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\n\nAffiliation\nSoul Reaper\nSTA\n1279\nATK\n872\nDEF\n455\nFCS\n377\nSP\n669\nKiller\nNo Affiliation+\nSoul Trait\nDamage inflicted at full STA +30%\nArena Soul Trait\nNormal attack damage +17%\nAttack +120\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nNormal attack damage +50%\nLast-Ditch Survival rate +100%\nGauge Trigger\nNormal Attack\nGauge Skills\nBruiser (+100%)\nFlurry +1\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nYoruichi\nFull Name\nYoruichi Shihoin\nVariation\nHalloween version\nGacha Quote\nThis isn't the time for gaping at my outfit. Now come on, where's the candy?\nProfile\nYoruichi had Kisuke prepare a black cat-themed costume for her to wear to the Halloween party. The result is a stunning outfit that combines cuteness, sexiness, and ease of movement.\nSpecial Move Name\nCat Scythe Rampage\nSpecial Move Info\nYoruichi deals immense damage and inflicts Paralysis and Drain. \nSpecial Move Subtitle\nTrick or treat!\nCome on, give 'em over.\nAlbum Id\n4080\nRelease Date\n2026-10-17\n\n\nDiscover more\nMobile game guides\nGame character replicas\nAnime merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "images": [
+    [
+     "",
+     "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1986-2e658331-ffbe-4551-beed-64d09bdba565.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_5-56024be7-3804-4ef9-abd0-14490d991c9b.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1987-c2aa468c-d61e-411f-abb4-5d739c46b097.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Soul Reaper-0d60bac9-6143-418a-b601-fbadeb7ecdb9.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sta-d63bca8a-25b5-4f26-bd97-00acf6c34068.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/atk-fb35960c-d0d0-428e-9308-4f874c22ea29.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/def-0cce77b6-696b-4c82-9815-ac70595097d7.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/fcs-b7fae6ce-7355-47a3-b927-5b427aaaaafb.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sp-b8240a57-06af-4d04-b3ed-c59d71b3d338.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/No Affiliation-e370cb05-1609-4fe5-9bba-fadbca1c30c3.png"
+    ],
+    [
+     "Killer Effect",
+     "https://bucket.bbs-simulator.com/basic/killer_plus-ded15e84-b439-409c-8dde-94f913a33094.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5102-d19b647c-04eb-4727-afd5-cb3e1ba3ef71.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5103-ed77aaba-c92c-4a26-bec8-28b67d01283a.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5202-6532be49-95c6-4257-abd1-fe509f537b05.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5203-1ce6ade3-49cc-4c8f-b436-f259eb0d14fa.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5301-dc8443ee-25ab-49d7-b9f4-2ba9b0924d39.png"
+    ]
+   ]
+  },
+  {
+   "url": "https://bbs-simulator.com/news/details?id=MTAyNzk=",
+   "status": 200,
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\n\nAffiliation\nCaptain\nHollow\nSTA\n1268\nATK\n657\nDEF\n394\nFCS\n395\nSP\n958\nKiller\nHollow+\nSoul Trait\nDamage to Lacerated enemies +45%\nArena Soul Trait\nStrong attack recharge time -7%\nStrong attack damage +17%\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nLast-Ditch Survival rate +100%\nStrong attack damage +50%\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nKensei\nFull Name\nKensei Muguruma\nVariation\nThousand-Year Blood War 2026 version\nGacha Quote\nBankai! Tekken Tachikaze!\nProfile\nKensei is a fighter with a caring personality. After hollowfying as a result of Aizen's scheming, he worked with Shinji and the other Visoreds in the World of the Living. He has now returned to active duty and is once again the captain of Squad 9.\nSpecial Move Name\nBankai! Tekken Tachikaze!\nSpecial Move Info\nKensei attacks, causing immense damage and inflicting Lacerate+.\nSpecial Move Subtitle\nWho do you think you're messing with?\nYou're done!\nAlbum Id\n4070\nRelease Date\n2026-09-30\n\n\nDiscover more\nMobile game guides\nGame character replicas\nAnime merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "images": [
+    [
+     "",
+     "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1984-7806be1f-f044-4e17-9edd-27da7c294edc.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/1985-adbac29a-6703-4feb-aba6-1c660f1096c6.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Captain-54dceb8b-d79a-4c39-96eb-a2f39e21cb83.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Hollow-093d3455-bb95-42e9-9f52-0f27d2160d99.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sta-d63bca8a-25b5-4f26-bd97-00acf6c34068.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/atk-fb35960c-d0d0-428e-9308-4f874c22ea29.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/def-0cce77b6-696b-4c82-9815-ac70595097d7.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/fcs-b7fae6ce-7355-47a3-b927-5b427aaaaafb.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sp-b8240a57-06af-4d04-b3ed-c59d71b3d338.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Hollow-093d3455-bb95-42e9-9f52-0f27d2160d99.png"
+    ],
+    [
+     "Killer Effect",
+     "https://bucket.bbs-simulator.com/basic/killer_plus-ded15e84-b439-409c-8dde-94f913a33094.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5102-d19b647c-04eb-4727-afd5-cb3e1ba3ef71.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5103-ed77aaba-c92c-4a26-bec8-28b67d01283a.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5202-6532be49-95c6-4257-abd1-fe509f537b05.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5203-1ce6ade3-49cc-4c8f-b436-f259eb0d14fa.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ]
+   ]
+  },
+  {
+   "url": "https://bbs-simulator.com/news/details?id=MTAyNzg=",
+   "status": 200,
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nMobile game guides\nGame character replicas\nAnime merchandise\n\n\n\nAffiliation\nSoul Reaper\nSTA\n1274\nATK\n665\nDEF\n376\nFCS\n399\nSP\n962\nKiller\nHuman+\nSoul Trait\nStrong attack recharge time -14%\nArena Soul Trait\nStrong attack damage +17%\nSpiritual Pressure +120\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nLast-Ditch Survival rate +100%\nStrong attack damage +50%\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nIchigo\nFull Name\nIchigo Kurosaki\nVariation\nThousand-Year Blood War: Refined version\nGacha Quote\nHold on! You can't! Don't die!\nProfile\nIchigo rushes to the Soul Society, currently being overwhelmed by the Stern Ritter, and confronts their leader, Yhwach. Filled with rage and regret for his wounded allies, he wields his sword to protect the Soul Society.\nSpecial Move Name\nGetsugatensho\nSpecial Move Info\nIchigo causes immense damage and inflicts Drain+.\nSpecial Move Subtitle\nGetsugatensho!\nAlbum Id\n4065\nRelease Date\n2026-09-25\n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "images": [
+    [
+     "",
+     "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/2051-a80a3804-7df1-4c7a-963f-1bcdd68d7044.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_3-87fdfd87-635e-4ba1-9310-e1e1049f9347.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Soul Reaper-0d60bac9-6143-418a-b601-fbadeb7ecdb9.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sta-d63bca8a-25b5-4f26-bd97-00acf6c34068.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/atk-fb35960c-d0d0-428e-9308-4f874c22ea29.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/def-0cce77b6-696b-4c82-9815-ac70595097d7.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/fcs-b7fae6ce-7355-47a3-b927-5b427aaaaafb.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sp-b8240a57-06af-4d04-b3ed-c59d71b3d338.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Human-5017df6f-fb7e-4052-8f18-8133736963a1.png"
+    ],
+    [
+     "Killer Effect",
+     "https://bucket.bbs-simulator.com/basic/killer_plus-ded15e84-b439-409c-8dde-94f913a33094.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5102-d19b647c-04eb-4727-afd5-cb3e1ba3ef71.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5103-ed77aaba-c92c-4a26-bec8-28b67d01283a.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5202-6532be49-95c6-4257-abd1-fe509f537b05.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5203-1ce6ade3-49cc-4c8f-b436-f259eb0d14fa.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5301-dc8443ee-25ab-49d7-b9f4-2ba9b0924d39.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5302-44d532af-3308-4178-b74f-eab4096b8e36.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5303-27188cc0-b6b3-4e85-aa03-2da9f9a2512c.png"
+    ]
+   ]
+  }
+ ],
  "routes": [
   "/",
   "/accessories",
@@ -29,60 +1047,12 @@
   "/story",
   "/thanks"
  ],
+ "resurrections": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nRead Manga\n\n\n\nBanners\nResurrections\nCharacter Packs\nTicket Packs\n\n\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 285\n\n\n<\n1\n2\n...\n28\n29\n>\n\n\nImage\nName\nThousand-Year Blood War Summons: Refined 3\nNov 30 2026\nCFYOW Glory Summons: The Alternate Rebirth, New Phase 1\nNov 17 2026\nThousand-Year Blood War Glory Summons: Light and Shadow\nOct 31 2026\nThe Spirit Society Glory Summons: Flight of the Demons\nOct 24 2026\nThousand-Year Blood War Summons: Refined 2\nOct 17 2026\nHalloween Glory Summons: Trick\nSep 30 2026\nThousand-Year Blood War Glory Summons: White Poppy\nSep 25 2026\nThousand-Year Blood War Summons: Refined\nSep 18 2026\nThousand-Year Blood War Glory Summons: Awe\nSep 12 2026\nThe Calamity Tie-In Project Summons: Round 3\n\n\n<\n1\n2\n...\n28\n29\n>\n\n\nShowing 1-10 results of 285\n5\n10\n15\n20\n25\n50\n\n\nDiscover more\nTry Action Games\nPlay Tabletop RPGs\nKLabGames merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
  "quests": {
   "guild_quest": {
-   "url": "https://bbs-simulator.com/#google_vignette",
-   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \nBBS-Simulator\n(Souldex)\nAccessories\nAccessory information\nArtwork\nOrganized artwork in zip files\nBuilder\nVirtual calculation of damage\nCharacters\nCharacter informational breakdown\nEpic Raid\nEpic Raid details\nExtreme Co-op\nEx co-op wave info\nGuild Quest\nGuild quest details\nNews\nRecord of released characters\nSenkaimon\nRules and optimal units\nSimulator\nSimulations of gacha and ticket pulls\nStory\nStory details\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise",
-   "images": [
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/accessory/home_1-fcb2ab03-9599-483f-b496-6e829006b9ff.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/news/10007-ace7e8b5-24ed-461c-8442-6f38faefa5ed.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/builder/6-f34047af-2944-41b7-94bb-7d39a0f383a4.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/character_background/default_raritybg_6-6f9472ce-43f2-4645-b7c6-2030aa3f609b.png"
-    ],
-    [
-     "Overlay",
-     "https://bucket.bbs-simulator.com/character_gachas/1185-97f59471-1fb7-4078-8c6a-038c42c6c6ed.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/er/38525-9af3309b-f70c-4413-9fba-76a9275db09c.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/excoop/11-3e363a1a-102a-42a0-a688-3b9a6bdb3d3c.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/special/guild_quest-c6a770fa-5099-447b-aceb-f30a977eb672.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/news/30021-9e972389-5c98-45ca-8e1e-c7644dcf1dab.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/senkaimon/3-5c31b065-70a0-46e8-b403-daf0fa6d8ad7.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/gacha/21781-3a6c5240-8de2-43ff-ba66-65a7416747e6.png"
-    ],
-    [
-     "Image",
-     "https://bucket.bbs-simulator.com/event/2109-ebfdb509-f71f-412b-83d3-0113176536fe.png"
-    ]
-   ]
+   "url": "https://bbs-simulator.com/guild_quest",
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\nSomething bad happened. Please try again.\n\nRefresh\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise",
+   "images": []
   },
   "senkaimon": {
    "url": "https://bbs-simulator.com/senkaimon",
