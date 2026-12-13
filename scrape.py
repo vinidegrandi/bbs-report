@@ -34,9 +34,15 @@ def main():
                     if href not in links:
                         links.append(href)
                 if path == "/news":
-                    page.get_by_text("Resurrections", exact=True).first.click()
-                    page.wait_for_timeout(6000)
+                    before = page.inner_text("body")
+                    for tab in page.get_by_text("Resurrections", exact=True).all():
+                        tab.click()
+                        page.wait_for_timeout(5000)
+                        if page.inner_text("body") != before:
+                            break
                     result["resurrections"] = page.inner_text("body")[:8000]
+                    result["resurrections_switched"] = page.inner_text("body") != before
+                    page.screenshot(path=str(OUT / "resurrections.jpg"), type="jpeg", quality=55)
             except Exception as e:
                 result["pages"].append({"url": BASE + path, "error": str(e)[:300]})
         result["quests"] = {}
@@ -44,6 +50,9 @@ def main():
             try:
                 load(page, BASE + route)
                 page.wait_for_timeout(5000)
+                if "Something bad happened" in page.inner_text("body"):  # one plain retry
+                    page.wait_for_timeout(20000)
+                    load(page, BASE + route)
                 result["quests"][name] = {"url": page.url, "text": page.inner_text("body")[:20000],
                     "images": page.eval_on_selector_all("main img, table img, .container img", "i => i.map(x => [x.alt, x.getAttribute('src')]).slice(0, 80)")}
                 page.screenshot(path=str(OUT / f"{name}.jpg"), type="jpeg", quality=55)
