@@ -48,7 +48,7 @@ def main():
             page.wait_for_timeout(12000)
             out["list"] = {"text": page.inner_text("body")[:5000],
                            "links": page.eval_on_selector_all("a[href*='senkaimon/details']", "a => a.map(x => [x.innerText, x.getAttribute('href')])")}
-            page.locator("a[href*='senkaimon/details']").first.click(timeout=20000)
+            page.locator("a[href='/senkaimon/details?id=MTAwMjk=']").first.click(timeout=20000)
             page.wait_for_timeout(15000)
             out["tower"] = {"url": page.url, "text": page.inner_text("body")[:6000],
                             "imgs": page.eval_on_selector_all("img[alt='Character Portrait']", "i => i.map(x => x.getAttribute('src'))")}
