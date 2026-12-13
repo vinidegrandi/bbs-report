@@ -1,4 +1,6 @@
 """Once-a-day read of BBS-Simulator news for a personal report. No bot-check workarounds."""
+import base64
+import datetime
 import json, os, sys, datetime as dt
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -16,23 +18,90 @@ def load(page, url):
     page.wait_for_timeout(3000)
     return r.status if r else None
 
-def urahara(page):
-    """Guild Quest rules and rankings from urahara-shop.red (unofficial fan site)."""
-    base, out = "https://urahara-shop.red", {}
+def banners(page, base="https://bbs-simulator.com"):
+    """Running character banners with step costs, taken from the data the simulator pages load."""
+    out = []
+    def grab(url, part):
+        with page.expect_response(lambda r: r.url.endswith(part) and r.request.method == "POST", timeout=60000) as info:
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        return info.value.json()["data"]
     try:
-        out["status"] = load(page, base + "/guides/en")
-        out["text"] = page.inner_text("body")[:4000]
-        out["links"] = page.eval_on_selector_all("a[href]", "a => [...new Set(a.map(x => x.href))]")[:80]
-        page.screenshot(path=str(OUT / "urahara.jpg"), type="jpeg", quality=55)
-        quests = [u for u in out["links"] if "/guildquest" in u]
-        url = quests[0] if quests else base + "/guildquest/nBF0u/en"
-        load(page, url)
-        page.wait_for_timeout(5000)
-        out["quest"] = {"url": page.url, "text": page.inner_text("body")[:30000]}
-        page.screenshot(path=str(OUT / "urahara_quest.jpg"), type="jpeg", quality=55)
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        listed = grab(base + "/simulator", "/gacha/list")["Character Gachas"]
+        live = [g for g in listed if g["start"] <= now or g["start"][:4] >= now[:4]][:12]
+        for g in live:
+            gid = base64.b64encode(str(g["id"]).encode()).decode()
+            d = grab(f"{base}/simulator/details?id={gid}", "/gacha/details")
+            if d.get("end", "") < now:
+                continue
+            multi = (d.get("ratesDetails") or {}).get("multi", [])
+            out.append({"name": d["name"], "start": d["start"], "end": d["end"], "price": d.get("price"),
+                        "guaranteed_steps": [i + 1 for i, st in enumerate(multi) if any(r.get("guaranteed") for r in st)],
+                        "featured": g.get("string")})
+            page.wait_for_timeout(2000)
+    except Exception as e:
+        out.append({"error": str(e)[:300]})
+    (OUT / "banners.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    return {"count": len(out)}
+
+
+def urahara(page):
+    """Urahara Shop: Guild Quest weeks (published in advance) and all 6-star skill data."""
+    api = "https://api.urahara-shop.red/DataLoad/"
+    out = {}
+    def get(path):
+        r = page.request.get(api + path, timeout=60000)
+        if not r.ok:
+            raise RuntimeError(f"{path}: HTTP {r.status}")
+        return r.json()
+    try:
+        weeks = get("CollectAllGuildQuests")
+        items = weeks if isinstance(weeks, list) else next(v for v in weeks.values() if isinstance(v, list))
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        ahead = sorted((w for w in items if w.get("end_date", "") > now), key=lambda w: w["end_date"])[:2]
+        quests = [get("GetGuildQuest?questId=" + w["id"]) for w in ahead]
+        for q in quests:
+            for st in q.get("stages", []):
+                for key in ("enemies", "extra_enemies"):
+                    foes = st.get(key, [])
+                    st[key] = {"count": len(foes), "max_hp": sorted({e.get("max_hp") for e in foes}),
+                               "types": sorted({e.get("belong_type_1", "") for e in foes})}
+        (OUT / "guildquest.json").write_text(json.dumps(quests, ensure_ascii=False, indent=1))
+        out["weeks"] = [{k: q.get(k) for k in ("id", "start_date", "end_date")} for q in quests]
+        chars = get("CollectAllCharacters")
+        (OUT / "characters.json").write_text(json.dumps([slim(c) for c in chars], ensure_ascii=False, separators=(",", ":")))
+        out["characters"] = len(chars)
     except Exception as e:
         out["error"] = str(e)[:300]
     return out
+
+
+def slim(c):
+    """Keep what a benchmark needs; drop art ids and collision geometry details."""
+    def skills(v):
+        if isinstance(v, dict):
+            v = [v]
+        return [[x.get("EffectType") or x.get("AttackType") or x.get("Description"), x.get("Parameter")]
+                for x in (v or []) if isinstance(x, dict) and x]
+    attacks = {}
+    for kind, hits in (c.get("CharacterAttacks") or {}).items():
+        hs = list(hits.values())
+        if not hs:
+            continue
+        col = hs[0].get("m_attack_collision") or {}
+        attacks[kind] = {"cooldown": hs[0].get("cooltime", 0) / 1000, "hits": len(hs),
+                         "power": sum(h.get("magnification_sum", 0) for h in hs),
+                         "inflicts": hs[0].get("status_effect_type"), "range": col.get("range_type"),
+                         "shape": col.get("shape_type")}
+    return {"id": c.get("id"), "name": c["full_name"]["content_en"], "version": c["char_ver"]["content_en"],
+            "element": c.get("character_element"), "resurrected": c.get("is_resurrect"),
+            "category": c.get("character_category"), "released": c.get("start_date"),
+            "stats": {k: c.get(k) for k in ("HP", "ATK", "DEF", "SP", "FCS")},
+            "affiliation": [x for x in (c.get("belong_type_1"), c.get("belong_type_2")) if x],
+            "killers": skills([c.get("killer_type1"), c.get("killer_type2")]),
+            "traits": skills(c.get("SoulTraits")), "innate": skills(c.get("InnateSkills")),
+            "skills": skills(c.get("Skills")), "extra": skills(c.get("ExTraits")),
+            "attacks": attacks}
 
 def main():
     result = {"fetched_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -77,6 +146,7 @@ def main():
             except Exception as e:
                 result["quests"][name] = {"error": str(e)[:300]}
         result["urahara"] = urahara(page)
+        result["banners"] = banners(page)
         for url in links[:MAX_ITEMS]:
             try:
                 status = load(page, url)
