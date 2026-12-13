@@ -11,7 +11,7 @@ def banners():
     """First wide picture of each summon notice (the banner header)."""
     seen = []
     for n in json.loads(Path("data/notices.json").read_text())["notices"]:
-        if "Summons" not in n["text"].split("\n")[0]:
+        if "Summons" not in n["text"][:200]:
             continue
         target = OUT / f"banner_{n['id']}.jpg"
         if target.exists():
