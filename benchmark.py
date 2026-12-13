@@ -1,11 +1,14 @@
 """Guild Quest Nightmare benchmark from Urahara Shop's own damage rankings.
 
 Each quest page ranks the best 32 characters per boss set, with skills, traits and killers
-already counted. A unit's score is its best share of the top damage in any list.
+already counted. A unit's score is its best share of the top damage in any list. Every unit also gets a
+rating and tier: ranked units from rankings plus kit, the rest estimated from the kit alone.
 Re-runs only when a new week or new character appears.
 """
 import datetime as dt, json, re, sys
+from collections import Counter
 from pathlib import Path
+import numpy as np
 from playwright.sync_api import sync_playwright
 
 OUT = Path("data")
@@ -36,7 +39,8 @@ def main():
         signature = [weeks[0]["id"], len(chars)]
         target = OUT / "gq_rank.json"
         if target.exists() and json.loads(target.read_text()).get("signature") == signature and "--force" not in sys.argv:
-            print("benchmark up to date")
+            write_scores(chars, json.loads(target.read_text())["lists"])
+            print("rankings up to date, ratings recalculated")
             return
         lists, errors = [], []
         for w in weeks:
@@ -62,6 +66,32 @@ def main():
     print(len(lists), "lists,", len(errors), "errors")
 
 
+def kit_scores(chars, gq):
+    """Predict Guild Quest damage share from the kit (ridge regression), as a 0-100 percentile for EVERY unit.
+    Release date is deliberately not a feature: a resurrection is a revamp of an old unit, not a new one."""
+    def feats(c):
+        f = {"stat": max(c["stats"].get("ATK", 0), c["stats"].get("SP", 0)) / 100, "res": 1 if c["resurrected"] else 0}
+        for group in ("killers", "traits", "skills", "innate"):
+            for name, val in c.get(group, []):
+                key = group + ":" + name
+                f[key] = f.get(key, 0) + (val if isinstance(val, (int, float)) and abs(val) <= 200 else 100) / 100
+        return f
+    rows = [feats(c) for c in chars]
+    count = Counter(k for r in rows for k in r)
+    names = sorted(k for k, n in count.items() if n >= 8)
+    X = np.array([[1.0] + [r.get(k, 0) for k in names] for r in rows])
+    y = np.array([gq.get(c["id"], 0) for c in chars], dtype=float)
+    pen = np.eye(X.shape[1]) * 3.0
+    pen[0, 0] = 0
+    pred = X @ np.linalg.solve(X.T @ X + pen, X.T @ y)
+    order = pred.argsort().argsort()
+    return {c["id"]: round(100 * order[i] / (len(chars) - 1)) for i, c in enumerate(chars)}
+
+
+def tier_of(r):
+    return "S" if r >= 90 else "A" if r >= 75 else "B" if r >= 55 else "C" if r >= 40 else "D" if r >= 25 else "E"
+
+
 def write_scores(chars, lists):
     seen = {}
     for l in lists:
@@ -79,16 +109,26 @@ def write_scores(chars, lists):
             if share > s["score"]:
                 s["score"] = share
                 s["where"] = f"{l['week']} {'/'.join(l['enemy_types'])} {l['boosted']} {l['bosses']}"
+    kit = kit_scores(chars, {i: s["score"] for i, s in seen.items()})
     out = []
     for c in chars:
         s = seen.get(c["id"], {"score": 0, "best_rank": None, "lists": 0, "top3": 0, "top10": 0, "types": set(), "where": ""})
+        k = kit[c["id"]]
+        if s["lists"]:
+            # proven in rankings: mostly observed damage, plus kit. Never below an untested unit's floor.
+            rating, basis = round(0.5 * s["score"] + 0.3 * k + 20 * min(1, s["top10"] / 6)), "GQ rankings + kit"
+            if s["top3"] >= 3:
+                rating = max(rating, 85)
+        else:
+            # untested: kit only, capped at B; resurrected units capped at C
+            rating, basis = min(round(0.6 * k), 54 if c["resurrected"] else 69), "kit estimate"
         out.append({"id": c["id"], "name": c["name"], "version": c["version"], "element": c["element"],
-                    "killers": [k[0] for k in c["killers"]], "score": s["score"], "best_rank": s["best_rank"],
-                    "lists": s["lists"], "top3": s["top3"], "top10": s["top10"],
-                    "tier": "S" if s["top3"] >= 3 else "A" if s["top3"] else "B" if s["top10"] else "C" if s["lists"] else "-",
-                    "enemy_types": sorted(s["types"]), "best_in": s["where"],
-                    "released": c["released"]})
-    out.sort(key=lambda x: (-x["score"], x["best_rank"] or 99, -x["lists"]))
+                    "resurrected": bool(c["resurrected"]), "killers": [x[0] for x in c["killers"]],
+                    "rating": rating, "tier": tier_of(rating), "basis": basis, "kit": k,
+                    "score": s["score"], "best_rank": s["best_rank"], "lists": s["lists"], "top3": s["top3"], "top10": s["top10"],
+                    "support": sorted({n for n, _ in c.get("skills", []) + c.get("innate", []) if n in ("barrier_increased", "heal_range_up", "heal_up_rate", "buff_up_rate", "buff_time_up")}),
+                    "enemy_types": sorted(s["types"]), "best_in": s["where"], "released": c["released"]})
+    out.sort(key=lambda x: (-x["rating"], -x["score"], x["best_rank"] or 99))
     (OUT / "benchmark.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 
 
