@@ -51,7 +51,7 @@ def main():
         failures = 0
         for kind, q in wanted:
             key = str(q["id"])
-            if key in store["quests"]:
+            if time.time() - store["quests"].get(key, {}).get("fetched", 0) < 35 * 86400:  # towers gain stages now and then
                 continue
             if time.time() - started > LIMIT_SECONDS or failures >= 6:
                 break
@@ -65,7 +65,7 @@ def main():
                     floors.append({"stage": f.get("title"), "rules": [r for r in f.get("rules", []) if isinstance(r, str)],
                                    **{g: [number(c.get("image")) for c in f["list"].get(g, []) if isinstance(c, dict)]
                                       for g in ("perfect", "okay", "hard")}})
-                store["quests"][key] = {"name": d.get("name"), "kind": kind, "floors": floors}
+                store["quests"][key] = {"fetched": int(started), "name": d.get("name"), "kind": kind, "floors": floors}
                 OUT.write_text(json.dumps(store, ensure_ascii=False, separators=(",", ":")))
                 failures = 0
                 menu("/senkaimon", "/senkaimon/list")

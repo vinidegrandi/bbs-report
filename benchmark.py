@@ -10,6 +10,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter
 from pathlib import Path
 import numpy as np
+from modes import mode_scores, overall
 from playwright.sync_api import sync_playwright
 
 OUT = Path("data")
@@ -122,33 +123,45 @@ def link_scores(chars):
     return percentile(raw)
 
 
-def resurrected_ratings(chars, seen, kit, link):
-    """Resurrected units are benchmarked against each other first, then placed on the shared scale:
-    roughly the best 4% reach A, the next 16% B, the next 25% C."""
-    res = [c for c in chars if c["resurrected"]]
-    best = max((seen[c["id"]]["score"] for c in res if c["id"] in seen), default=0) or 1
-    kit_r = percentile({c["id"]: kit[c["id"]] for c in res})
-    util_r = percentile({c["id"]: sum(weight(UTILITY_WEIGHT, n) for n in {x[0] for x in c["skills"] + c["innate"]})
-                         + 1.5 * len(c["killers"]) for c in res})
-    link_r = percentile({c["id"]: link[c["id"]] for c in res})
-    composite = {}
-    for c in res:
-        s = seen.get(c["id"])
-        proof = 60 * s["score"] / best + 40 * min(1, s["top10"] / 6) if s else 0
-        composite[c["id"]] = .35 * proof + .25 * kit_r[c["id"]] + .2 * util_r[c["id"]] + .2 * link_r[c["id"]]
-    out = {}
-    ranked = percentile(composite)
+def scale(p, anchors):
+    (a, ra), (b, rb) = next((l, h) for l, h in zip(anchors, anchors[1:]) if p <= h[0])
+    return ra + (rb - ra) * (p - a) / (b - a)
+
+
+# percentile within the benchmark group -> rating on the shared scale
+NORMAL = [(0, 3), (20, 22), (40, 38), (60, 55), (82, 75), (95, 90), (100, 99)]
+# resurrected units are revamps: roughly the best 4% of them reach A, the next 16% B, the next 25% C
+RESURRECTED = [(0, 0), (30, 25), (55, 40), (80, 55), (96, 75), (100, 86)]
+PVP = [(0, 25), (50, 50), (80, 70), (100, 92)]
+
+
+def ratings(chars, modes, link):
+    """One overall rating per unit. Normal and resurrected units are each ranked against their own kind first;
+    PvP units are also ranked among themselves, which can only lift them."""
+    mode = {c["id"]: overall(modes[c["id"]]["modes"]) for c in chars}
+    out, ranks = {}, {}
+    for resurrected, anchors in ((0, NORMAL), (1, RESURRECTED)):
+        group = [c for c in chars if bool(c["resurrected"]) == bool(resurrected)]
+        composite = {c["id"]: mode[c["id"]] for c in group}
+        if resurrected:  # their two soul traits make link value part of what they are worth
+            m = percentile(composite)
+            l = percentile({c["id"]: link[c["id"]] for c in group})
+            composite = {i: .75 * m[i] + .25 * l[i] for i in m}
+        order = sorted(composite, key=composite.get, reverse=True)
+        for i, p in percentile(composite).items():
+            out[i] = scale(p, anchors)
+            ranks[i] = {"res_rank": order.index(i) + 1 if resurrected else None}
+    fighters = [c for c in chars if "pvp" in modes[c["id"]]["modes"]]
+    composite = {c["id"]: .75 * modes[c["id"]]["modes"]["pvp"] + .25 * mode[c["id"]] for c in fighters}
+    calls = OUT / "my_calls.json"  # no public PvP ranking exists, so the player's own call outranks the estimate
+    for i in json.loads(calls.read_text()).get("pvp_best", []) if calls.exists() else []:
+        if i in composite:
+            composite[i] = 101
     order = sorted(composite, key=composite.get, reverse=True)
-    anchors = [(0, 0), (30, 25), (55, 40), (80, 55), (96, 75), (100, 86)]
-    for i, p in ranked.items():
-        (a, ra), (b, rb) = next((l, h) for l, h in zip(anchors, anchors[1:]) if p <= h[0])
-        rating = round(ra + (rb - ra) * (p - a) / (b - a))
-        if i not in seen:
-            rating = min(rating, 69)  # never ranked: no A on paper alone
-        elif not seen[i]["top10"]:
-            rating = min(rating, 74)  # A needs at least one top-10 finish
-        out[i] = (rating, order.index(i) + 1)
-    return out
+    for i, p in percentile(composite).items():
+        out[i] = max(out[i], .7 * scale(p, PVP) + .3 * out[i])
+        ranks[i]["pvp_rank"] = order.index(i) + 1
+    return {i: (round(v), ranks[i]) for i, v in out.items()}
 
 
 def tier_of(r):
@@ -174,25 +187,17 @@ def write_scores(chars, lists):
                 s["where"] = f"{l['week']} {'/'.join(l['enemy_types'])} {l['boosted']} {l['bosses']}"
     kit = kit_scores(chars, {i: s["score"] for i, s in seen.items()})
     link = link_scores(chars)
-    revived = resurrected_ratings(chars, seen, kit, link)
+    modes = mode_scores(chars, seen, kit, percentile)
+    rated = ratings(chars, modes, link)
     out = []
     for c in chars:
         s = seen.get(c["id"], {"score": 0, "best_rank": None, "lists": 0, "top3": 0, "top10": 0, "types": set(), "where": ""})
         k = kit[c["id"]]
-        if s["lists"]:
-            # proven in rankings: mostly observed damage, plus kit. Never below an untested unit's floor.
-            rating, basis = round(0.5 * s["score"] + 0.3 * k + 20 * min(1, s["top10"] / 6)), "GQ rankings + kit"
-            if s["top3"] >= 3:
-                rating = max(rating, 85)
-        else:
-            # untested: kit only, capped at B; resurrected units capped at C
-            rating, basis = min(round(0.6 * k), 69), "kit estimate"
-        res_rank = None
-        if c["resurrected"]:
-            rating, res_rank = revived[c["id"]]
-            basis = "resurrected: GQ rankings + kit + link" if s["lists"] else "resurrected: kit + link estimate"
+        rating, rank = rated[c["id"]]
+        res_rank = rank["res_rank"]
+        basis = ("GQ rankings" if s["lists"] else "GQ estimate") + " + Senkaimon lists + LB/Conquest estimates" + (" + PvP kit" if "pvp_rank" in rank else "")
         out.append({"id": c["id"], "name": c["name"], "version": c["version"], "element": c["element"],
-                    "resurrected": bool(c["resurrected"]), "killers": [x[0] for x in c["killers"]],
+                    "resurrected": bool(c["resurrected"]), **modes[c["id"]], "pvp_rank": rank.get("pvp_rank"), "killers": [x[0] for x in c["killers"]],
                     "rating": rating, "tier": tier_of(rating), "basis": basis, "kit": k,
                     "res_rank": res_rank, "link": link[c["id"]], "link_grade": "great" if link[c["id"]] >= 80 else "good" if link[c["id"]] >= 50 else "niche",
                     "soul_traits": c["traits"],

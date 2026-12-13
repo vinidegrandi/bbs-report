@@ -4,7 +4,7 @@ on:
     - cron: "17 7 * * *"   # 04:17 Sao Paulo
   workflow_dispatch:
   push:
-    paths: ["scrape.py", "benchmark.py", "notices.py", "art.py", ".github/workflows/scrape.yml"]
+    paths: ["scrape.py", "benchmark.py", "modes.py", "notices.py", "art.py", ".github/workflows/scrape.yml"]
 permissions:
   contents: write
 concurrency:
