@@ -1,23 +1,7 @@
 {
  "calls": [
   {
-   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MGT304KREP&gtm=45je6c91v9118994899za20oxf1&_p=1797198401288&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAI&cid=627238599.1797198401&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=10&sr=1280x2000&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938468~120213116~120385422~124706729~124706737&sid=1797198401&sct=1&seg=0&dl=https%3A%2F%2Fbbs-simulator.com%2F&dt=BBS-Simulator&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=641",
-   "method": "POST"
-  },
-  {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWbBZ7-lOGouwoIL5bH8vVLa5ZIxClaf_opC4veuQx9KfkDNPA7i-XaBRxe9HLEBQzHC6-jOHDNSUIIARtRiW_ZI3FjYFqNyrq0aLX5Vrqhu-OL8xlGhNlMLEicKv91qiwVirAVCg==",
-   "method": "POST"
-  },
-  {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWbBZ7-lOGouwoIL5bH8vVLa5ZIxClaf_opC4veuQx9KfkDNPA7i-XaBRxe9HLEBQzHC6-jOHDNSUIIARtRiW_ZI3FjYFqNyrq0aLX5Vrqhu-OL8xlGhNlMLEicKv91qiwVirAVCg==",
-   "method": "POST"
-  },
-  {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWbBZ7-lOGouwoIL5bH8vVLa5ZIxClaf_opC4veuQx9KfkDNPA7i-XaBRxe9HLEBQzHC6-jOHDNSUIIARtRiW_ZI3FjYFqNyrq0aLX5Vrqhu-OL8xlGhNlMLEicKv91qiwVirAVCg==",
-   "method": "POST"
-  },
-  {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWo6mYVUiDN8A-x1rmNBGACAeueRW_PfDLOgnZfYU9hQRb0VNiUTl6Fubb6fX2BnCI3rSZa2o3MBoiu8Kt29EuNRlbK4z_Dpvwb9tH-xZEyZbOb07ps2fHcvHhiDh9oQyKOBk0jpA==",
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MGT304KREP&gtm=45je6ca0h2v9118994899za20oxf1&_p=1797198508887&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAI&cid=1675120560.1797198509&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=3&sr=1280x2000&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938469~120213116~120385423~124706729~124706737&sid=1797198509&sct=1&seg=0&dl=https%3A%2F%2Fbbs-simulator.com%2F&dt=BBS-Simulator&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=715",
    "method": "POST"
   },
   {
@@ -25,49 +9,25 @@
    "method": "POST"
   },
   {
-   "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261210&st=env&sjk=2462546007912682",
+   "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261210&st=env&sjk=6567891884214766",
    "method": "GET",
    "post": "",
    "body": {
-    "sodar_query_id": "QhIfa-SMDP_a5LcP_a2E-A0",
+    "sodar_query_id": "rRIfa72OF-LDjbYP8ur_4AI",
     "injector_basename": "sodar2",
-    "bg_hash_basename": "SQaAXR0mbaxBDeBnKW0SlbvkFFMP0YkOYs67VWPt4x8",
-    "bg_binary": "AtPKCwf185cR0WunVp+37K0lmdlludqhfF9ejmQwVWQjpFgUbTwRkODjFV3GGrMcTU6/ozlEq/tKFeUwm8Fbjr9bJJDJtVJPCsYxSYmpP5FU5R9kWSeSJ8X9",
+    "bg_hash_basename": "yZ0Z_j-ix9FQla7E-qwkpypJAqk7VG-l0tHreVq6bHI",
+    "bg_binary": "StPJ6wA1EsraZymnwWUSDlSb5jrfuCGU3p4Q1KsGjdjd0UDPmVAea4jsVxDgiP+CopGZvHlrRRrmLCv5P6qecDwvmI0pLZRYYsCpA2BmebD7qrY1nc8ObO+R",
     "rc_enable": "y",
     "bg_snapshot_delay_ms": "500",
     "is_gen_204": "0"
    }
   },
   {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWbBZ7-lOGouwoIL5bH8vVLa5ZIxClaf_opC4veuQx9KfkDNPA7i-XaBRxe9HLEBQzHC6-jOHDNSUIIARtRiW_ZI3FjYFqNyrq0aLX5Vrqhu-OL8xlGhNlMLEicKv91qiwVirAVCg==",
-   "method": "POST"
-  },
-  {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWbBZ7-lOGouwoIL5bH8vVLa5ZIxClaf_opC4veuQx9KfkDNPA7i-XaBRxe9HLEBQzHC6-jOHDNSUIIARtRiW_ZI3FjYFqNyrq0aLX5Vrqhu-OL8xlGhNlMLEicKv91qiwVirAVCg==",
-   "method": "POST"
-  },
-  {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWbBZ7-lOGouwoIL5bH8vVLa5ZIxClaf_opC4veuQx9KfkDNPA7i-XaBRxe9HLEBQzHC6-jOHDNSUIIARtRiW_ZI3FjYFqNyrq0aLX5Vrqhu-OL8xlGhNlMLEicKv91qiwVirAVCg==",
-   "method": "POST"
-  },
-  {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWbBZ7-lOGouwoIL5bH8vVLa5ZIxClaf_opC4veuQx9KfkDNPA7i-XaBRxe9HLEBQzHC6-jOHDNSUIIARtRiW_ZI3FjYFqNyrq0aLX5Vrqhu-OL8xlGhNlMLEicKv91qiwVirAVCg==",
-   "method": "POST"
-  },
-  {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxUTrBZ6CIVR7LNoUyBXdfcaUMQGWPf-hEgCtYJw3FWNn2aIclaSBLeh0RETPnQcvnwL9922GTwPl515MUOZFdhXJJk8ECcHblXh9kKnQQRAh4glX2_tuqGXKeIrlds8dl3qbAbEBQ==",
-   "method": "POST"
-  },
-  {
-   "url": "https://fundingchoicesmessages.google.com/el/AGSKWxWbBZ7-lOGouwoIL5bH8vVLa5ZIxClaf_opC4veuQx9KfkDNPA7i-XaBRxe9HLEBQzHC6-jOHDNSUIIARtRiW_ZI3FjYFqNyrq0aLX5Vrqhu-OL8xlGhNlMLEicKv91qiwVirAVCg==",
-   "method": "POST"
-  },
-  {
    "url": "https://api.bbs-simulator.com/fetch",
    "method": "POST",
-   "post": "{\"string\":\"07f6384fe35e4788a929f7f04fc884ab4b96b833300d462bbe0b2998c9ee87cf2926f84c0f244500b9f3a3cc7b7028f95bf94dccd4f644819161390abcf6793f\",\"parsed\":\"dca`[_^]YVVUTURQSOOPOLNMIKFICDCAD?B?=<<=77798\",\"d",
+   "post": "{\"string\":\"99c8dc885af34412a8967319210b565db10a76c90a6746628576e8ca1d485deaf5e7bd54fdfd4d35b7afb930f941c3823c3d590312144e458c03ab36e0ed9822\",\"parsed\":\"aa_\\\\`ZZ[XVWTWTQSRRMQOKLMJKHGDBFAD@???<99;:8\",\"de",
    "body": {
-    "code": "9KBDUCU3XKZIXQ5KCG5VG66LJ8KBDUCU3XKZIXQ5KCG5VG66LJ9KBDUCU3XKZIXQ5KCG5VG66LJ6KBDUCU3XKZIXQ5KCG5VG66LJ2KBDUCU3XKZIXQ5KCG5V",
+    "code": "2KI4WKRSLNNFTMMKUM42FOK2Y7KI4WKRSLNNFTMMKUM42FOK2Y4KI4WKRSLNNFTMMKUM42FOK2Y7KI4WKRSLNNFTMMKUM42FOK2Y6KI4WKRSLNNFTMMKUM42",
     "maintenance": {
      "value": false,
      "message": "Site is under maintenance for v3.6.0, please try after 2-10 minutes"
@@ -76,31 +36,7 @@
   },
   {
    "url": "https://api.bbs-simulator.com/home",
-   "method": "POST",
-   "post": "{\"token\":\"9KBDUCU3XKZIXQ5KCG5VG66LJ8KBDUCU3XKZIXQ5KCG5VG66LJ9KBDUCU3XKZIXQ5KCG5VG66LJ6KBDUCU3XKZIXQ5KCG5VG66LJ2KBDUCU3XKZIXQ5KCG5VG66LJ0NB\"}",
-   "body": {
-    "data": [
-     11,
-     {
-      "title": "Accessories",
-      "text": "Accessory information",
-      "type": "danger",
-      "link": "/accessories",
-      "image": {
-       "image": "https://bucket.bbs-simulator.com/accessory/home_5-b770e6da-f00e-4a7b-bc9c-24e489be4ff5.png"
-      }
-     },
-     {
-      "title": "Artwork",
-      "text": "Organized artwork in zip files",
-      "type": "success",
-      "link": "/artwork",
-      "image": {
-       "image": "https://bucket.bbs-simulator.com/news/10239-ddf68b52-ff2c-49f9-9ff9-67f7dd5dd6f2.png"
-      }
-     }
-    ]
-   }
+   "method": "POST"
   },
   {
    "url": "https://bbs-simulator.com/cdn-cgi/rum?",
@@ -109,9 +45,9 @@
   {
    "url": "https://api.bbs-simulator.com/fetch",
    "method": "POST",
-   "post": "{\"string\":\"bde1331dd3dc40999c9f8ea80778ac6ceccb68cac04e40f2b26337031dd9cf1b87dfbdb9311f4278ab982b362e5276c932c96ae4ef6b4b85913aab72390d9d3c\",\"parsed\":\"`aa_^][Z\\\\ZUTUTURQOOLMNNIJIGIDEFAB?B<<;=:96988320",
+   "post": "{\"string\":\"b4715b86f83d4ee2822b7f648f1dc1e9c045d67fafca4f119f0b8b7d6604894cf4c42351f0d2423bb1bfd911a09de061a123fa1bc66f455ca25688786c557108\",\"parsed\":\"`_b__^Z]\\\\YWXUUVPTPMQPKJKIKGIFCBADA=??:>888:634\",",
    "body": {
-    "code": "9GY4GI5TOI5HWS4CLNFXVCVSD8GY4GI5TOI5HWS4CLNFXVCVSD9GY4GI5TOI5HWS4CLNFXVCVSD6GY4GI5TOI5HWS4CLNFXVCVSD2GY4GI5TOI5HWS4CLNFX",
+    "code": "3MRUTKTLZJI3VMUCUJR2EG3CV0MRUTKTLZJI3VMUCUJR2EG3CV8MRUTKTLZJI3VMUCUJR2EG3CV0MRUTKTLZJI3VMUCUJR2EG3CV4MRUTKTLZJI3VMUCUJR2",
     "maintenance": {
      "value": false,
      "message": "Site is under maintenance for v3.6.0, please try after 2-10 minutes"
@@ -121,7 +57,7 @@
   {
    "url": "https://api.bbs-simulator.com/senkaimon/list",
    "method": "POST",
-   "post": "{\"token\":\"9GY4GI5TOI5HWS4CLNFXVCVSD8GY4GI5TOI5HWS4CLNFXVCVSD9GY4GI5TOI5HWS4CLNFXVCVSD6GY4GI5TOI5HWS4CLNFXVCVSD2GY4GI5TOI5HWS4CLNFXVCVSD0IF\"}",
+   "post": "{\"token\":\"3MRUTKTLZJI3VMUCUJR2EG3CV0MRUTKTLZJI3VMUCUJR2EG3CV8MRUTKTLZJI3VMUCUJR2EG3CV0MRUTKTLZJI3VMUCUJR2EG3CV4MRUTKTLZJI3VMUCUJR2EG3CV1KQ\"}",
    "body": {
     "data": {
      "Quests": [
@@ -169,110 +105,11 @@
   {
    "url": "https://pagead2.googlesyndication.com/pagead/ping?e=1",
    "method": "POST"
-  },
-  {
-   "url": "https://pagead2.googlesyndication.com/pagead/ping?e=1",
-   "method": "POST"
-  },
-  {
-   "url": "https://api.bbs-simulator.com/fetch",
-   "method": "POST",
-   "post": "{\"string\":\"9b4ea00c1a6441a185419614f4a933a9af096440f49641e186c6e8497eb843795549043726a340fe9a8fbc4924ec21839fb3c4020330420bbf49a0a57fc65128\",\"parsed\":\"`b]^[Z^XWVZYWTUTPNRPKOJJKHJEECBE?>B>\",\"device\":\";",
-   "body": {
-    "code": "2O42DSWLGGBMTIULDIFCDQ2ZL9O42DSWLGGBMTIULDIFCDQ2ZL1O42DSWLGGBMTIULDIFCDQ2ZL7O42DSWLGGBMTIULDIFCDQ2ZL9O42DSWLGGBMTIULDIFC",
-    "maintenance": {
-     "value": false,
-     "message": "Site is under maintenance for v3.6.0, please try after 2-10 minutes"
-    }
-   }
-  },
-  {
-   "url": "https://api.bbs-simulator.com/senkaimon/details",
-   "method": "POST",
-   "post": "{\"id\":30042,\"token\":\"2O42DSWLGGBMTIULDIFCDQ2ZL9O42DSWLGGBMTIULDIFCDQ2ZL1O42DSWLGGBMTIULDIFCDQ2ZL7O42DSWLGGBMTIULDIFCDQ2ZL9O42DSWLGGBMTIULDIFCDQ2ZL6KR\"}",
-   "body": {
-    "data": {
-     "_id": "6b198204eaaffcf3b6f31906",
-     "id": 30042,
-     "name": "No Affiliation",
-     "floors": [
-      3,
-      {
-       "title": "Stage 1",
-       "seal": false,
-       "rules": [
-        3,
-        "No Affiliation only",
-        "Strong Attack attack damage x2"
-       ],
-       "boss": [
-        1,
-        "{…}"
-       ],
-       "mobs": [
-        15,
-        "{…}",
-        "{…}"
-       ],
-       "rewards": [
-        2,
-        "{…}",
-        "{…}"
-       ],
-       "groups": [
-        27,
-        "[…]",
-        "[…]"
-       ]
-      },
-      {
-       "title": "Stage 2",
-       "seal": false,
-       "rules": [
-        4,
-        "No Affiliation only",
-        "Burn"
-       ],
-       "boss": [
-        1,
-        "{…}"
-       ],
-       "mobs": [
-        20,
-        "{…}",
-        "{…}"
-       ],
-       "rewards": [
-        2,
-        "{…}",
-        "{…}"
-       ],
-       "groups": [
-        27,
-        "[…]",
-        "[…]"
-       ]
-      }
-     ]
-    }
-   }
-  },
-  {
-   "url": "https://bbs-simulator.com/cdn-cgi/rum?",
-   "method": "POST"
-  },
-  {
-   "url": "https://pagead2.googlesyndication.com/pagead/ping?e=1",
-   "method": "POST"
-  },
-  {
-   "url": "https://pagead2.googlesyndication.com/pagead/ping?e=1",
-   "method": "POST"
   }
  ],
  "home": {
   "url": "https://bbs-simulator.com/",
-  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \nBBS-Simulator\n(Souldex)\nAccessories\nAccessory information\nArtwork\nOrganized artwork in zip files\nBuilder\nVirtual calculation of damage\nCharacters\nCharacter informational breakdown\nEpic Raid\nEpic Raid details\nExtreme Co-op\nEx co-op wave info\nGuild Quest\nGuild quest details\nNews\nRecord of released characters\nSenkaimon\nRules and optimal units\nSimulator\nSimulations of gacha and ticket pulls\nStory\nStory details\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\nSomething bad happened. Please try again.\n\nRefresh\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
   "links": [
    "/",
    "/accessories",
@@ -292,7 +129,7 @@
   ]
  },
  "list": {
-  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\n\nQuests\nMain\nExtra Floors\n\n\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 42\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nName\nNo Affiliation\nHumans\nHollows\nArrancars/Espadas\nQuincies/Stern Ritters\nCaptains/Squad Zero\nSoul Reapers\nHuman Tower (Mind)\nHuman Tower (Speed)\nHuman Tower (Power)\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nShowing 1-10 results of 42\n5\n10\n15\n20\n25\n50\n\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\n\n\n\nQuests\nMain\nExtra Floors\n\n\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 42\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nName\nNo Affiliation\nHumans\nHollows\nArrancars/Espadas\nQuincies/Stern Ritters\nCaptains/Squad Zero\nSoul Reapers\nHuman Tower (Mind)\nHuman Tower (Speed)\nHuman Tower (Power)\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nShowing 1-10 results of 42\n5\n10\n15\n20\n25\n50\n\n\nDiscover more\nBleach Brave Souls\nBBS Simulator\nKLabGames merchandise\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
   "links": [
    [
     "No Affiliation",
@@ -416,26 +253,5 @@
    ]
   ]
  },
- "tower": {
-  "url": "https://bbs-simulator.com/senkaimon/details?id=MzAwNDI=",
-  "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nSimulation Software\nShueisha Manga\nMobile game guides\n\n\nNo Affiliation\nPrevious Floor\nNext Floor\n\n\nStage 1\nStage 2\nStage 3\n\n\nStage 1\nRules\nNo Affiliation only\nStrong Attack attack damage x2\nPlayer STA x2\nMission groups\nMission group 1\nClear in 120s or less\nClear with 50% or more Stamina left\nClear with limited Accessories (Limit: 3)\nMission group 2\nClear in 120s or less\nClear with 50% or more Stamina left\nClear with limited character links (Limit: 2)\nMission group 3\nClear in 120s or less\nClear with 50% or more Stamina left\nClear with limited Accessories (Limit: 2)\nMission group 4\nClear in 120s or less\nClear with limited character links (Limit: 3)\nClear with limited Accessories (Limit: 3)\nMission group 5\nClear in 120s or less\nClear with limited character links (Limit: 2)\nClear with limited Accessories (Limit: 3)\nMission group 6\nClear in 120s or less\nClear with limited character links (Limit: 3)\nClear with limited Accessories (Limit: 2)\nMission group 7\nClear in 120s or less\nClear with 50% or more Stamina left\nClear with limited Accessories (Limit: 3)\nMission group 8\nClear in 120s or less\nClear with 50% or more Stamina left\nClear with limited character links (Limit: 3)\nMission group 9\nClear in 120s or less\nClear with 50% or more Stamina left\nClear with limited Accessories (Limit: 2)\nMission group 10\nClear in 90s or less\nClear with 70% or more Stamina left\nClear with limited Accessories (Limit: 2)\nMission group 11\nClear in 90s or less\nClear with 70% or more Stamina left\nClear with limited character links (Limit: 1)\nMission group 12\nClear in 90s or less\nClear with 70% or more Stamina left\nClear with limited Accessories (Limit: 1)\nMission group 13\nClear in 90s or less\nClear with limited character links (Limit: 3)\nClear with limited Accessories (Limit: 2)\nMission group 14\nClear in 90s or less\nClear with limited character links (Limit: 2)\nClear with limited Accessories (Limit: 2)\nMission group 15\nClear in 90s or less\nClear with limited character links (Limit: 1)\nClear with limited Accessories (Limit: 2)\nMission group 16\nClear in 90s or less\nClear with 70% or more Stamina left\nClear with limited Accessories (Limit: 2)\nMission group 17\nClear in 90s or less\nClear with 70% or more Stamina left\nClear with limited character links (Limit: 2)\nMission group 18\nClear in 90s or less\nClear with 70% or more Stamina left\nClear with limited Accessories (Limit: 1)\nMission group 19\nClear in 60s or less\nClear with 90% or more Stamina left\nClear with limited Accessories (Limit: 1)\nMission group 20\nClear in 60s or less\nClear with 90% or more Stamina left\nClear with no character links\nMission group 21\nClear in 60s or less\nClear with 90% or more Stamina left\nClear with no Accessories\nMission group 22\nClear in 60s or less\nClear with limited character links (Limit: 3)\nClear with limited Accessories (Limit: 1)\nMission group 23\nClear in 60s or less\nClear with limited character links (Limit: 2)\nClear with limited Accessories (Limit: 1)\nMission group 24\nClear in 60s or less\nClear with limited character links (Limit: 1)\nClear with limited Accessories (Limit: 1)\nMission group 25\nClear in 60s or less\nClear with 90% or more Stamina left\nClear with limited Accessories (Limit: 1)\nMission group 26\nClear in 60s or less\nClear with 80% or more Stamina left\nClear with limited character links (Limit: 1)\nMission group 27\nClear in 60s or less\nClear with 90% or more Stamina left\nClear with no Accessories\nRewards\n295\n810\nBoss\n\nStaminaAttack\n\n742\n1.50M\nMobs\n\nStaminaAttack\n\n608\n375.76K\n535\n338.13K\n586\n300.50K\n471\n119.90K\n535\n338.13K\n379\n74.75K\n608\n375.76K\n471\n119.90K\n379\n74.75K\n608\n375.76K\n471\n119.90K\n379\n74.75K\n586\n300.50K\n535\n338.13K\n586\n300.50K\n\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
-  "imgs": [
-   "https://bucket.bbs-simulator.com/character/1005-ad29a792-8c43-4e86-9ccf-51cdc9202f94.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1015-3c63cf9f-d9cc-4b53-aa28-157b6ee55685.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1008-4339fba1-cb21-4a8d-9e93-35e14ee4da98.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1017-843faec2-d51c-43be-9430-74c7b3f99b39.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1006-82850d14-0c61-409a-aa1c-9946d43cb560.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1008-4339fba1-cb21-4a8d-9e93-35e14ee4da98.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_0005-428b1e6e-f6a9-4612-9454-38a5f25fef75.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1015-3c63cf9f-d9cc-4b53-aa28-157b6ee55685.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1006-82850d14-0c61-409a-aa1c-9946d43cb560.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_0005-428b1e6e-f6a9-4612-9454-38a5f25fef75.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1015-3c63cf9f-d9cc-4b53-aa28-157b6ee55685.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1006-82850d14-0c61-409a-aa1c-9946d43cb560.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_0005-428b1e6e-f6a9-4612-9454-38a5f25fef75.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1017-843faec2-d51c-43be-9430-74c7b3f99b39.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1008-4339fba1-cb21-4a8d-9e93-35e14ee4da98.png",
-   "https://bucket.bbs-simulator.com/character/enemy_ZK_1017-843faec2-d51c-43be-9430-74c7b3f99b39.png"
-  ]
- }
+ "list_error": "Locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator(\"a[href='/senkaimon/details?id=MTAwMjk=']\").first\n    - locator resolved to <a class=\"special-link-light\" href=\"/senkaimon/details?id=MTAwMjk=\">…</a>\n  - attempting click action\n    2 × waiting for element to be visible, enab"
 }
