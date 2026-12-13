@@ -1,12 +1,43 @@
 """Save the unit artwork that the collected news already links to (plain image downloads)."""
-import json, urllib.request
+import html, io, json, re, urllib.parse, urllib.request
 from pathlib import Path
+from PIL import Image
+from notices import get
 
 OUT = Path("data/art")
 
 
+def banners():
+    """First wide picture of each summon notice (the banner header)."""
+    seen = []
+    for n in json.loads(Path("data/notices.json").read_text())["notices"]:
+        if "Summons" not in n["text"].split("\n")[0]:
+            continue
+        target = OUT / f"banner_{n['id']}.jpg"
+        if target.exists():
+            continue
+        page = get(f"news/view?id={n['id']}")
+        srcs = [html.unescape(s) for s in re.findall(r"<img[^>]+src=[\"']([^\"']+)", page)]
+        seen.append((n["id"], srcs[:4]))
+        for src in srcs[:6]:
+            url = urllib.parse.urljoin("https://urahara-shop.red/", src)
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "bbs-report personal"}), timeout=60) as r:
+                    img = Image.open(io.BytesIO(r.read())).convert("RGB")
+            except Exception as e:
+                print(n["id"], url[:120], str(e)[:80])
+                continue
+            if img.width >= 500 and img.width > 1.4 * img.height:
+                img.thumbnail((900, 600))
+                img.save(target, quality=82)
+                break
+    for i, s in seen:
+        print(i, s)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    banners()
     latest = json.loads(Path("data/latest.json").read_text())
     wanted = {src for item in latest.get("items", []) for alt, src in item.get("images", []) if alt == "Character Portrait"}
     failed = []
