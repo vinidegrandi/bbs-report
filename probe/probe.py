@@ -21,6 +21,8 @@ def main():
         page = b.new_page(locale="en-US", viewport={"width": 1280, "height": 2000})
 
         def seen(r):
+            if r.url.endswith("/senkaimon/details"):
+                (OUT / "detail.json").write_text(json.dumps(r.json(), ensure_ascii=False))
             if r.request.resource_type in ("xhr", "fetch"):
                 try:
                     out["calls"].append({"url": r.url, "method": r.request.method, "post": (r.request.post_data or "")[:200], "body": short(r.json())})
@@ -52,13 +54,6 @@ def main():
                             "imgs": page.eval_on_selector_all("img[alt='Character Portrait']", "i => i.map(x => x.getAttribute('src'))")}
         except Exception as e:
             out["list_error"] = str(e)[:300]
-        visit("guides", "https://urahara-shop.red/guides/en")
-        js = ""
-        for src in page.eval_on_selector_all("script[src]", "s => s.map(x => x.src)"):
-            if "urahara" in src:
-                js += page.request.get(src, timeout=60000).text()
-        import re
-        out["routes"] = sorted(set(re.findall(r"[\"'`]((?:DataLoad|MetaLoad)/[A-Za-z_/?=]+)", js)))
         b.close()
     (OUT / "probe.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
