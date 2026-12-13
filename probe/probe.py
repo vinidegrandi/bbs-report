@@ -39,16 +39,14 @@ def main():
             except Exception as e:
                 out[name] = {"error": str(e)[:200]}
 
-        visit("urahara_home", "https://urahara-shop.red/")
         visit("senkaimon", "https://bbs-simulator.com/senkaimon")
+        visit("tower", "https://bbs-simulator.com/senkaimon/details?id=MTAwMDY=")
+        out["tower_imgs"] = page.eval_on_selector_all("img", "i => i.map(x => [x.alt, x.getAttribute('src'), x.getAttribute('title')]).slice(0, 80)")
         try:
-            page.get_by_text("Human Tower (Mind)", exact=True).first.click(timeout=15000)
-            page.wait_for_timeout(12000)
-            out["tower"] = {"url": page.url, "text": page.inner_text("body")[:8000],
-                            "imgs": page.eval_on_selector_all("img", "i => i.map(x => [x.alt, x.getAttribute('src')]).slice(0, 60)")}
-            page.screenshot(path=str(OUT / "tower.jpg"), type="jpeg", quality=50, full_page=True)
-        except Exception as e:
-            out["tower"] = {"error": str(e)[:200]}
+            out["tower_html"] = page.inner_html("main")[:30000]
+        except Exception:
+            out["tower_html"] = page.content()[:40000]
+        visit("guides", "https://urahara-shop.red/guides/en")
         b.close()
     (OUT / "probe.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
