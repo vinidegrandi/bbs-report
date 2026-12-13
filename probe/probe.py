@@ -39,14 +39,26 @@ def main():
             except Exception as e:
                 out[name] = {"error": str(e)[:200]}
 
-        visit("senkaimon", "https://bbs-simulator.com/senkaimon")
-        visit("tower", "https://bbs-simulator.com/senkaimon/details?id=MTAwMDY=")
-        out["tower_imgs"] = page.eval_on_selector_all("img", "i => i.map(x => [x.alt, x.getAttribute('src'), x.getAttribute('title')]).slice(0, 80)")
+        # reach Senkaimon the way a visitor does: home first, then the menu link
+        visit("home", "https://bbs-simulator.com/")
         try:
-            out["tower_html"] = page.inner_html("main")[:30000]
-        except Exception:
-            out["tower_html"] = page.content()[:40000]
+            page.locator("a[href='/senkaimon']").first.click(timeout=20000)
+            page.wait_for_timeout(12000)
+            out["list"] = {"text": page.inner_text("body")[:5000],
+                           "links": page.eval_on_selector_all("a[href*='senkaimon/details']", "a => a.map(x => [x.innerText, x.getAttribute('href')])")}
+            page.locator("a[href*='senkaimon/details']").first.click(timeout=20000)
+            page.wait_for_timeout(15000)
+            out["tower"] = {"url": page.url, "text": page.inner_text("body")[:6000],
+                            "imgs": page.eval_on_selector_all("img[alt='Character Portrait']", "i => i.map(x => x.getAttribute('src'))")}
+        except Exception as e:
+            out["list_error"] = str(e)[:300]
         visit("guides", "https://urahara-shop.red/guides/en")
+        js = ""
+        for src in page.eval_on_selector_all("script[src]", "s => s.map(x => x.src)"):
+            if "urahara" in src:
+                js += page.request.get(src, timeout=60000).text()
+        import re
+        out["routes"] = sorted(set(re.findall(r"[\"'`]((?:DataLoad|MetaLoad)/[A-Za-z_/?=]+)", js)))
         b.close()
     (OUT / "probe.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
