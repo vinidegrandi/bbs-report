@@ -30,20 +30,19 @@ def main():
                 result["pages"].append({"url": BASE + path, "status": status, "text": text[:20000]})
                 if path == "/":
                     result["routes"] = page.eval_on_selector_all("a[href^='/']", "a => [...new Set(a.map(x => x.getAttribute('href')))]")
-                if path == "/news":
-                    page.get_by_text("Resurrections", exact=True).first.click()
-                    page.wait_for_timeout(3000)
-                    result["resurrections"] = page.inner_text("body")[:8000]
                 for href in page.eval_on_selector_all("a[href*='news/details']", "a => a.map(x => x.href)"):
                     if href not in links:
                         links.append(href)
+                if path == "/news":
+                    page.get_by_text("Resurrections", exact=True).first.click()
+                    page.wait_for_timeout(6000)
+                    result["resurrections"] = page.inner_text("body")[:8000]
             except Exception as e:
                 result["pages"].append({"url": BASE + path, "error": str(e)[:300]})
         result["quests"] = {}
-        for name, label in (("guild_quest", "Guild Quest"), ("senkaimon", "Senkaimon")):
+        for name, route in (("guild_quest", "/guild_quest"), ("senkaimon", "/senkaimon")):
             try:
-                load(page, BASE + "/")
-                page.get_by_text(label, exact=True).first.click()
+                load(page, BASE + route)
                 page.wait_for_timeout(5000)
                 result["quests"][name] = {"url": page.url, "text": page.inner_text("body")[:20000],
                     "images": page.eval_on_selector_all("main img, table img, .container img", "i => i.map(x => [x.alt, x.getAttribute('src')]).slice(0, 80)")}
