@@ -10,7 +10,11 @@ OUT = Path("data"); OUT.mkdir(exist_ok=True)
 MAX_ITEMS = 8
 
 def load(page, url):
-    r = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    try:
+        r = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    except Exception:  # one plain retry for a slow page
+        page.wait_for_timeout(30000)
+        r = page.goto(url, wait_until="domcontentloaded", timeout=90000)
     try:
         page.wait_for_load_state("networkidle", timeout=20000)
     except Exception:
@@ -156,6 +160,12 @@ def main():
                 result["items"].append({"url": url, "error": str(e)[:300]})
         browser.close()
     result["ok"] = any(pg.get("status") == 200 and len(pg.get("text", "")) > 200 for pg in result["pages"])
+    target = OUT / "latest.json"
+    old = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+    for key in ("items", "resurrections"):  # keep the last good copy, and say how old it is
+        if not result.get(key) and old.get(key):
+            result[key] = old[key]
+            result[key + "_from"] = old.get(key + "_from") or old.get("fetched_at_utc")
     (OUT / "latest.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print("ok:", result["ok"], "| pages:", [(pg.get("status"), len(pg.get("text", ""))) for pg in result["pages"]],
           "| news items:", len(result["items"]))
