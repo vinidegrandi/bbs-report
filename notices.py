@@ -31,7 +31,7 @@ def main():
         try:
             t = text(get(f"news/view?id={i}"))
             first = old.get(i, {}).get("first_seen") or dt.date.today().isoformat()
-            notices.append({"id": i, "first_seen": first, "text": t[:7000]})
+            notices.append({"id": i, "first_seen": first, "text": t[:24000]})
         except Exception as e:
             print(i, e)
         time.sleep(1)
