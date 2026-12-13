@@ -69,9 +69,11 @@ def write_scores(chars, lists):
         for pos, r in enumerate(l["rows"], 1):
             if not r["dps"] or not top:
                 continue
-            s = seen.setdefault(r["id"], {"score": 0, "best_rank": 99, "lists": 0, "types": set(), "where": ""})
+            s = seen.setdefault(r["id"], {"score": 0, "best_rank": 99, "lists": 0, "top3": 0, "top10": 0, "types": set(), "where": ""})
             share = round(100 * r["dps"] / top)
             s["lists"] += 1
+            s["top3"] += pos <= 3
+            s["top10"] += pos <= 10
             s["types"].update(l["enemy_types"])
             s["best_rank"] = min(s["best_rank"], pos)
             if share > s["score"]:
@@ -79,10 +81,12 @@ def write_scores(chars, lists):
                 s["where"] = f"{l['week']} {'/'.join(l['enemy_types'])} {l['boosted']} {l['bosses']}"
     out = []
     for c in chars:
-        s = seen.get(c["id"], {"score": 0, "best_rank": None, "lists": 0, "types": set(), "where": ""})
+        s = seen.get(c["id"], {"score": 0, "best_rank": None, "lists": 0, "top3": 0, "top10": 0, "types": set(), "where": ""})
         out.append({"id": c["id"], "name": c["name"], "version": c["version"], "element": c["element"],
                     "killers": [k[0] for k in c["killers"]], "score": s["score"], "best_rank": s["best_rank"],
-                    "lists": s["lists"], "enemy_types": sorted(s["types"]), "best_in": s["where"],
+                    "lists": s["lists"], "top3": s["top3"], "top10": s["top10"],
+                    "tier": "S" if s["top3"] >= 3 else "A" if s["top3"] else "B" if s["top10"] else "C" if s["lists"] else "-",
+                    "enemy_types": sorted(s["types"]), "best_in": s["where"],
                     "released": c["released"]})
     out.sort(key=lambda x: (-x["score"], x["best_rank"] or 99, -x["lists"]))
     (OUT / "benchmark.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
