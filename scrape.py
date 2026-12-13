@@ -16,6 +16,23 @@ def load(page, url):
     page.wait_for_timeout(3000)
     return r.status if r else None
 
+def urahara(page):
+    """Guild Quest rules and rankings from urahara-shop.red (unofficial fan site)."""
+    base, out = "https://urahara-shop.red", {}
+    try:
+        out["status"] = load(page, base + "/guildquest/en")
+        out["text"] = page.inner_text("body")[:4000]
+        out["links"] = page.eval_on_selector_all("a[href*='/guildquest/']", "a => [...new Set(a.map(x => x.href))]")[:12]
+        page.screenshot(path=str(OUT / "urahara.jpg"), type="jpeg", quality=55)
+        if out["links"]:
+            url = out["links"][0]
+            load(page, url)
+            out["latest"] = {"url": url, "text": page.inner_text("body")[:30000]}
+            page.screenshot(path=str(OUT / "urahara_latest.jpg"), type="jpeg", quality=55)
+    except Exception as e:
+        out["error"] = str(e)[:300]
+    return out
+
 def main():
     result = {"fetched_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
               "ok": False, "pages": [], "items": []}
@@ -46,7 +63,7 @@ def main():
             except Exception as e:
                 result["pages"].append({"url": BASE + path, "error": str(e)[:300]})
         result["quests"] = {}
-        for name, route in (("guild_quest", "/guild_quest"), ("senkaimon", "/senkaimon")):
+        for name, route in (("guild_quest", "/guild_quest"), ("senkaimon", "/senkaimon"), ("simulator", "/simulator")):
             try:
                 load(page, BASE + route)
                 page.wait_for_timeout(5000)
@@ -58,6 +75,7 @@ def main():
                 page.screenshot(path=str(OUT / f"{name}.jpg"), type="jpeg", quality=55)
             except Exception as e:
                 result["quests"][name] = {"error": str(e)[:300]}
+        result["urahara"] = urahara(page)
         for url in links[:MAX_ITEMS]:
             try:
                 status = load(page, url)
