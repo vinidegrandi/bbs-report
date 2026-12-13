@@ -56,7 +56,7 @@ def urahara(page):
         return r.json()
     try:
         weeks = get("CollectAllGuildQuests")
-        items = weeks if isinstance(weeks, list) else next(v for v in weeks.values() if isinstance(v, list))
+        items = weeks if isinstance(weeks, list) else list(weeks.values())
         now = datetime.datetime.now(datetime.timezone.utc).isoformat()
         ahead = sorted((w for w in items if w.get("end_date", "") > now), key=lambda w: w["end_date"])[:2]
         quests = [get("GetGuildQuest?questId=" + w["id"]) for w in ahead]
