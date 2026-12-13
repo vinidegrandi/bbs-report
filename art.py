@@ -27,15 +27,19 @@ def main():
         page = browser.new_page(locale="en-US", viewport={"width": 1280, "height": 2000})
 
         def grab(url, part):
-            with page.expect_response(lambda r: r.url.endswith(part) and r.request.method == "POST", timeout=60000) as info:
-                page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            with page.expect_response(lambda r: r.url.endswith(part) and r.request.method == "POST", timeout=150000) as info:
+                page.goto(url, wait_until="commit", timeout=120000)
             return info.value.json()["data"]
 
         def imgs():
             page.wait_for_timeout(6000)
             return page.eval_on_selector_all("img", "i => i.map(x => [x.alt, x.currentSrc || x.src, x.naturalWidth, x.naturalHeight])")
 
-        listed = grab(BASE + "/simulator", "/gacha/list")["Character Gachas"]
+        try:
+            listed = grab(BASE + "/simulator", "/gacha/list")["Character Gachas"]
+        except Exception:  # one plain retry
+            page.wait_for_timeout(60000)
+            listed = grab(BASE + "/simulator", "/gacha/list")["Character Gachas"]
         out["list_item_urls"] = urls(listed[:2])
         out["list_keys"] = list(listed[0])
         out["list_imgs"] = imgs()[:60]
