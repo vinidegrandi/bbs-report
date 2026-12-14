@@ -53,6 +53,7 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
 </style>
 <section id="s-today"><h2>Today</h2><ul id="today"></ul></section>
 <section id="s-now"><h2>Before it expires</h2><div class="now" id="now"></div></section>
+<section id="s-gq"><h2>Guild Quest teams</h2><div id="gq"></div></section>
 <section id="s-news"><h2>New</h2><div id="news"></div></section>
 <style>
 .ban{background:var(--panel);border:1px solid var(--line);margin-bottom:14px}
@@ -87,8 +88,7 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
 .pick b{display:block}
 .role{margin-left:auto;font:800 14px var(--head);color:var(--fire);text-align:right}
 </style>
-<section id="s-gq"><h2>Guild Quest team</h2><p id="gqwhen"></p><div class="chips" id="rules"></div><div id="team"></div>
-<p class="mute" style="margin-top:8px" id="gqnote"></p></section>
+
 <section id="s-events"><h2>Events and rewards</h2><div id="events"></div></section>
 <section id="s-orbs"><h2>Orbs you can still earn</h2><div id="orbsleft"></div></section>
 <section id="s-unv"><h2>Not verified</h2><ul id="unverified" class="mute"></ul></section>
@@ -132,11 +132,11 @@ fetch("data.json").then(r=>r.json()).then(d=>{
     p.append(v,el("p","",b.why),el("p","mute",(b.cost?b.cost+" · ":"")+"ends "+day(b.end)+" ("+left(b.end)+")"),units(b.units));
     if(b.compare&&b.compare.length){const list=el("ul","cmp");b.compare.forEach(x=>list.append(el("li",x.status==="covered"?"mute":"",(x.fav==="favorite"?"★ ":x.fav?"☆ ":"")+x.text)));p.append(list)}
     c.append(p);$("banners").append(c)});
-  if(d.gq){$("gqnote").textContent=d.gq.note||"";
-  $("gqwhen").textContent=day(d.gq.start)+" to "+day(d.gq.end);
-  d.gq.rules.forEach(r=>$("rules").append(el("span","",r)));
-  d.gq.team.forEach(u=>{const r=el("div","pick"),m=el("div");m.append(el("b","",u.name),el("span","mute",u.att+" · SM"+u.sm+" · "+u.note));
-    r.append(u.img?img(u.img,u.name):el("span"),m,el("span","role",u.role));$("team").append(r)});}
+  [d.gq,d.gq&&d.gq.next].forEach(g=>{if(!g||!g.team)return;const box=el("div"),chips=el("div","chips");box.style.marginBottom="14px";
+  box.append(el("p","",day(g.start)+" to "+day(g.end)),chips);g.rules.forEach(r=>chips.append(el("span","",r)));
+  g.team.forEach(u=>{const r=el("div","pick"),m=el("div");m.append(el("b","",u.name),el("span","mute",u.att+" · SM"+u.sm+" · "+u.note));
+    r.append(u.img?img(u.img,u.name):el("span"),m,el("span","role",u.role));box.append(r)});
+  if(g.note){const n=el("p","mute",g.note);n.style.marginTop="8px";box.append(n)}$("gq").append(box)});
 }).catch(()=>{$("headline").textContent="The report did not load. Reload the page."});
 </script>
 </body>

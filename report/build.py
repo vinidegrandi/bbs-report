@@ -115,7 +115,10 @@ def main(judgement, edits, out):
         data[key] = rows
     gq = j.get("gq")
     if gq:
-        data["gq"] = {**gq, "team": [named(u, role=u.get("role", ""), note=u.get("note", "")) for u in gq.get("team", [])]}
+        team = lambda g: {**g, "team": [named(u, role=u.get("role", ""), note=u.get("note", "")) for u in g.get("team", [])]}
+        data["gq"] = team(gq)
+        if gq.get("next"):
+            data["gq"]["next"] = team(gq["next"])
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     files = [{"as": str(p.relative_to(out)), "path": str(p.resolve())} for p in sorted(out.rglob("*")) if p.is_file()]
     print(json.dumps({"files": files, "not_found": missing}))

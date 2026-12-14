@@ -116,3 +116,6 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 
 ## Report rule: stale data
 - Game notices drop around 07:00 UTC (04:00 São Paulo). If `fetched_at_utc` in data/notices.json is earlier than today 07:10 UTC, say at the top that today's news is not included yet and give the collection time. Never write "nothing new" or "still unannounced" from stale data.
+
+## Report rule: Guild Quest teams
+- Always give both rule windows still ahead this week (gq = the current one, gq.next = the following one), each with its own dates, rules and team, so both show with character icons.
