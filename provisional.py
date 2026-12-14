@@ -1,7 +1,7 @@
 """A new unit with no Guild Quest ranking yet gets a provisional rating from its kit, shown beside the closest ranked unit:
 same attribute, attack type (normal or strong), killer and affiliation. Senkaimon is left out while the tower lists lag."""
 from datetime import date, timedelta
-from modes import WEIGHTS, skills
+from modes import WEIGHTS
 
 NEW_DAYS = 45
 
@@ -11,10 +11,9 @@ def profile(c):
             "killers": {k.replace("_plus", "") for k, *_ in c.get("killers", [])}, "affiliation": set(c["affiliation"])}
 
 
-def closest(new, ranked):
-    """Best ranked match, relaxing affiliation first and then killer; attribute and attack type always hold."""
+def closest(new, ranked, rating):
+    """Strongest ranked match, relaxing affiliation first and then killer; attribute and attack type always hold."""
     p = profile(new)
-    names = {n for n, _ in skills(new)}
     base = [c for c in ranked if c["id"] != new["id"] and not c["resurrected"]
             and profile(c)["element"] == p["element"] and profile(c)["attack"] == p["attack"]]
     steps = ((("killer", "affiliation"), "attribute, attack type, killer and affiliation"),
@@ -24,10 +23,7 @@ def closest(new, ranked):
         found = [c for c in base if ("killer" not in need or p["killers"] & profile(c)["killers"])
                  and ("affiliation" not in need or p["affiliation"] & profile(c)["affiliation"])]
         if found:
-            def alike(c):
-                other = {n for n, _ in skills(c)}
-                return len(names & other) / len(names | other or {1})
-            return max(found, key=lambda c: (alike(c), c["released"])), label
+            return max(found, key=lambda c: (rating[c["id"]], c["released"])), label  # the one a newcomer has to beat
     return None, None
 
 
@@ -50,7 +46,7 @@ def apply(chars, out, scale, anchors):
     for u in out:
         if u["lists"] or u["resurrected"] or u["released"][:10] < since:
             continue
-        match, label = closest(by_id[u["id"]], ranked)
+        match, label = closest(by_id[u["id"]], ranked, {i: r["rating"] for i, r in rows.items()})
         if not match:
             continue
         m = rows[match["id"]]
