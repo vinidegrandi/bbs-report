@@ -9,6 +9,7 @@ Sources: in-game Help and notices (mirrored at urahara-shop.red/notices/en), off
 - First level-up rewards, once per character; duplicates pay nothing. 4* 35 (player), 5* 50, 6* 75 at lv150 (fan guides). Lv200 pays no orbs, only a Hogyoku's Will (player, 2026-12-14).
 - Resurrected units get the same lv150 and lv200 rewards as regular units.
 - Leveling materials (crystals, jewels, ascension characters) are trivial for this player: count new-unit level-up orbs as easy to collect and do not raise materials as a concern.
+- Transcendence materials are rarer: the player has them but spends them only when a unit is needed. A unit without transcendence can still be suggested for Nightmare if the report says it needs transcending (more than 10 levels) first.
 - Story/side/sub quests: about 5 per quest and its 3 missions (player). All cleared as of 2026-12-13.
 - Guild Quest score rewards: claimable once per rules window (twice a week). Orbs: Normal 0, Hard 30, Very Hard 60, Nightmare 90 (June 2026 notice). So up to 180 a week.
 - Guild league ranking: S 100, A 70, B 40, C 10 (June 2026 notice).
