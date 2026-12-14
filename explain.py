@@ -96,7 +96,7 @@ def main(path):
         if i in calls.get("pvp_best", []) or i in calls.get("min_rating", {}):
             why.append(["Your call", "rating adjusted from your own experience"])
         best = sorted(hits.get(i, {}).items(), key=lambda kv: (-max(kv[1]), -len(kv[1])))[:3]
-        why.append(["Guild Quest", "; ".join(f"{max(v)}% of top damage vs {w} ({len(v)} wk)" for w, v in best) or "never ranked, so this is an estimate"])
+        why.append(["Guild Quest", "; ".join(f"vs {w}: best {max(v)}% of top damage, ranked {len(v)} wk" for w, v in best) or "never ranked, so this is an estimate"])
         if b["towers"]:
             why.append(["Senkaimon", ", ".join(b["towers"])])
         why.append(["Kit (not in rating)", f"damage {round(k['damage'])} · survival {round(k['survival'])} · utility {round(k['utility'])}"])
