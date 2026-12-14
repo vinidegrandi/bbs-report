@@ -11,3 +11,9 @@
 - Spirit Society Toshiro & Gin (about Nov 2026): Toshiro a top Guild Quest lead, Gin not needed; weak featured set and no good guarantee, so skip unless a fan.
 - Calamity Hado #99 Aizen (about Sep 2026): pull. Frenzy +4, Dominate, guaranteed by step 10 (2,500 orbs), filled a Guild Quest phase with no good lead. Poise break hurts him in Limit Breaker.
 - He expects Calamity Toshiro and Kenpachi later and suggests saving for them.
+
+## 2026-12-14, "New Christmas Riruka, Ururu & alternate attribute Rukia" (youtu.be/YSiv5ke3U2I)
+- Christmas Glory: easy skip. Both are remakes and normal seasonals (can come later from free summons and tickets); keep orbs for Calamity Aizen, the likely anniversary highlight banner and end of year.
+- Riruka: the better of the two, good in and outside Guild Quest (Flurry +3, +4 with gauge; Soul Reaper buffs; supports Blade Is Me Ichigo's phase).
+- Ururu: mostly Guild Quest support for the Calamity Aizen phase; Aizen can clear without her.
+- Free alternate-attribute Rukia (melee, Speed, Hollow killer, Frenzy +2) from challenge quests: worth doing. Quests 1-2 give the character and a duplicate.
