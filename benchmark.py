@@ -160,7 +160,7 @@ def ratings(chars, modes, link):
     order = sorted(composite, key=composite.get, reverse=True)
     for i, p in percentile(composite).items():
         out[i] = max(out[i], .7 * scale(p, PVP) + .3 * out[i])
-        ranks[i]["pvp_rank"] = order.index(i) + 1
+        ranks[i]["pvp_rank"] = 1 + sum(v > composite[i] for v in composite.values())
     return {i: (round(v), ranks[i]) for i, v in out.items()}
 
 
