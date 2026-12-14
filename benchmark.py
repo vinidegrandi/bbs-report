@@ -11,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 import numpy as np
 from modes import mode_scores, overall
+import provisional
 from playwright.sync_api import sync_playwright
 
 OUT = Path("data")
@@ -85,7 +86,9 @@ def kit_scores(chars, gq):
     y = np.array([gq.get(c["id"], 0) for c in chars], dtype=float)
     pen = np.eye(X.shape[1]) * 3.0
     pen[0, 0] = 0
-    pred = X @ np.linalg.solve(X.T @ X + pen, X.T @ y)
+    # a brand-new unit without rankings is unknown, not a zero: keep it out of the training rows
+    known = np.array([c["id"] in gq or c["released"][:10] < (dt.date.today() - dt.timedelta(days=provisional.NEW_DAYS)).isoformat() for c in chars])
+    pred = X @ np.linalg.solve(X[known].T @ X[known] + pen, X[known].T @ y[known])
     order = pred.argsort().argsort()
     return {c["id"]: round(100 * order[i] / (len(chars) - 1)) for i, c in enumerate(chars)}
 
@@ -207,6 +210,10 @@ def write_scores(chars, lists):
                     "score": s["score"], "best_rank": s["best_rank"], "lists": s["lists"], "top3": s["top3"], "top10": s["top10"],
                     "support": sorted({n for n, _ in c.get("skills", []) + c.get("innate", []) if n in ("barrier_increased", "heal_range_up", "heal_up_rate", "buff_up_rate", "buff_time_up")}),
                     "enemy_types": sorted(s["types"]), "best_in": s["where"], "released": c["released"]})
+    provisional.apply(chars, out, scale, NORMAL)
+    for u in out:
+        if u.get("provisional"):
+            u["tier"] = tier_of(u["rating"])
     out.sort(key=lambda x: (-x["rating"], -x["score"], x["best_rank"] or 99))
     (OUT / "benchmark.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 

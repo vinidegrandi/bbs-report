@@ -87,3 +87,7 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 - data/my_calls.json holds the player's own calls (best PvP unit), which outrank estimates.
 - PvP: TYBW 2026 Hisagi is on par with TYBW 2026 Jugram and counters him (player, 2026-12-13).
 - Some newer units reuse an older unit's artwork and name (e.g. Halloween Soi Fon and Yoruichi 2026 vs the 2020 resurrected ones); tell them apart by resurrected flag and release date.
+
+## Report rule: new units without a Guild Quest ranking
+- data/benchmark.json marks them "provisional": true. The rating comes from the unit's own kit, without Senkaimon if the lists lack it. "closest" is the ranked unit with the same attribute, attack type, killer and affiliation ("shares" says what really matches): compare the two in words, do not copy its rating.
+- In the report, call any verdict that rests on them "provisional", name the comparison unit, and judge again once rankings appear.
