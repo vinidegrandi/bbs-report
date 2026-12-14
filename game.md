@@ -103,3 +103,13 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 - Under news, mention new Brave Souls videos since the last report (title and link), especially banner verdicts and character guides about current units.
 - Only titles and descriptions are collected. Never guess his opinion from a title. When the player pastes what he said, label it as Aaroniero's opinion; it informs the verdict text but does not change ratings.
 - His actual views, when we have them, are in `data/aaroniero_takes.md`; use the ones about banners and units still current. Transcripts can only be read through the player's computer (his browser) when he asks in chat.
+
+## Verdict checklist (learned from Aaroniero's summon videos; judgement only, ratings unchanged)
+1. Frenzy: +4 is the premium level (anniversary, end of year, Calamity, refined); +3 new units are a step below.
+2. Strong attacks, not only skills: a long straight beam or pushing SA1 misses extra waves; slow animations cost score; superior and two-stage charge attacks and grouping vortexes help. The kit score does not see this, so check it for every "go".
+3. Investment: compare the new unit at SM1 with what the player owns at its real transcendence and SM level.
+4. Need: if an owned team already clears that Guild Quest phase (especially a weak phase with no good lead vs a covered one), say the pull is optional.
+5. Banner structure: price of the guarantee, 50/50 or selector, value of the other featured units, medals to the exchange. No single-unit banners without a guarantee.
+6. Traps: poise break with Dominate in Limit Breaker; support buffs that only work for one group; value as a link or support counts too.
+7. Refined units: stop at the first copy.
+8. Look ahead: orbs kept for the announced or expected end of month, anniversary and Calamity units.
