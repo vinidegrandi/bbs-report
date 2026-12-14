@@ -2,7 +2,7 @@
  "asOf": "Sunday, December 13",
  "orbs": 8389,
  "headline": "Hold your orbs for now",
- "sub": "Virtuous has three upgrades for your box, Refined 3 only one. See the Christmas banners first.",
+ "sub": "Virtuous and Refined 3 both have upgrades for your box. See the Christmas banners first.",
  "plan": [
   [
    "Virtuous, if Christmas doesn't beat it",
@@ -57,9 +57,9 @@
    "name": "Thousand-Year Blood War Summons: Refined 3",
    "title": "TYBW Refined 3",
    "verdict": "maybe",
-   "label": "Only for Giselle",
+   "label": "Ichigo and Giselle",
    "cost": "1,250 orbs to step 5",
-   "why": "Santa Giselle is the one real upgrade. Gremmy (SM4) already covers Refined Ichigo, though you've heard he's the best Refined unit."
+   "why": "Refined Ichigo (A) beats your closest match of the same affiliation and type, and you've heard he's the best Refined unit. Santa Giselle fills a role you don't have."
   },
   {
    "name": "Virtuous Summons: Thousand-Year Blood War",
@@ -67,7 +67,7 @@
    "verdict": "maybe",
    "label": "Best so far",
    "cost": "2,550 orbs to step 12",
-   "why": "Rukia and Riruka (S) and PvP pick Ikkaku all beat what you have. Decide by Dec 20, after the Christmas reveal."
+   "why": "Rukia and Riruka ☆ (S) and PvP pick Ikkaku all add something you don't have. Decide by Dec 20, after the Christmas reveal."
   },
   {
    "name": "Bright Summons: Burn the Witch Collaboration",
@@ -75,7 +75,7 @@
    "verdict": "maybe",
    "label": "One favorite left",
    "cost": "",
-   "why": "Christmas Noel & Osushi (S) is missing and would be a big upgrade, but most of the other units are already yours."
+   "why": "Christmas Noel & Osushi ★ (S) is missing and you have nothing like it, but most of the other units are already yours."
   },
   {
    "name": "CFYOW Glory Summons: The Alternate Rebirth, New Phase 1",
@@ -83,7 +83,7 @@
    "verdict": "skip",
    "label": "Skip",
    "cost": "",
-   "why": "40 steps is too deep, even with Nnoitora missing."
+   "why": "40 steps is too deep, even with Nnoitora ☆ missing."
   },
   {
    "name": "The Calamity Tie-In Project Summons: Round 2 Redux",

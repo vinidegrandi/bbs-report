@@ -1,4 +1,5 @@
-"""Every banner unit against what the player already owns: same attribute, same killer, same attack type.
+"""Every banner unit against what the player already owns: same attribute, killer, affiliation,
+melee/ranged and strong/normal attack focus.
 
     python3 report/overlap.py edits.json      prints it for all banners (run before writing the verdicts)
 build.py adds the same result to the report page."""
@@ -30,6 +31,7 @@ class Box:
         self.units = {}
         for c in chars:
             self.units.setdefault((norm(c["name"]), norm(c["version"]), A[c["element"]], bool(c["resurrected"])), (c, rated[c["id"]]))
+        self.reach = {(norm(u["n"]), norm(u["v"]), u["a"]): u["g"] for u in load(ROOT / "report/units.json")}
         changed = {(norm(e["n"]), norm(e["v"]), e["a"]): e for e in edits}
         self.owned = []
         for u in load(ROOT / "report/units.json"):
@@ -57,15 +59,30 @@ class Box:
         out = {"fav": self.favorite(name, version), "rating": b["rating"], "tier": b["tier"], "provisional": bool(b.get("provisional"))}
         if any(o["id"] == c["id"] for o, _, _ in self.owned):
             return {**out, "status": "owned", "have": None}
+        # A resurrected unit's rating is ranked among resurrected units only, so across the two
+        # groups compare the raw mode scores. A much better stats-and-skills score only matters
+        # when the ratings are close.
+        def verdict(new, mine):
+            if new["resurrected"] != mine["resurrected"]:
+                raw = lambda u: sum(w * u["modes"].get(m, 0) for m, w in (("gq", .45), ("lb", .25), ("senkaimon", .18), ("conquest", .12)))
+                gap = raw(new) - raw(mine)
+            else:
+                gap = new["rating"] - mine["rating"]
+            if gap > 3:
+                return "upgrade"
+            return "better kit" if gap >= -3 and new["kit"] - mine["kit"] > 10 else "covered"
+
         attack = lambda x: x["stats"].get("SP", 0) > x["stats"].get("ATK", 0)
         killers = lambda x: {k.replace("_plus", "") for k, *_ in x.get("killers", [])}
-        same = [(o, r, sm) for o, r, sm in self.owned if o["element"] == c["element"] and attack(o) == attack(c) and killers(o) & killers(c)]
+        reach = lambda x: self.reach.get((norm(x["name"]), norm(x["version"]), A[x["element"]]))
+        same = [(o, r, sm) for o, r, sm in self.owned if o["element"] == c["element"] and attack(o) == attack(c)
+                and reach(o) == reach(c) and killers(o) & killers(c) and set(o["affiliation"]) & set(c["affiliation"])]
         if not same:
             return {**out, "status": "new role", "have": None}
-        o, r, sm = max(same, key=lambda x: (x[1]["rating"], x[2]))
+        o, r, sm = max(same, key=lambda x: (verdict(b, x[1]) == "covered", x[1]["rating"], x[2]))
         mine, theirs = {n for n, _ in skills(o)}, {n for n, _ in skills(c)}
         alike = round(100 * len(mine & theirs) / len(mine | theirs or {1}))
-        status = "covered" if r["rating"] >= b["rating"] - 3 else "upgrade"
+        status = verdict(b, r)
         return {**out, "status": status,
                 "have": {"name": o["name"], "ver": o["version"] or "Base", "tier": r["tier"], "rating": r["rating"], "sm": sm, "skills_alike": alike,
                          "atk": o["stats"].get("ATK"), "sp": o["stats"].get("SP")},

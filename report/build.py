@@ -96,7 +96,7 @@ def main(judgement, edits, out):
                 continue
             h = r["have"]
             yours = f"your {h['name']} ({h['tier']}, SM{h['sm']})" if h else ""
-            what = {"upgrade": f"beats {yours}", "covered": f"covered by {yours}", "new role": "nothing like it in your box"}[r["status"]]
+            what = {"upgrade": f"beats {yours}", "covered": f"covered by {yours}", "better kit": f"rated like {yours}, stronger skills", "new role": "nothing like it in your box"}[r["status"]]
             compare.append({"status": r["status"], "fav": r["fav"], "text": f"{n.strip()} ({A[int(a)]}, {r['tier']}{'?' if r['provisional'] else ''}): {what}"})
         compare.sort(key=lambda x: (x["status"] == "covered", x["fav"] is None))
         cards.append({**c, "title": c.get("title") or c["name"], "end": g["end"], "art": art(c["name"]), "units": units, "compare": compare})
