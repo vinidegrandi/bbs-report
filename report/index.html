@@ -63,6 +63,7 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
 .stamp{font-weight:700;font-size:13px;padding:3px 10px;border:2px solid currentColor;transform:rotate(-3deg);white-space:nowrap}
 .go .stamp{color:var(--fire)} .maybe .stamp{color:var(--gold)} .skip .stamp{color:var(--mute)}
 .ban.go{border-color:var(--fire)}
+.cmp{margin:10px 0 0;padding-left:16px;font-size:13px}.cmp li{margin:4px 0}
 .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-top:10px}
 .u{position:relative;border:2px solid var(--fire);aspect-ratio:1;padding:0;background:none;cursor:pointer}
 .u.own{border-color:var(--line)}
@@ -128,7 +129,9 @@ fetch("data.json").then(r=>r.json()).then(d=>{
   show("s-banners",d.banners);show("s-gq",d.gq&&d.gq.team);
   d.banners.forEach(b=>{const c=el("article","ban "+b.verdict);if(b.art)c.append(img(b.art,b.title+" banner","art"));
     const p=el("div","pad"),v=el("div","vr");v.append(el("h3","",b.title),el("span","stamp",b.label));
-    p.append(v,el("p","",b.why),el("p","mute",(b.cost?b.cost+" · ":"")+"ends "+day(b.end)+" ("+left(b.end)+")"),units(b.units));c.append(p);$("banners").append(c)});
+    p.append(v,el("p","",b.why),el("p","mute",(b.cost?b.cost+" · ":"")+"ends "+day(b.end)+" ("+left(b.end)+")"),units(b.units));
+    if(b.compare&&b.compare.length){const list=el("ul","cmp");b.compare.forEach(x=>list.append(el("li",x.status==="covered"?"mute":"",(x.fav==="favorite"?"★ ":x.fav?"☆ ":"")+x.text)));p.append(list)}
+    c.append(p);$("banners").append(c)});
   if(d.gq){$("gqnote").textContent=d.gq.note||"";
   $("gqwhen").textContent=day(d.gq.start)+" to "+day(d.gq.end);
   d.gq.rules.forEach(r=>$("rules").append(el("span","",r)));

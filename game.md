@@ -91,3 +91,9 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 ## Report rule: new units without a Guild Quest ranking
 - data/benchmark.json marks them "provisional": true. The rating comes from the unit's own kit, without Senkaimon if the lists lack it. "closest" is the strongest ranked unit with the same attribute, attack type, killer and affiliation ("shares" says what really matches): compare the two in words, do not copy its rating.
 - In the report, call any verdict that rests on them "provisional", name the comparison unit, and judge again once rankings appear.
+
+## Report rule: judge every summon against what I already own (all new units, ranked or not)
+- Save the roster edits first, then run `python3 report/overlap.py edits.json` before writing any verdict.
+- A unit counts for a banner when it is "new role" or "upgrade". "covered" means I own one with the same attribute, killer and attack type rated about as high: newness alone is no reason to summon. If its stats or skills are clearly better than what I have, say exactly how.
+- Look at the kit, not only the rating. For brand-new units, check how players have received them (web search) and label that as opinion. The player's word so far: the Mind Refined Ichigo (Dec 2026) is considered the best Refined unit; the latest Izuru and Mashiro are seen as underwhelming.
+- My favorite characters, in order: Ulquiorra, Shinji, Zaraki Kenpachi, Jugram, the Burn the Witch characters. Liked, but not favorites: Soi Fon, Candice, Aizen, Rukia. Mention when a banner has them (★ / ☆). It can tip a close call, never turn a weak unit into "go" without saying it is for love of the character.

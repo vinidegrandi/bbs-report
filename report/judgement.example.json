@@ -1,13 +1,9 @@
 {
  "asOf": "Sunday, December 13",
  "orbs": 8389,
- "headline": "Summon on Refined 3",
- "sub": "Three A units you don't have, for 1,250 orbs to step 5.",
+ "headline": "Hold your orbs for now",
+ "sub": "Virtuous has three upgrades for your box, Refined 3 only one. See the Christmas banners first.",
  "plan": [
-  [
-   "Refined 3",
-   1250
-  ],
   [
    "Virtuous, if Christmas doesn't beat it",
    2550
@@ -60,26 +56,26 @@
   {
    "name": "Thousand-Year Blood War Summons: Refined 3",
    "title": "TYBW Refined 3",
-   "verdict": "go",
-   "label": "Summon",
+   "verdict": "maybe",
+   "label": "Only for Giselle",
    "cost": "1,250 orbs to step 5",
-   "why": "Refined Ichigo, Giselle and Äs Nödt are all missing from your box."
+   "why": "Santa Giselle is the one real upgrade. Gremmy (SM4) already covers Refined Ichigo, though players rate Ichigo the best Refined unit."
   },
   {
    "name": "Virtuous Summons: Thousand-Year Blood War",
    "title": "Virtuous TYBW",
    "verdict": "maybe",
-   "label": "Decide by Dec 20",
+   "label": "Best so far",
    "cost": "2,550 orbs to step 12",
-   "why": "Rukia and Riruka (S) and PvP pick Ikkaku (A) are new to you. Stronger than Refined 3 but twice the price; wait for the Christmas reveal."
+   "why": "Rukia and Riruka (S) and PvP pick Ikkaku all beat what you have. Decide by Dec 20, after the Christmas reveal."
   },
   {
    "name": "Bright Summons: Burn the Witch Collaboration",
    "title": "Burn the Witch",
-   "verdict": "skip",
-   "label": "Skip",
+   "verdict": "maybe",
+   "label": "One favorite left",
    "cost": "",
-   "why": "You already own 7 of its 9 units."
+   "why": "Christmas Noel & Osushi (S) is missing and would be a big upgrade, but most of the other units are already yours."
   },
   {
    "name": "CFYOW Glory Summons: The Alternate Rebirth, New Phase 1",

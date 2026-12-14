@@ -16,6 +16,10 @@ def norm(s):
     return re.sub(r"\W+", "", (s or "").lower().replace(" version", "")).replace("base", "")
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import overlap  # noqa: E402
+
+
 def load(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
 
@@ -76,6 +80,7 @@ def main(judgement, edits, out):
                 return f"img/{src.name}"
         return None
 
+    box = overlap.Box(edits)
     cards = []
     for c in j.get("banners", []):
         g = next((g for g in banners if g.get("name") == c["name"]), None)
@@ -84,7 +89,17 @@ def main(judgement, edits, out):
             continue
         found = re.findall(r"\s*,?\s*([^,\[\]]+?)(?: \(([^)]*)\))? \[(\d)\]", g["featured"][len(g["name"]):].strip())
         units = sorted((unit(n, v, A[int(a)]) for n, v, a in found), key=lambda u: "SABCDE-".index(u["tier"]))
-        cards.append({**c, "title": c.get("title") or c["name"], "end": g["end"], "art": art(c["name"]), "units": units})
+        compare = []
+        for n, v, a in found:
+            r = box.compare(n, v, A[int(a)])
+            if not r or r["status"] == "owned":
+                continue
+            h = r["have"]
+            yours = f"your {h['name']} ({h['tier']}, SM{h['sm']})" if h else ""
+            what = {"upgrade": f"beats {yours}", "covered": f"you have {yours}", "new role": "nothing like it in your box"}[r["status"]]
+            compare.append({"status": r["status"], "fav": r["fav"], "text": f"{n.strip()} ({A[int(a)]}, {r['tier']}{'?' if r['provisional'] else ''}): {what}"})
+        compare.sort(key=lambda x: (x["status"] == "covered", x["fav"] is None))
+        cards.append({**c, "title": c.get("title") or c["name"], "end": g["end"], "art": art(c["name"]), "units": units, "compare": compare})
 
     data = {k: j.get(k) for k in ("asOf", "orbs", "headline", "sub", "plan", "today", "orbsLeft", "unverified")}
     data["banners"] = cards
