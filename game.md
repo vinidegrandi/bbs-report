@@ -80,6 +80,7 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 
 ## How units are rated (2026-12-13, modes.py)
 - One overall rank: Guild Quest 45%, Limit Breaker 25%, Senkaimon 18%, Conquest Challenge 12%.
+- A Guild Quest top-10 only counts when it reaches at least half of that list's top damage.
 - PvP units (exclusive team_battle_ skills) are also ranked among themselves, which can only lift them.
 - Resurrected units are ranked among themselves first; link value counts for them.
 - Observed data: Guild Quest rankings and BBS-Simulator Senkaimon lists. Limit Breaker, Conquest and PvP are estimates.

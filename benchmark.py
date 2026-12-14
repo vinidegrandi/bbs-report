@@ -179,7 +179,7 @@ def write_scores(chars, lists):
             share = round(100 * r["dps"] / top)
             s["lists"] += 1
             s["top3"] += pos <= 3
-            s["top10"] += pos <= 10
+            s["top10"] += pos <= 10 and share >= 50  # a low-damage top-10 says nothing
             s["types"].update(l["enemy_types"])
             s["best_rank"] = min(s["best_rank"], pos)
             if share > s["score"]:
