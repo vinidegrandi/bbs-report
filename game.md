@@ -102,3 +102,4 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 - `data/youtube.json` has his latest videos. Only entries about Brave Souls count: he also covers Mirrors High and Soul Resonance. Skip "other"; for "unsure", use one only if the title clearly means Brave Souls.
 - Under news, mention new Brave Souls videos since the last report (title and link), especially banner verdicts and character guides about current units.
 - Only titles and descriptions are collected. Never guess his opinion from a title. When the player pastes what he said, label it as Aaroniero's opinion; it informs the verdict text but does not change ratings.
+- His actual views, when we have them, are in `data/aaroniero_takes.md`; use the ones about banners and units still current. Transcripts can only be read through the player's computer (his browser) when he asks in chat.
