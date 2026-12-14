@@ -6,8 +6,9 @@ Sources: in-game Help and notices (mirrored at urahara-shop.red/notices/en), off
 - Guild Quest: Mon 12:00 to Sat 12:00; rules change Mon and Thu 12:00.
 
 ## Spirit Orbs
-- First level-up rewards, once per character; duplicates pay nothing. 4* 35 (player), 5* 50, 6* 75 at lv150 (fan guides). A separate lv200 reward exists (Help: Resurrection); amount not verified.
+- First level-up rewards, once per character; duplicates pay nothing. 4* 35 (player), 5* 50, 6* 75 at lv150 (fan guides). Lv200 pays no orbs, only a Hogyoku's Will (player, 2026-12-14).
 - Resurrected units get the same lv150 and lv200 rewards as regular units.
+- Leveling materials (crystals, jewels, ascension characters) are trivial for this player: count new-unit level-up orbs as easy to collect and do not raise materials as a concern.
 - Story/side/sub quests: about 5 per quest and its 3 missions (player). All cleared as of 2026-12-13.
 - Guild Quest score rewards: claimable once per rules window (twice a week). Orbs: Normal 0, Hard 30, Very Hard 60, Nightmare 90 (June 2026 notice). So up to 180 a week.
 - Guild league ranking: S 100, A 70, B 40, C 10 (June 2026 notice).
@@ -71,7 +72,7 @@ Sources: in-game Help and notices (mirrored at urahara-shop.red/notices/en), off
 - Path to 5+: quests 12/7 to 12/14 03:59 (one extra quest per day), point lottery to 12/21 03:59. Golden and Silver Hammers, 5* accessory tickets.
 
 ## Still unknown
-Daily/weekly order rewards and exchange shop item lists (icons in notices, need screenshots), lv200 orb amount, league reward tables.
+Daily/weekly order rewards and exchange shop item lists (icons in notices, need screenshots), league reward tables.
 
 ## My account (told by me on 2026-12-13; newest facts, keep reading these)
 - Spirit Orbs: 6,844 on 2026-12-14 at 16:08, after 7 steps of the Refined 3 banner (pulled Mind Refined Ichigo on step 7; 70 summon points; was on step 8). Use the latest figure here.
