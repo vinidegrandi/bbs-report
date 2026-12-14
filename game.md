@@ -119,3 +119,11 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 
 ## Report rule: Guild Quest teams
 - Always give both rule windows still ahead this week (gq = the current one, gq.next = the following one), each with its own dates, rules and team, so both show with character icons.
+
+## Report rule: power tiers by how a unit is obtained
+From Aaroniero (2026-12-14), confirmed by the player. Weakest to strongest:
+1. Resurrection units.
+2. Free monthly alternate-attribute units from event challenge quests (e.g. Power Senosuke, Christmas Rukia); usually Frenzy +2.
+3. Lucky box and exchange shop units; likely Frenzy +3.
+4. Summonable units.
+A guide for expectations, not a replacement for the unit's actual stats and skills (the player's 6th Anniversary resurrected Aizen is excellent).

@@ -17,3 +17,4 @@
 - Riruka: the better of the two, good in and outside Guild Quest (Flurry +3, +4 with gauge; Soul Reaper buffs; supports Blade Is Me Ichigo's phase).
 - Ururu: mostly Guild Quest support for the Calamity Aizen phase; Aizen can clear without her.
 - Free alternate-attribute Rukia (melee, Speed, Hollow killer, Frenzy +2) from challenge quests: worth doing. Quests 1-2 give the character and a duplicate.
+- He also expects a Calamity Aizen banner "next week". Player (12-14) doubts it: Calamity Aizen had a rerun a few weeks ago. Nothing announced in the collected notices; do not plan around it unless a notice appears.
