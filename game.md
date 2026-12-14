@@ -84,3 +84,5 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 - Resurrected units are ranked among themselves first; link value counts for them.
 - Observed data: Guild Quest rankings and BBS-Simulator Senkaimon lists. Limit Breaker, Conquest and PvP are estimates.
 - data/my_calls.json holds the player's own calls (best PvP unit), which outrank estimates.
+- PvP: TYBW 2026 Hisagi is on par with TYBW 2026 Jugram and counters him (player, 2026-12-13).
+- Some newer units reuse an older unit's artwork and name (e.g. Halloween Soi Fon and Yoruichi 2026 vs the 2020 resurrected ones); tell them apart by resurrected flag and release date.
