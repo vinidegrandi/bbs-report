@@ -161,6 +161,9 @@ def ratings(chars, modes, link):
     for i, p in percentile(composite).items():
         out[i] = max(out[i], .7 * scale(p, PVP) + .3 * out[i])
         ranks[i]["pvp_rank"] = 1 + sum(v > composite[i] for v in composite.values())
+    for i, least in (json.loads(calls.read_text()).get("min_rating", {}) if calls.exists() else {}).items():
+        if i in out:  # proven in the player's own games
+            out[i] = max(out[i], least)
     return {i: (round(v), ranks[i]) for i, v in out.items()}
 
 

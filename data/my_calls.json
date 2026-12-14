@@ -3,5 +3,8 @@
   "nQE9::Jugram",
   "nQFI::Shuhei"
  ],
- "note": "Player's own calls (2026-12-13): TYBW 2026 Jugram and TYBW 2026 Hisagi are on par as the best PvP units; Hisagi counters Jugram."
+ "note": "Player's own calls (2026-12-13): TYBW 2026 Jugram and TYBW 2026 Hisagi are on par as the best PvP units; Hisagi counters Jugram. 6th Anniversary resurrected Heart Aizen is proven in Nightmare Conquest: keep him at least A.",
+ "min_rating": {
+  "nVMW::Aizen": 75
+ }
 }
