@@ -74,7 +74,7 @@ Sources: in-game Help and notices (mirrored at urahara-shop.red/notices/en), off
 Daily/weekly order rewards and exchange shop item lists (icons in notices, need screenshots), lv200 orb amount, league reward tables.
 
 ## My account (told by me on 2026-12-13; newest facts, keep reading these)
-- Spirit Orbs: still 8,389 on the evening of 2026-12-13.
+- Spirit Orbs: 8,504 on 2026-12-14 at 12:29 (8,389 the evening before). Use the latest figure here.
 - Daily login bonuses: collected every day, up to date. Only count days still to come, and do not list past login orbs as unclaimed or unverified.
 - PvP (Brave Battles): reached 3rd Seat.
 
