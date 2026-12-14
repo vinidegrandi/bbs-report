@@ -74,7 +74,8 @@ class Box:
 
         attack = lambda x: x["stats"].get("SP", 0) > x["stats"].get("ATK", 0)
         killers = lambda x: {k.replace("_plus", "") for k, *_ in x.get("killers", [])}
-        reach = lambda x: self.reach.get((norm(x["name"]), norm(x["version"]), A[x["element"]]))
+        # units too new for the roster list: read the range off the normal attack (1 melee, 2 ranged)
+        reach = lambda x: self.reach.get((norm(x["name"]), norm(x["version"]), A[x["element"]])) or ("Ranged" if x["attacks"]["na"].get("range") == 2 else "Melee")
         same = [(o, r, sm) for o, r, sm in self.owned if o["element"] == c["element"] and attack(o) == attack(c)
                 and reach(o) == reach(c) and killers(o) & killers(c) and set(o["affiliation"]) & set(c["affiliation"])]
         if not same:

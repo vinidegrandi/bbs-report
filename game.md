@@ -113,3 +113,6 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 6. Traps: poise break with Dominate in Limit Breaker; support buffs that only work for one group; value as a link or support counts too.
 7. Refined units: stop at the first copy.
 8. Look ahead: orbs kept for the announced or expected end of month, anniversary and Calamity units.
+
+## Report rule: stale data
+- Game notices drop around 07:00 UTC (04:00 São Paulo). If `fetched_at_utc` in data/notices.json is earlier than today 07:10 UTC, say at the top that today's news is not included yet and give the collection time. Never write "nothing new" or "still unannounced" from stale data.
