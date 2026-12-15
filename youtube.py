@@ -16,7 +16,7 @@ def main():
     videos = []
     for e in ET.fromstring(xml).findall("a:entry", NS):
         v = {"id": e.findtext("yt:videoId", namespaces=NS), "title": e.findtext("a:title", namespaces=NS),
-             "published": e.findtext("a:published", namespaces=NS)[:10],
+             "published": e.findtext("a:published", namespaces=NS)[:10], "published_utc": e.findtext("a:published", namespaces=NS),
              "description": (e.findtext("m:group/m:description", "", NS) or "")[:1500]}
         head = (v["title"] + " " + v["description"][:200]).lower()
         v["game"] = "other" if any(o in head for o in OTHER) else "brave souls" if ("brave souls" in head or "bbs" in head) else "unsure"
