@@ -76,8 +76,9 @@ Sources: in-game Help and notices (mirrored at urahara-shop.red/notices/en), off
 Daily/weekly order rewards and exchange shop item lists (icons in notices, need screenshots), league reward tables.
 
 ## My account (told by me on 2026-12-13; newest facts, keep reading these)
-- Spirit Orbs: 7,219 on 2026-12-14 at 17:02, after leveling the new units from Refined 3. Use the latest figure here.
+- Spirit Orbs: 7,949 on 2026-12-14 at 23:19, after the Tower of Ordeals and 3 attributes of the Senkaimon Soul Reaper tower. Use the latest figure here.
 - Tower of Ordeals (period ending 2026-12-15 03:59) cleared on 2026-12-14; do not list it as open for that period.
+- Senkaimon Soul Reaper tower: 3 attributes cleared on 2026-12-14 (which ones: not yet said). Units used there are sealed.
 - Daily login bonuses: collected every day, up to date. Only count days still to come, and do not list past login orbs as unclaimed or unverified.
 - PvP (Brave Battles): reached 3rd Seat.
 
