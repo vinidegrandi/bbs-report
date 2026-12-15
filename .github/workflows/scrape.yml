@@ -2,7 +2,7 @@ name: BBS news
 on:
   schedule:
     - cron: "17 7 * * *"   # 04:17 Sao Paulo
-    - cron: "37 8 * * *"   # 05:37 Sao Paulo, after the 07:00 UTC news drop
+    - cron: "47 7 * * *"   # 04:47 Sao Paulo, after the 07:00 UTC news drop
   workflow_dispatch:
   push:
     paths: ["scrape.py", "benchmark.py", "modes.py", "provisional.py", "notices.py", "art.py", "youtube.py", ".github/workflows/scrape.yml"]
