@@ -5,7 +5,7 @@ on:
     - cron: "47 7 * * *"   # 04:47 Sao Paulo, after the 07:00 UTC news drop
   workflow_dispatch:
   push:
-    paths: ["scrape.py", "benchmark.py", "modes.py", "provisional.py", "notices.py", "art.py", "youtube.py", ".github/workflows/scrape.yml"]
+    paths: ["scrape.py", "benchmark.py", "modes.py", "provisional.py", "notices.py", "art.py", "youtube.py", "steam.py", ".github/workflows/scrape.yml"]
 permissions:
   contents: write
 concurrency:
@@ -24,6 +24,8 @@ jobs:
       - run: python notices.py
         continue-on-error: true
       - run: python art.py
+        continue-on-error: true
+      - run: python steam.py
         continue-on-error: true
       - run: python youtube.py
         continue-on-error: true
