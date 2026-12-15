@@ -132,3 +132,5 @@ From Aaroniero (2026-12-14), confirmed by the player. Weakest to strongest:
 3. Lucky box and exchange shop units; likely Frenzy +3.
 4. Summonable units.
 A guide for expectations, not a replacement for the unit's actual stats and skills (the player's 6th Anniversary resurrected Aizen is excellent).
+
+Report rule: killer naming. There is no "Neutral" killer in the game. The killer called NA (data label "neutral" / "neutral_plus") is No Affiliation (+ = the plus version). Always write "No Affiliation" (or "No Affiliation+") in the report, never "Neutral". Applies to units.json k fields and benchmark killers.
