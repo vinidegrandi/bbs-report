@@ -129,4 +129,10 @@ def main(judgement, edits, out):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if len(args) < 2 or len(args) > 3:
+        sys.exit("usage: build.py judgement.json [edits.json] out_folder (exactly these arguments, nothing after them)")
+    target = Path(args[-1]).resolve()
+    # the output folder is deleted first: never let it be the repository, a folder holding it, or the current folder
+    if target == ROOT or target in ROOT.parents or target == Path.cwd().resolve() or ROOT in target.parents and target.name in ("site", "data", "report"):
+        sys.exit(f"refusing to delete {target}: use a new, empty output folder outside the repository")
     main(args[0], load(args[1]) if len(args) == 3 else [], args[-1])

@@ -56,6 +56,15 @@ def main():
     quests = json.loads(Path("data/senkaimon_rank.json").read_text())["quests"]
     notices = json.loads(Path("data/notices.json").read_text())["notices"]
     named = stage_counts(notices)
+    # The notices list only holds recent notices, so remember what an earlier run found: stage counts never go down,
+    # and a limited tower stays until its own end date.
+    try:
+        before = json.loads(Path("data/senkaimon_towers.json").read_text())
+    except Exception:
+        before = {"permanent": [], "limited": []}
+    for t in before.get("permanent", []):
+        k = (next((a for a, v in AFF.items() if v == t["key"]), None), t["attr"])
+        named[k] = max(named.get(k, 0), t["stages"])
     perm = []
     for qid, q in quests.items():
         m = re.match(r"(.+?) Tower \((\w+)\)$", q["name"].strip())
@@ -67,6 +76,8 @@ def main():
                      "known": have, "orbs": orbs(q["floors"])})
     lim = [{"id": qid, "key": "lim-" + norm(q["name"].replace("Senkaimon", "")), "name": re.sub(r"^Senkaimon \((.*)\)$", r"\1", q["name"]),
             "end": end.isoformat(), "notice": nid, "stages": len(q["floors"]), "orbs": orbs(q["floors"])} for qid, q, end, nid in limited(notices, quests, now)]
+    have = {x["id"] for x in lim}
+    lim += [t for t in before.get("limited", []) if t["id"] not in have and datetime.fromisoformat(t["end"]) > now]
     Path("data/senkaimon_towers.json").write_text(json.dumps({"built": now.isoformat(), "permanent": perm, "limited": lim}, ensure_ascii=False, separators=(",", ":")))
     print(len(perm), "permanent towers;", len(lim), "limited:", [x["name"] for x in lim], "; longer than the simulator:", {f"{a} {b}": n for (a, b), n in named.items()})
 
