@@ -1,0 +1,184 @@
+{
+ "list_shape": {
+  "Quests": [
+   {
+    "_id": "6b1fa79dd6faa464df605ed6",
+    "id": 30042,
+    "name": "No Affiliation"
+   },
+   "... 42 items"
+  ],
+  "Main": [
+   {
+    "_id": "6b1fa79bd6faa464df605eac",
+    "id": 10036,
+    "name": "Senkaimon (Tower of Transcendence - Heart)"
+   },
+   "... 36 items"
+  ],
+  "Extra Floors": [
+   {
+    "_id": "6b1fa795d6faa464df605e88",
+    "id": 20048,
+    "name": "Senkaimon Round 48 Extra Floors (6th Anniversary Tower)"
+   },
+   "... 48 items"
+  ]
+ },
+ "list_first_item": {
+  "_id": "6b1fa79bd6faa464df605eac",
+  "id": 10036,
+  "name": "Senkaimon (Tower of Transcendence - Heart)"
+ },
+ "details_shape": {
+  "_id": "6b1fa79bd6faa464df605eac",
+  "id": 10036,
+  "name": "Senkaimon (Tower of Transcendence - Heart)",
+  "floors": [
+   {
+    "title": "Tower of Transcendence - Heart: Stage 1 ★",
+    "seal": 1,
+    "rules": [
+     "Only characters with more than {level} Transcendence Slots levels",
+     "... 2 items"
+    ],
+    "boss": [
+     {
+      "background": "https://bucket.bbs-simulator.com/background/character/bg_4-7a5d7501-f03f-49f4-88c9-1c7c7024b085.png",
+      "attribute": "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+      "image": "https://bucket.bbs-simulator.com/character/0091-52612acf-bf8c-4857-8268-fdfebcff2976.png",
+      "frame": "https://bucket.bbs-simulator.com/frame/frame_4-3543abe0-9519-4a72-a0fb-dc1655ef37df.png",
+      "atk": 800,
+      "hp": "300.00K"
+     },
+     "... 1 items"
+    ],
+    "mobs": [
+     {
+      "background": "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+      "image": "https://bucket.bbs-simulator.com/character/enemy_ZK_1024-1c11f884-b7d8-4f39-8dfb-ae021a4dd9af.png",
+      "frame": "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+      "attribute": "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+      "atk": 606,
+      "hp": "60.00K"
+     },
+     "... 6 items"
+    ],
+    "rewards": [
+     {
+      "amount": 1,
+      "image": "https://bucket.bbs-simulator.com/background/rewards/orb-98232a01-c514-4660-95b4-5df1d7375ced.png",
+      "overlay": "https://bucket.bbs-simulator.com/item/0017-ce1df5d4-c569-4794-b260-3a39d5e13891.png",
+      "frame": "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+     },
+     "... 2 items"
+    ],
+    "list": {
+     "perfect": [
+      "{...}",
+      "... 36 items"
+     ],
+     "okay": [
+      "{...}",
+      "... 136 items"
+     ],
+     "hard": []
+    },
+    "groups": []
+   },
+   "... 25 items"
+  ]
+ },
+ "floor0_without_lists": {
+  "title": "Tower of Transcendence - Heart: Stage 1 ★",
+  "seal": 1,
+  "rules": [
+   "Only characters with more than {level} Transcendence Slots levels",
+   "Mind Attribute only"
+  ],
+  "boss": [
+   {
+    "background": "https://bucket.bbs-simulator.com/background/character/bg_4-7a5d7501-f03f-49f4-88c9-1c7c7024b085.png",
+    "attribute": "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+    "image": "https://bucket.bbs-simulator.com/character/0091-52612acf-bf8c-4857-8268-fdfebcff2976.png",
+    "frame": "https://bucket.bbs-simulator.com/frame/frame_4-3543abe0-9519-4a72-a0fb-dc1655ef37df.png",
+    "atk": 800,
+    "hp": "300.00K"
+   }
+  ],
+  "mobs": [
+   {
+    "background": "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+    "image": "https://bucket.bbs-simulator.com/character/enemy_ZK_1024-1c11f884-b7d8-4f39-8dfb-ae021a4dd9af.png",
+    "frame": "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+    "attribute": "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+    "atk": 606,
+    "hp": "60.00K"
+   },
+   {
+    "background": "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+    "image": "https://bucket.bbs-simulator.com/character/enemy_ZK_1023-1e0d1374-b733-4746-b7ff-26b1a22eb3a9.png",
+    "frame": "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+    "attribute": "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+    "atk": 506,
+    "hp": "24.00K"
+   },
+   {
+    "background": "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+    "image": "https://bucket.bbs-simulator.com/character/enemy_ZK_0022-f206e376-a0aa-4c89-a2c7-3d9a561ae0b4.png",
+    "frame": "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+    "attribute": "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+    "atk": 405,
+    "hp": "15.00K"
+   },
+   {
+    "background": "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+    "image": "https://bucket.bbs-simulator.com/character/enemy_ZK_0023-33179599-9a59-4a18-8cca-1c1942e35f27.png",
+    "frame": "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+    "attribute": "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+    "atk": 506,
+    "hp": "24.00K"
+   },
+   {
+    "background": "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+    "image": "https://bucket.bbs-simulator.com/character/enemy_ZK_1021-194baefa-5ee5-47ab-91b4-33179a8c9b1e.png",
+    "frame": "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+    "attribute": "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+    "atk": 405,
+    "hp": "15.00K"
+   },
+   {
+    "background": "https://bucket.bbs-simulator.com/background/enemy/2-5a016ceb-693c-4fce-90ff-361a8b6fcfcd.png",
+    "image": "https://bucket.bbs-simulator.com/character/enemy_ZK_0023-33179599-9a59-4a18-8cca-1c1942e35f27.png",
+    "frame": "https://bucket.bbs-simulator.com/frame/enemy-28e862f2-20c9-4fb7-8f9d-fa0f549b7497.png",
+    "attribute": "https://bucket.bbs-simulator.com/attribute/element_2-f5879a91-d80c-4444-a188-a8e1b0e32e85.png",
+    "atk": 506,
+    "hp": "24.00K"
+   }
+  ],
+  "rewards": [
+   {
+    "amount": 1,
+    "image": "https://bucket.bbs-simulator.com/background/rewards/orb-98232a01-c514-4660-95b4-5df1d7375ced.png",
+    "overlay": "https://bucket.bbs-simulator.com/item/0017-ce1df5d4-c569-4794-b260-3a39d5e13891.png",
+    "frame": "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+   },
+   {
+    "amount": 1,
+    "image": "https://bucket.bbs-simulator.com/background/rewards/item-78245776-a6ed-4cb3-aacf-a9b8d702c55c.png",
+    "frame": "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+   }
+  ],
+  "groups": []
+ },
+ "floor0_list_keys": [
+  "perfect",
+  "okay",
+  "hard"
+ ],
+ "details_top_level": {
+  "_id": "6b1fa79bd6faa464df605eac",
+  "id": 10036,
+  "name": "Senkaimon (Tower of Transcendence - Heart)"
+ }
+}
