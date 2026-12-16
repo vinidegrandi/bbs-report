@@ -38,7 +38,7 @@ nav#top a[aria-current="page"]{color:var(--paper);border-bottom-color:var(--fire
 </head>
 <body>
 <nav id="top" aria-label="Pages"><b>Soul Report</b>
-<a id="n-today" href="#today">Today</a><a id="n-account" href="#account">Account</a><a id="n-roster" href="#roster">Roster</a><a id="n-senkaimon" href="#senkaimon">Senkaimon</a></nav>
+<a id="n-today" href="#today">Today</a><a id="n-guild" href="#guild">Guild Quest</a><a id="n-account" href="#account">Account</a><a id="n-roster" href="#roster">Roster</a><a id="n-senkaimon" href="#senkaimon">Senkaimon</a></nav>
 <div id="status" role="status" aria-live="polite"></div>
 
 <!-- TODAY: the daily report, rewritten every morning from data.json -->
@@ -107,6 +107,29 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
 <p class="mute">Tiers for new units come from current rankings and can change.</p>
 </main>
 
+<!-- GUILD QUEST -->
+<main id="v-guild" class="view wide" hidden>
+<style>
+.gwin{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--fire);padding:14px;display:flex;flex-direction:column;gap:10px}
+.gwin.next{border-top-color:var(--blue)}
+.gwin h3{font:800 18px var(--head)}
+.gwin .chips{display:flex;flex-wrap:wrap;gap:6px}
+.gwin .chips span{border:1px solid var(--line);padding:3px 8px;font-size:13px}
+.gteam{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.gpick{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;background:var(--ink);border:1px solid var(--line);padding:8px}
+.gpick img{width:64px;height:64px}
+.gpick b,.gpick span.mute{display:block}
+.gpick .role{color:var(--fire);font-size:12px;font-weight:700;text-transform:uppercase}
+.gticks{display:flex;gap:8px;flex-wrap:wrap}
+.gticks button{padding:9px 14px}
+.gtally{color:var(--mute);font-size:13px}
+</style>
+<h2>Guild Quest</h2>
+<p class="mute" style="margin-bottom:12px">Always Nightmare. Windows run Monday 12:00 to Thursday 12:00 and Thursday 12:00 to Saturday 12:00 (São Paulo). Ticking the reward adds its 90 orbs to your count, and unticking takes them back.</p>
+<div class="cards" id="gwins"></div>
+<p class="gtally" id="gtally" style="margin-top:12px"></p>
+</main>
+
 <!-- ACCOUNT -->
 <main id="v-account" class="view wide" hidden>
 <style>
@@ -128,7 +151,7 @@ label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 <h2>Account</h2>
 <div class="cards">
 <article class="card"><h3>Spirit Orbs</h3>
-<div class="big" id="orbsNow">...</div><div class="mute" id="orbsAt"></div>
+<div class="big" id="orbsNow">...</div><div class="mute" id="orbsAt"></div><div class="mute" id="orbsOut"></div>
 <div><label class="f" for="orbsIn">Confirm your orb count</label><div class="inline"><input id="orbsIn" inputmode="numeric" autocomplete="off" placeholder="7829"><button id="orbsSet">Set</button></div></div>
 <div><label class="f" for="dIn">Gained or spent since then (spend as a minus)</label><div class="inline"><input id="dIn" inputmode="numeric" autocomplete="off" placeholder="-850 or 125"><input id="dNote" autocomplete="off" placeholder="What for"><button id="dAdd">Add</button></div></div>
 </article>
@@ -216,7 +239,7 @@ let statusTimer=0;
 function say(t){$("status").textContent=t;clearTimeout(statusTimer);if(t)statusTimer=setTimeout(()=>{$("status").textContent=""},3500)}
 
 /* ---------- routing ---------- */
-const ROUTES=["today","account","roster","senkaimon"];
+const ROUTES=["today","guild","account","roster","senkaimon"];
 function route(){
   const h=location.hash.slice(1),r=ROUTES.includes(h)?h:"today";
   for(const v of ROUTES){$("v-"+v).hidden=v!==r;$("n-"+v).setAttribute("aria-current",v===r?"page":"false")}
@@ -233,6 +256,7 @@ function logAdd(kind,text){
 }
 
 /* ---------- TODAY ---------- */
+let REPORT=null;
 function tile(u){
   const full=u.name+" ("+u.ver+", "+u.att+") · tier "+u.tier+(u.sm?" · you have it, SM"+u.sm+(u.res&&u.stars==="Gold"?" in gold, not resurrected yet":""):" · not in your box");
   const b=el("button","u t-"+u.tier+(u.sm?" own":""));b.title=full;b.setAttribute("aria-label",full);
@@ -240,6 +264,7 @@ function tile(u){
   b.onclick=()=>$("picked").textContent=full;return b;
 }
 fetch("data.json").then(r=>r.json()).then(d=>{
+  REPORT=d;gqRender();accRender();
   $("asof").textContent=d.asOf;$("headline").textContent=d.headline;$("sub").textContent=d.sub;
   const total=d.plan.reduce((s,p)=>s+p[1],0),bar=el("div","bar"),rows=el("div");
   d.plan.forEach((p,i)=>{const s=el("i");s.style.width=p[1]/d.orbs*100+"%";s.style.background=i?"var(--gold)":"var(--fire)";bar.append(s);
@@ -271,6 +296,65 @@ fetch("data.json").then(r=>r.json()).then(d=>{
   if(g.note){const n=el("p","mute",g.note);n.style.marginTop="8px";box.append(n)}$("gq").append(box)});
 }).catch(()=>{$("headline").textContent="The report did not load. Reload the page."});
 
+/* ---------- GUILD QUEST ---------- */
+let gqs=null,gqOk=false;
+const GQ_REWARD=90;
+function gqWindows(now=Date.now()){
+  /* São Paulo is UTC-3 all year now, so 12:00 there is 15:00 UTC */
+  const out=[],base=new Date(now);base.setUTCHours(15,0,0,0);
+  const mon=new Date(base);mon.setUTCDate(mon.getUTCDate()-((mon.getUTCDay()+6)%7));
+  for(let w=-1;w<=3;w++){
+    const m=mon.getTime()+w*7*864e5;
+    out.push({start:m,end:m+3*864e5},{start:m+3*864e5,end:m+5*864e5});
+  }
+  return out;
+}
+function gqPick(){
+  const now=Date.now(),w=gqWindows(now);
+  return {cur:w.find(x=>x.start<=now&&now<x.end)||null,next:w.find(x=>x.start>now)};
+}
+const iso=t=>new Date(t).toISOString();
+function gqSave(mutator,logText,orbDelta){
+  if(!db||!gqOk||!accOk){say("Saved data is not available yet");return}
+  const next=structuredClone(gqs||{cleared:{},claimed:{}});next.cleared=next.cleared||{};next.claimed=next.claimed||{};
+  mutator(next);gqs=next;
+  queue(()=>db.doc("state/gq").set(next));
+  if(orbDelta&&acct&&acct.orbs!=null){const a=structuredClone(acct);a.orbs+=orbDelta;a.orbsAt=new Date().toISOString();acct=a;queue(()=>db.doc("state/account").set(a));accRender()}
+  if(logText)logAdd("guild",logText);
+  gqRender();
+}
+function gqRender(){
+  const box=$("gwins");if(!box)return;box.replaceChildren();
+  const {cur,next}=gqPick();
+  const rep=REPORT&&REPORT.gq,items=[];
+  if(cur)items.push([cur,"Open now",false]);
+  items.push([next,cur?"Next window":"Next window (closed until then)",true]);
+  for(const [w,label,isNext] of items){
+    const key=iso(w.start),c=el("article","gwin"+(isNext?" next":""));
+    c.append(el("h3","",label+": "+day(w.start)+" to "+day(w.end)));
+    const src=[rep,rep&&rep.next].find(g=>g&&g.start&&new Date(g.start).getTime()===w.start);
+    if(src){
+      const ch=el("div","chips");(src.rules||[]).forEach(r=>ch.append(el("span","",r)));c.append(ch);
+      const tm=el("div","gteam");
+      (src.team||[]).forEach(u=>{const r=el("div","gpick"),m=el("div");m.append(el("b","",u.name),el("span","mute",(u.ver?u.ver+" · ":"")+u.att+" · SM"+u.sm),el("span","mute",u.note||""));
+        const right=el("div");right.append(el("span","role",u.role),m);
+        r.append(u.img?img(u.img,u.name):el("span"),right);tm.append(r)});
+      c.append(tm);if(src.note)c.append(el("p","mute",src.note));
+    }else c.append(el("p","mute","The rules and team for this window are not in today's report yet. The daily run fills them in."));
+    if(!isNext){
+      const t=el("div","gticks"),done=!!(gqs&&gqs.cleared&&gqs.cleared[key]),got=!!(gqs&&gqs.claimed&&gqs.claimed[key]);
+      const b1=el("button","",done?"Nightmare cleared ✓":"Mark Nightmare cleared");b1.setAttribute("aria-pressed",done);b1.disabled=!gqOk||!accOk;
+      b1.onclick=()=>gqSave(g=>{if(done)delete g.cleared[key];else g.cleared[key]=true},"Guild Quest "+day(w.start)+": Nightmare "+(done?"cleared mark removed":"cleared"));
+      const b2=el("button","",got?"Reward claimed ✓ (+"+GQ_REWARD+")":"Reward claimed (+"+GQ_REWARD+" orbs)");b2.setAttribute("aria-pressed",got);b2.disabled=!gqOk||!accOk;
+      b2.onclick=()=>gqSave(g=>{if(got)delete g.claimed[key];else{g.claimed[key]=true;g.cleared[key]=true}},"Guild Quest "+day(w.start)+": score reward "+(got?"claim undone (-"+GQ_REWARD+" orbs)":"claimed (+"+GQ_REWARD+" orbs)"),got?-GQ_REWARD:GQ_REWARD);
+      t.append(b1,b2);c.append(t);
+    }
+    box.append(c);
+  }
+  const n=Object.keys((gqs&&gqs.claimed)||{}).length,m=Object.keys((gqs&&gqs.cleared)||{}).length;
+  $("gtally").textContent=gqOk?"Tracked here: "+m+" Nightmare clears, "+n+" rewards claimed ("+n*GQ_REWARD+" orbs).":"";
+}
+
 /* ---------- ACCOUNT ---------- */
 let acct=null,accOk=false;
 const num=s=>{const n=Number(String(s).replace(/[^\d.+-]/g,""));return Number.isFinite(n)&&String(s).trim()!==""?n:null};
@@ -283,10 +367,21 @@ function accSave(mutator,logText){
   queue(()=>db.doc("state/account").set(next));
   if(logText)logAdd("account",logText);
 }
+function outlook(a){
+  if(a.orbs==null)return "";
+  const end=new Date("2027-01-01T03:00:00Z").getTime(),now=Date.now();
+  const open=gqWindows(now).filter(w=>w.end>now&&w.start<end&&!(gqs&&gqs.claimed&&gqs.claimed[iso(w.start)]));
+  const gq=open.length*GQ_REWARD;
+  let login=0;const o=REPORT&&REPORT.orbsLeft&&REPORT.orbsLeft.find(x=>/December login/i.test(x.what));
+  if(o){const m=String(o.amount).match(/\d+/);if(m)login=+m[0]}
+  const sure=a.orbs+gq,top=sure+login;
+  return "Estimate for Dec 31, from known income only: "+fmt(sure)+(login?" to "+fmt(top):"")+" ("+open.length+" Guild Quest rewards of "+GQ_REWARD+(login?", December login up to "+login:"")+"). Events and one-time clears are not counted.";
+}
 function accRender(){
   const a=acct||{};
   $("orbsNow").textContent=a.orbs==null?"Not set":fmt(a.orbs);
   $("orbsAt").textContent=a.orbsAt?"Last updated "+day(a.orbsAt):"Type your current count to start.";
+  $("orbsOut").textContent=outlook(a);
   const fill=(box,list,row,none)=>{box.replaceChildren();if(!list.length)box.append(el("p","empty",none));list.forEach(x=>box.append(row(x)))};
   fill($("tickets"),a.tickets||[],t=>{
     const r=el("div","item"),m=el("div");m.append(el("b","",t.name),el("span","mute",t.note||""));
@@ -420,12 +515,13 @@ $("rq").oninput=apply;
 /* ---------- start ---------- */
 (async()=>{
   fetch("units.json").then(r=>r.json()).then(list=>{units=list;filters();build();apply();if(db)bindEdits()}).catch(()=>{$("rcount").textContent="The unit list did not load. Reload the page."});
-  skRender();accRender();
+  skRender();accRender();gqRender();
   db=await window.claude?.use("db");
   if(!db){for(const id of["tickets","steps"])$(id).replaceChildren(el("p","empty","Saved data is not available in this view."));$("log").replaceChildren(el("p","empty","Saved data is not available in this view."));$("orbsNow").textContent="n/a";return}
   const fail=t=>{say(t)};
   const guard=setTimeout(()=>{if(!accOk)say("Saved data can't be reached yet. Editing is off until it loads.")},10000);
   db.doc("state/account").onSnapshot(s=>{if(s.metadata.fromCache&&!accOk)return;clearTimeout(guard);acct=s.exists?s.data():null;accOk=true;accRender()},()=>fail("Account data can't be read. Reload to try again."));
+  db.doc("state/gq").onSnapshot(s=>{if(s.metadata.fromCache&&!gqOk)return;gqs=s.exists?s.data():null;gqOk=true;gqRender()},()=>fail("Guild Quest data can't be read. Reload to try again."));
   db.doc("state/senkaimon").onSnapshot(s=>{if(s.metadata.fromCache&&!skOk)return;sk=s.exists?s.data():null;skOk=true;skRender()},()=>fail("Senkaimon data can't be read. Reload to try again."));
   db.collection("log").orderBy("t","desc").limit(40).onSnapshot(s=>logRender(s.docs.map(d=>d.data())),()=>{});
   if(units.length)bindEdits();
