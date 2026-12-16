@@ -1,5 +1,5 @@
 {
- "fetched_at_utc": "2026-12-16T02:08:15+00:00",
+ "fetched_at_utc": "2026-12-16T02:15:42+00:00",
  "ok": true,
  "pages": [
   {
@@ -652,11 +652,127 @@
   {
    "url": "https://bbs-simulator.com/news/details?id=MTAyODE=",
    "status": 200,
-   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nBleach Brave Souls\nGacha pull simulator\nTicket pull simulator\n\n\n\nAffiliation\nSoul Reaper\nSTA\n1256\nATK\n657\nDEF\n392\nFCS\n390\nSP\n958\nKiller\nQuincy+\nSoul Trait\nStrong attack recharge time -14%\nArena Soul Trait\nStrong attack damage +17%\nSpiritual Pressure +120\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nLast-Ditch Survival rate +100%\nStrong attack damage +50%\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nIchigo\nFull Name\nIchigo Kurosaki\nVariation\nThousand-Year Blood War: Refined version 2\nGacha Quote\nFrom here on out, I'll fight on my own. Thank you, Zangetsu. You are me.\nProfile\nHaving accepted the true form of his transformed Zanpakuto, both Old Man Zangetsu and his Inner Hollow, Ichigo turns his attention to what will come.\nSpecial Move Name\nBlack Blade\nSpecial Move Info\nIchigo attacks, causing immense damage and inflicting Lacerate+.\nSpecial Move Subtitle\nI'll take you down.\nWith my own power.\nAlbum Id\n4095\nRelease Date\n2026-10-24\n\n\nDiscover more\nCharacter builder tool\nDamage calculation tool\nCharacter information database\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nCharacter builder tool\nDamage calculation tool\nCharacter information database\n\n\n\nAffiliation\nSoul Reaper\nSTA\n1256\nATK\n657\nDEF\n392\nFCS\n390\nSP\n958\nKiller\nQuincy+\nSoul Trait\nStrong attack recharge time -14%\nArena Soul Trait\nStrong attack damage +17%\nSpiritual Pressure +120\nArena Skills\nAll stats +40％\nStart Power-Up Item +3\nLast-Ditch Survival rate +100%\nStrong attack damage +50%\nBasic\nSoul Tree\nAttack\nSimilarity\nShort Name\nIchigo\nFull Name\nIchigo Kurosaki\nVariation\nThousand-Year Blood War: Refined version 2\nGacha Quote\nFrom here on out, I'll fight on my own. Thank you, Zangetsu. You are me.\nProfile\nHaving accepted the true form of his transformed Zanpakuto, both Old Man Zangetsu and his Inner Hollow, Ichigo turns his attention to what will come.\nSpecial Move Name\nBlack Blade\nSpecial Move Info\nIchigo attacks, causing immense damage and inflicting Lacerate+.\nSpecial Move Subtitle\nI'll take you down.\nWith my own power.\nAlbum Id\n4095\nRelease Date\n2026-10-24\n\n\nDiscover more\nBleach Brave Souls\nGacha pull simulator\nTicket pull simulator\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
    "images": [
     [
      "",
      "https://c5.patreon.com/external/logo/become_a_patron_button@2x.png"
+    ],
+    [
+     "Character Background",
+     "https://bucket.bbs-simulator.com/background/character/bg_6-97c22bc6-fce1-4870-96ae-d72602cfb9ed.png"
+    ],
+    [
+     "Character Portrait",
+     "https://bucket.bbs-simulator.com/character/2052-7c9985c9-243a-47d0-ab68-6c5ae89f1f45.png"
+    ],
+    [
+     "Character Frame",
+     "https://bucket.bbs-simulator.com/frame/frame_6-f753e605-e679-49f3-b4ab-19735c6a43b6.png"
+    ],
+    [
+     "Character Attribute",
+     "https://bucket.bbs-simulator.com/attribute/element_4-3755fbad-d960-42c1-b893-71e2d8a70209.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Soul Reaper-0d60bac9-6143-418a-b601-fbadeb7ecdb9.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sta-d63bca8a-25b5-4f26-bd97-00acf6c34068.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/atk-fb35960c-d0d0-428e-9308-4f874c22ea29.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/def-0cce77b6-696b-4c82-9815-ac70595097d7.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/fcs-b7fae6ce-7355-47a3-b927-5b427aaaaafb.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/stats/sp-b8240a57-06af-4d04-b3ed-c59d71b3d338.png"
+    ],
+    [
+     "Icon",
+     "https://bucket.bbs-simulator.com/basic/Quincy-d116a306-3c10-4c0e-8736-f4f5229230e2.png"
+    ],
+    [
+     "Killer Effect",
+     "https://bucket.bbs-simulator.com/basic/killer_plus-ded15e84-b439-409c-8dde-94f913a33094.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5101-d33033fd-1999-4e8d-b939-713a38d0aed7.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5102-d19b647c-04eb-4727-afd5-cb3e1ba3ef71.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5103-ed77aaba-c92c-4a26-bec8-28b67d01283a.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5201-d4ccd3c4-7a05-47ac-a922-2e3622475cc3.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5202-6532be49-95c6-4257-abd1-fe509f537b05.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5203-1ce6ade3-49cc-4c8f-b436-f259eb0d14fa.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5301-dc8443ee-25ab-49d7-b9f4-2ba9b0924d39.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5302-44d532af-3308-4178-b74f-eab4096b8e36.png"
+    ],
+    [
+     "Item Frame",
+     "https://bucket.bbs-simulator.com/frame/piece-72b9c3fc-9dbf-442d-b687-7996e65170f2.png"
+    ],
+    [
+     "Item",
+     "https://bucket.bbs-simulator.com/item/5303-27188cc0-b6b3-4e85-aa03-2da9f9a2512c.png"
     ]
    ]
   },
@@ -941,12 +1057,12 @@
   },
   "senkaimon": {
    "url": "https://bbs-simulator.com/senkaimon",
-   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\n\n\n\nQuests\nMain\nExtra Floors\n\n\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 42\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nName\nNo Affiliation\nHumans\nHollows\nArrancars/Espadas\nQuincies/Stern Ritters\nCaptains/Squad Zero\nSoul Reapers\nHuman Tower (Mind)\nHuman Tower (Speed)\nHuman Tower (Power)\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nShowing 1-10 results of 42\n5\n10\n15\n20\n25\n50\n\n\nDiscover more\nBleach Brave Souls\nGacha pull simulator\nTicket pull simulator\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\n\n\n\nQuests\nMain\nExtra Floors\n\n\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 42\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nName\nNo Affiliation\nHumans\nHollows\nArrancars/Espadas\nQuincies/Stern Ritters\nCaptains/Squad Zero\nSoul Reapers\nHuman Tower (Mind)\nHuman Tower (Speed)\nHuman Tower (Power)\n\n\n<\n1\n2\n3\n4\n5\n>\n\n\nShowing 1-10 results of 42\n5\n10\n15\n20\n25\n50\n\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
    "images": []
   },
   "simulator": {
    "url": "https://bbs-simulator.com/simulator",
-   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\n\n\n\nCharacter Gachas\nCharacter Tickets\nAccessory Gachas\nAccessory Tickets\n\n\nAllAll\nPMPremium\nFLFillers\nCFYOWCan't Fear Your Own World\nSAFWYSpirits Are Forever With You\nTYBWThousand Year Blood War\nMVMovie\nSLSeasonals\nSLFLSeasonal Fillers\nAll\nPM\nFL\nCFYOW\nSAFWY\nTYBW\nMV\nSL\nSLFL\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 1632\n\n\n<\n1\n2\n...\n163\n164\n>\n\n\nImage\nName\nDec 31 2026\nChristmas Summons: Dancing (Selection 2)\nDec 25 2026\nCFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 2)\nDec 25 2026\nChristmas Summons: Dancing (Selection 1)\nDec 19 2026\nCFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 1)\nDec 17 2026\nChristmas Glory Summons: Dancing\nDec 15 2026\nAwe Summons: Thousand-Year Blood War\nDec 11 2026\nThousand-Year Blood War Summons: Refined 3\nDec 09 2026\nBright Summons: Burn the Witch Collaboration\nDec 07 2026\nVirtuous Summons: Thousand-Year Blood War\nDec 04 2026\nThe Calamity Tie-In Project Summons: Round 2 Redux\n\n\n<\n1\n2\n...\n163\n164\n>\n\n\nShowing 1-10 results of 1632\n5\n10\n15\n20\n25\n50\n\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1",
+   "text": "Home\nAccessories\nArtwork\nBuilder\nCharacters\nEpic Raid\nEx Co-op\nGuild Quest\nImage Builder\nNews\nSenkaimon\nSimulator\nStory\nThanks\n\n\nNight\n \n\n\nDiscover more\nTry Action Games\nPlay Tabletop RPGs\nTicket pull simulator\n\n\n\nCharacter Gachas\nCharacter Tickets\nAccessory Gachas\nAccessory Tickets\n\n\nAllAll\nPMPremium\nFLFillers\nCFYOWCan't Fear Your Own World\nSAFWYSpirits Are Forever With You\nTYBWThousand Year Blood War\nMVMovie\nSLSeasonals\nSLFLSeasonal Fillers\nAll\nPM\nFL\nCFYOW\nSAFWY\nTYBW\nMV\nSL\nSLFL\n5\n10\n15\n20\n25\n50\nShowing 1-10 results of 1632\n\n\n<\n1\n2\n...\n163\n164\n>\n\n\nImage\nName\nDec 31 2026\nChristmas Summons: Dancing (Selection 2)\nDec 25 2026\nCFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 2)\nDec 25 2026\nChristmas Summons: Dancing (Selection 1)\nDec 19 2026\nCFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 1)\nDec 17 2026\nChristmas Glory Summons: Dancing\nDec 15 2026\nAwe Summons: Thousand-Year Blood War\nDec 11 2026\nThousand-Year Blood War Summons: Refined 3\nDec 09 2026\nBright Summons: Burn the Witch Collaboration\nDec 07 2026\nVirtuous Summons: Thousand-Year Blood War\nDec 04 2026\nThe Calamity Tie-In Project Summons: Round 2 Redux\n\n\n<\n1\n2\n...\n163\n164\n>\n\n\nShowing 1-10 results of 1632\n5\n10\n15\n20\n25\n50\n\n\n\n\nCopyrights\nBLEACH © Tite Kubo/Shueisha, TV TOKYO, dentsu, Pierrot BLEACH\nBrave Souls © KLabGames Neither BBS-Simulator, nor its creator,\nare affiliated with any of the aforementioned parties.\nv3.11.1\nDiscover more\nBleach Brave Souls\nGacha pull simulator\nRead Manga",
    "images": [
     [
      "Image",
