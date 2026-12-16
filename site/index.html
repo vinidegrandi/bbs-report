@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul Report</title>
+<meta name="claude:search" content="A personal Bleach Brave Souls control room with four pages: the daily report with summon verdicts and banner art, an account page for orbs, tickets and banner steps, a roster of every 6-star unit with icons and filters, and a Senkaimon progress grid. Dark, manga-styled, works on desktop and phone.">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ink black, shihakusho panels, reiatsu orange; a top menu over four pages; narrow reading column for the report, wide grids for the tools */
+:root{color-scheme:dark;--ink:#0d0d10;--panel:#17171c;--line:#2c2c35;--paper:#f3efe6;--mute:#9c98a3;--fire:#ff7a1a;--gold:#f2c14e;--violet:#b48cff;--blue:#6fb3ff;--good:#6bd49a;
+--head:'Shippori Mincho B1',Georgia,serif;--body:Barlow,system-ui,sans-serif;--navh:46px}
+*{box-sizing:border-box}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.4 var(--body)}
+h1,h2,h3,p{margin:0}
+h2{font:800 20px var(--head);border-bottom:2px solid var(--paper);padding-bottom:4px;margin-bottom:10px}
+img{max-width:100%;display:block}
+.mute{color:var(--mute);font-size:13px}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:var(--paper);background:var(--panel);border:1px solid var(--line);padding:7px 10px;min-width:0}
+button{cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--paper)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--fire);outline-offset:1px}
+button:disabled,input:disabled{opacity:.45;cursor:default}
+button[aria-pressed="true"]{background:var(--fire);color:#111;border-color:var(--fire);font-weight:700}
+nav#top{position:sticky;top:0;z-index:6;height:var(--navh);display:flex;align-items:center;gap:4px;padding:0 10px;background:var(--ink);border-bottom:2px solid var(--paper);overflow-x:auto}
+nav#top b{font:800 18px var(--head);margin-right:12px;white-space:nowrap}
+nav#top a{color:var(--mute);text-decoration:none;padding:8px 12px;white-space:nowrap;font-weight:600;border-bottom:3px solid transparent}
+nav#top a[aria-current="page"]{color:var(--paper);border-bottom-color:var(--fire)}
+.view{margin:0 auto;padding:16px 16px 40px}
+.narrow{max-width:640px}
+.wide{max-width:1120px}
+#status{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:9;background:var(--paper);color:#111;padding:6px 12px;font-weight:600;font-size:13px;max-width:92vw}
+#status:empty{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="top" aria-label="Pages"><b>Soul Report</b>
+<a id="n-today" href="#today">Today</a><a id="n-guild" href="#guild">Guild Quest</a><a id="n-account" href="#account">Account</a><a id="n-roster" href="#roster">Roster</a><a id="n-senkaimon" href="#senkaimon">Senkaimon</a></nav>
+<div id="status" role="status" aria-live="polite"></div>
+
+<!-- TODAY: the daily report, rewritten every morning from data.json -->
+<main id="v-today" class="view narrow" style="display:flex;flex-direction:column;gap:22px">
+<style>
+.hero{border:2px solid var(--paper);background:var(--panel);border-top:6px solid var(--fire);padding:16px}
+.hero .top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
+.hero h1{font:800 34px/1.1 var(--head);margin:10px 0 6px;text-wrap:balance}
+.plan{margin-top:14px}
+.bar{height:10px;background:var(--line);display:flex;margin:6px 0}
+.bar i{display:block;height:100%}
+.plan div.row{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+.now{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;align-items:center;gap:12px;background:var(--panel);border-left:4px solid var(--line);padding:8px 10px}
+.task.hot{border-left-color:var(--fire)}
+.task b{display:block}
+.left{min-width:64px;font:800 18px var(--head);font-variant-numeric:tabular-nums}
+.hot .left{color:var(--fire)}
+.task img{width:100%;margin-top:6px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.orow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.orow span:nth-child(2){text-align:right;font-weight:700;white-space:nowrap}
+.ban{background:var(--panel);border:1px solid var(--line);margin-bottom:14px}
+.art{width:100%;aspect-ratio:3/1;object-fit:cover}
+.ban .pad{padding:10px}
+.vr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ban h3{font:800 17px var(--head)}
+.stamp{font-weight:700;font-size:13px;padding:3px 10px;border:2px solid currentColor;transform:rotate(-3deg);white-space:nowrap}
+.go .stamp{color:var(--fire)} .maybe .stamp{color:var(--gold)} .skip .stamp{color:var(--mute)}
+.ban.go{border-color:var(--fire)}
+.cmp{margin:10px 0 0;padding-left:16px;font-size:13px}.cmp li{margin:4px 0}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-top:10px}
+.units .u{position:relative;border:2px solid var(--fire);aspect-ratio:1;padding:0;background:none;cursor:pointer}
+.units .u.own{border-color:var(--line)}
+.units .u.own img{filter:saturate(.35) brightness(.7)}
+.units .u img{width:100%;height:100%;object-fit:cover}.units .u span{font-size:10px;color:var(--paper)}
+.units .u b,.units .u em{position:absolute;font:700 11px/1 var(--body);padding:2px 4px;font-style:normal}
+.units .u b{top:0;left:0;background:#444;color:#fff}
+.units .u em{bottom:0;right:0;background:var(--fire);color:#111}
+.units .u.own em{background:#000c;color:var(--paper)}
+.t-S b{background:var(--gold)!important;color:#111!important}.t-A b{background:var(--violet)!important;color:#111!important}.t-B b{background:var(--blue)!important;color:#111!important}
+#picked{position:sticky;bottom:8px;background:var(--paper);color:#111;padding:8px 10px;font-weight:600}
+#picked:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{border:1px solid var(--line);padding:2px 9px;font-size:13px}
+.pick{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pick img{width:60px;height:60px;border:1px solid var(--line)}
+.pick b{display:block}
+.role{margin-left:auto;font:800 14px var(--head);color:var(--fire);text-align:right}
+</style>
+<section class="hero">
+<div class="top"><span>Soul Report</span><span id="asof"></span></div>
+<h1 id="headline">Loading today's report</h1>
+<p id="sub"></p>
+<div class="plan" id="plan"></div>
+</section>
+<section id="s-today"><h2>Today</h2><ul id="today"></ul></section>
+<section id="s-now"><h2>Before it expires</h2><div class="now" id="now"></div></section>
+<section id="s-gq"><h2>Guild Quest teams</h2><div id="gq"></div></section>
+<section id="s-news"><h2>New</h2><div id="news"></div></section>
+<section id="s-banners"><h2>Banners</h2><p class="mute" style="margin-bottom:10px">Orange frame: you don't have it. Faded: you own it (SM level). Tap a unit for its name.</p><div id="banners"></div></section>
+<section id="s-events"><h2>Events and rewards</h2><div id="events"></div></section>
+<section id="s-orbs"><h2>Orbs you can still earn</h2><div id="orbsleft"></div></section>
+<section id="s-unv"><h2>Not verified</h2><ul id="unverified" class="mute"></ul></section>
+<p id="picked" aria-live="polite"></p>
+<p class="mute">Tiers for new units come from current rankings and can change.</p>
+</main>
+
+<!-- GUILD QUEST -->
+<main id="v-guild" class="view wide" hidden>
+<style>
+.gwin{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--fire);padding:14px;display:flex;flex-direction:column;gap:10px}
+.gwin.next{border-top-color:var(--blue)}
+.gwin h3{font:800 18px var(--head)}
+.gwin .chips{display:flex;flex-wrap:wrap;gap:6px}
+.gwin .chips span{border:1px solid var(--line);padding:3px 8px;font-size:13px}
+.gteam{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.gpick{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;background:var(--ink);border:1px solid var(--line);padding:8px}
+.gpick img{width:64px;height:64px}
+.gpick b,.gpick span.mute{display:block}
+.gpick .role{color:var(--fire);font-size:12px;font-weight:700;text-transform:uppercase}
+.gticks{display:flex;gap:8px;flex-wrap:wrap}
+.gticks button{padding:9px 14px}
+.gtally{color:var(--mute);font-size:13px}
+</style>
+<h2>Guild Quest</h2>
+<p class="mute" style="margin-bottom:12px">Always Nightmare. Windows run Monday 12:00 to Thursday 12:00 and Thursday 12:00 to Saturday 12:00 (São Paulo). Ticking the reward adds its 90 orbs to your count, and unticking takes them back.</p>
+<div class="cards" id="gwins"></div>
+<p class="gtally" id="gtally" style="margin-top:12px"></p>
+</main>
+
+<!-- ACCOUNT -->
+<main id="v-account" class="view wide" hidden>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--fire);padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h3{font:800 17px var(--head)}
+.big{font:800 44px/1 var(--head);font-variant-numeric:tabular-nums}
+.inline{display:flex;gap:6px;flex-wrap:wrap}
+.inline input{flex:1 1 110px}
+label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.item{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.item b{display:block}
+.item input.n{width:64px;text-align:center}
+.logrow{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
+.logrow time{color:var(--mute);min-width:96px;font-variant-numeric:tabular-nums}
+.empty{color:var(--mute);font-size:13px}
+.span2{grid-column:1/-1}
+</style>
+<h2>Account</h2>
+<div class="cards">
+<article class="card"><h3>Spirit Orbs</h3>
+<div class="big" id="orbsNow">...</div><div class="mute" id="orbsAt"></div><div class="mute" id="orbsOut"></div>
+<div><label class="f" for="orbsIn">Confirm your orb count</label><div class="inline"><input id="orbsIn" inputmode="numeric" autocomplete="off" placeholder="7829"><button id="orbsSet">Set</button></div></div>
+<div><label class="f" for="dIn">Gained or spent since then (spend as a minus)</label><div class="inline"><input id="dIn" inputmode="numeric" autocomplete="off" placeholder="-850 or 125"><input id="dNote" autocomplete="off" placeholder="What for"><button id="dAdd">Add</button></div></div>
+</article>
+<article class="card"><h3>Tickets held</h3><div id="tickets"></div>
+<div class="inline"><input id="tName" autocomplete="off" placeholder="Ticket"><input id="tNote" autocomplete="off" placeholder="Note"><button id="tAdd">Add</button></div>
+<p class="mute">Tickets stay after their banner ends. Tap Used when you spend one.</p></article>
+<article class="card"><h3>Banner steps</h3><div id="steps"></div>
+<div class="inline"><input id="sName" autocomplete="off" placeholder="Banner"><input id="sNum" inputmode="numeric" class="n" style="max-width:70px" placeholder="Step"><button id="sAdd">Add</button></div></article>
+<article class="card span2" id="tokCard" hidden><h3>Saving to GitHub</h3><p class="mute" id="tokInfo"></p><div class="inline"><input id="tokIn" type="password" autocomplete="off" placeholder="GitHub token (fine-grained, this repo only, Contents: read and write)"><button id="tokSet">Save token</button><button id="tokClear">Remove</button></div></article>
+<article class="card span2"><h3>Recent changes</h3><div id="log"><p class="empty">Loading...</p></div></article>
+</div>
+</main>
+
+<!-- ROSTER -->
+<main id="v-roster" class="view wide" hidden>
+<style>
+#rhead{position:sticky;top:var(--navh);z-index:4;background:var(--ink);padding:8px 0;border-bottom:1px solid var(--line)}
+#rq{width:100%}
+.rrow{display:flex;gap:6px;overflow-x:auto;margin-top:6px;align-items:center}
+.rrow button{border-radius:16px;padding:5px 11px}
+#rcount{color:var(--mute);margin-top:6px;font-size:12px}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;padding:10px 0 60vh}
+.ru{position:relative;aspect-ratio:1;padding:0;border:2px solid var(--line);background:var(--panel);overflow:hidden;content-visibility:auto}
+.ru i,#rpic{position:absolute;inset:0;background-image:url(icons.jpg);background-size:3000% 3000%}
+.ru.no i{filter:grayscale(1);opacity:.35}
+.ru b,.ru em{position:absolute;font:700 10px/1 var(--body);padding:2px 4px;background:rgba(0,0,0,.8);color:#fff;font-style:normal}
+.ru b{left:0;top:0}
+.ru em{right:0;bottom:0}
+#rsheet{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--panel);border-top:3px solid var(--fire);padding:14px;max-height:78vh;overflow:auto;max-width:600px;margin:0 auto}
+.rhd{display:flex;gap:10px;align-items:flex-start}
+#rpicbox{position:relative;width:72px;height:72px;flex:none;overflow:hidden;border:1px solid var(--line)}
+#rname{font:800 17px var(--head)}
+#rinfo{color:var(--mute);font-size:12px}
+#rclose{margin-left:auto}
+#rsheet label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+#rls{width:140px}
+#rwhy{font-size:12px;margin-top:10px;border-top:1px solid var(--line)}
+#rwhy p{margin:6px 0}
+#rwhy b{display:block;color:var(--mute);font-size:11px}
+</style>
+<div id="rhead">
+<input id="rq" type="search" placeholder="Search name or version" aria-label="Search the roster" autocomplete="off">
+<div class="rrow" id="fOwn"></div><div class="rrow" id="fTier"></div><div class="rrow" id="fAtt"></div>
+<div id="rcount"></div>
+</div>
+<div id="rgrid"></div>
+<div id="rsheet" hidden role="dialog" aria-label="Unit details">
+<div class="rhd"><div id="rpicbox"><div id="rpic"></div></div><div><div id="rname"></div><div id="rinfo"></div></div><button id="rclose">Close</button></div>
+<div id="redit">
+<label>Owned</label><div class="seg" id="sOwn"></div>
+<div id="more">
+<label>Special Move level</label><div class="seg" id="sSm"></div>
+<div style="margin-top:8px"><button id="dupe">Pulled a duplicate (+1 SM)</button></div>
+<label for="rls">Link slot levels (like 20/20/20)</label><input id="rls" maxlength="20" autocomplete="off">
+<label>Transcendence slot total over 10 (Guild Quest Nightmare)</label><div class="seg" id="sTr"></div>
+</div></div>
+<div id="rwhy"></div>
+</div>
+</main>
+
+<!-- SENKAIMON -->
+<main id="v-senkaimon" class="view wide" hidden>
+<style>
+.tower .att{display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;padding:4px 0}
+.tower .att span.a{font-weight:600}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.stages button{padding:9px 0;text-align:center;font-variant-numeric:tabular-nums}
+.stages button.on{background:var(--good);color:#0b1a12;border-color:var(--good);font-weight:700}
+.tower .cnt{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.tower .sum{display:flex;justify-content:space-between;align-items:baseline}
+.tower .sum b{font:800 18px var(--head)}
+</style>
+<h2>Senkaimon towers</h2>
+<p class="mute" style="margin-bottom:12px">Tap the stage number you have cleared up to in each attribute. Tap the same number again to take one back.</p>
+<div class="cards" id="towers"></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const day=d=>new Date(d).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Sao_Paulo"});
+const left=d=>{const h=(new Date(d)-Date.now())/36e5;return h<=0?"Over":h<48?Math.max(1,Math.floor(h))+"h":Math.floor(h/24)+"d"};
+const img=(src,alt,cls)=>{const i=el("img",cls);i.src=src;i.alt=alt;return i};
+let statusTimer=0;
+function say(t){$("status").textContent=t;clearTimeout(statusTimer);if(t)statusTimer=setTimeout(()=>{$("status").textContent=""},3500)}
+
+/* ---------- routing ---------- */
+const ROUTES=["today","guild","account","roster","senkaimon"];
+function route(){
+  const h=location.hash.slice(1),r=ROUTES.includes(h)?h:"today";
+  for(const v of ROUTES){$("v-"+v).hidden=v!==r;$("n-"+v).setAttribute("aria-current",v===r?"page":"false")}
+  if(r!=="roster")$("rsheet").hidden=true;
+}
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});route();
+
+/* ---------- saved data on GitHub (used when the page is not inside Claude) ---------- */
+function ghStore(){
+  const REPO="vinidegrandi/bbs-report",PATH="site/state.json",API="https://api.github.com/repos/"+REPO+"/contents/"+PATH;
+  const tok=()=>{try{return localStorage.getItem("ghtoken")||""}catch(e){return""}};
+  const hdr=raw=>{const h={Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json"};if(tok())h.Authorization="Bearer "+tok();return h};
+  let docs={},ready=false,failed=false,watchers=[],pending={},timer=0,waiters=[];
+  const snapDoc=p=>({metadata:{fromCache:false},exists:p in docs,data:()=>docs[p]});
+  const snapCol=(name,w)=>{let ids=Object.keys(docs).filter(k=>k.startsWith(name+"/")).map(k=>({id:k.slice(name.length+1),data:()=>docs[k]}));
+    if(w.ord)ids.sort((a,b)=>{const x=a.data()[w.ord],y=b.data()[w.ord];return(x<y?-1:x>y?1:0)*(w.dir==="desc"?-1:1)});
+    if(w.lim)ids=ids.slice(0,w.lim);return{metadata:{fromCache:false},docs:ids}};
+  const fire=()=>{if(!ready)return;for(const w of watchers)w.cb(w.col?snapCol(w.col,w):snapDoc(w.path))};
+  const utf=str=>btoa(unescape(encodeURIComponent(str)));
+  const un=b64=>decodeURIComponent(escape(atob(b64.replace(/\n/g,""))));
+  async function load(){
+    try{
+      const r=await fetch(API+"?ref=main&t="+Date.now(),{headers:hdr(true),cache:"no-store"});
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      const j=await r.json();docs=j.docs||{};ready=true;fire();
+    }catch(e){failed=true;for(const w of watchers)w.err&&w.err(e)}
+  }
+  async function flush(){
+    const mine=waiters;waiters=[];
+    try{
+      if(!tok())throw new Error("Add your GitHub token on the Account page to save changes.");
+      for(let t=0;t<4;t++){
+        const g=await fetch(API+"?ref=main&t="+Date.now(),{headers:hdr(false),cache:"no-store"});
+        if(!g.ok)throw new Error("GitHub said "+g.status);
+        const meta=await g.json(),remote=JSON.parse(un(meta.content)||"{}");
+        const next=remote.docs||{};Object.assign(next,pending);
+        const logs=Object.keys(next).filter(k=>k.startsWith("log/")).sort();
+        for(const k of logs.slice(0,Math.max(0,logs.length-150)))delete next[k];
+        const body={message:"site: update saved data",content:utf(JSON.stringify({docs:next})),sha:meta.sha,branch:"main"};
+        const p=await fetch(API,{method:"PUT",headers:{...hdr(false),"Content-Type":"application/json"},body:JSON.stringify(body)});
+        if(p.ok){pending={};docs=next;fire();mine.forEach(w=>w.ok());return}
+        if(p.status!==409&&p.status!==422)throw new Error("GitHub said "+p.status);
+      }
+      throw new Error("Could not save after several tries");
+    }catch(e){pending={};load();mine.forEach(w=>w.no(e))}
+  }
+  const set=(path,data)=>new Promise((ok,no)=>{docs[path]=data;pending[path]=data;fire();waiters.push({ok,no});clearTimeout(timer);timer=setTimeout(flush,1200)});
+  const view=(col,o)=>({limit:n=>view(col,{...o,lim:n}),orderBy:(f,d)=>view(col,{...o,ord:f,dir:d}),
+    onSnapshot:(cb,err)=>{const w={col,cb,err,...o};watchers.push(w);if(ready)cb(snapCol(col,w));else if(failed&&err)err(new Error("load"))}});
+  load();
+  addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!Object.keys(pending).length&&!timer)load()});
+  return{
+    isGit:true,hasToken:()=>!!tok(),setToken:t=>{try{if(t)localStorage.setItem("ghtoken",t);else localStorage.removeItem("ghtoken")}catch(e){}},
+    doc:path=>({set:d=>set(path,d),onSnapshot:(cb,err)=>{const w={path,cb,err};watchers.push(w);if(ready)cb(snapDoc(path));else if(failed&&err)err(new Error("load"))}}),
+    collection:name=>({...view(name,{}),doc:id=>({set:d=>set(name+"/"+id,d)})})
+  };
+}
+
+/* ---------- saved data (database) ---------- */
+let db=null,canWrite=false,chain=Promise.resolve();
+const queue=fn=>{chain=chain.then(fn).then(()=>say("Saved"),()=>say("That change was not saved. Reload and try again."))};
+function logAdd(kind,text){
+  if(!db)return;const t=new Date().toISOString();
+  queue(()=>db.collection("log").doc(t.replace(/\D/g,"")+Math.random().toString(36).slice(2,5)).set({t,kind,text}));
+}
+
+/* ---------- TODAY ---------- */
+let REPORT=null;
+function tile(u){
+  const full=u.name+" ("+u.ver+", "+u.att+") · tier "+u.tier+(u.sm?" · you have it, SM"+u.sm+(u.res&&u.stars==="Gold"?" in gold, not resurrected yet":""):" · not in your box");
+  const b=el("button","u t-"+u.tier+(u.sm?" own":""));b.title=full;b.setAttribute("aria-label",full);
+  b.append(u.img?img(u.img,""):el("span","",u.name.split(" ").pop()),el("b","",u.tier),el("em","",u.sm?"SM"+u.sm:"NEW"));
+  b.onclick=()=>$("picked").textContent=full;return b;
+}
+fetch("data.json").then(r=>r.json()).then(d=>{
+  REPORT=d;gqRender();accRender();
+  $("asof").textContent=d.asOf;$("headline").textContent=d.headline;$("sub").textContent=d.sub;
+  const total=d.plan.reduce((s,p)=>s+p[1],0),bar=el("div","bar"),rows=el("div");
+  d.plan.forEach((p,i)=>{const s=el("i");s.style.width=p[1]/d.orbs*100+"%";s.style.background=i?"var(--gold)":"var(--fire)";bar.append(s);
+    const r=el("div","row");r.append(el("span","",p[0]),el("span","",p[1].toLocaleString("en-US")));rows.append(r)});
+  $("plan").append(el("div","mute",d.orbs.toLocaleString("en-US")+" orbs · "+(d.orbs-total).toLocaleString("en-US")+" left after both"),bar,rows);
+  const show=(id,list)=>{$(id).hidden=!(list&&list.length);return list||[]};
+  const units=list=>{const g=el("div","units");list.forEach(u=>g.append(tile(u)));return g};
+  const card=(n,box)=>{const c=el("article","ban");if(n.art)c.append(img(n.art,n.title,"art"));const p=el("div","pad");
+    p.append(el("h3","",n.title),el("p","",n.text));if(n.end)p.append(el("p","mute","ends "+day(n.end)+" ("+left(n.end)+")"));
+    if(n.units)p.append(units(n.units));c.append(p);$(box).append(c)};
+  show("s-today",d.today).forEach(t=>$("today").append(el("li","",t)));
+  show("s-now",d.expiring).filter(t=>new Date(t.end)>Date.now()).forEach(t=>{const h=(new Date(t.end)-Date.now())/36e5;const row=el("div","task"+(h<72?" hot":""));const body=el("div");body.style.flex="1";
+    body.append(el("b","",t.what),el("span","mute",t.gain+" · ends "+day(t.end)));if(t.art)body.append(img(t.art,t.what));
+    row.append(el("div","left",left(t.end)),body);$("now").append(row)});
+  show("s-news",d.news).forEach(n=>card(n,"news"));
+  show("s-events",d.events).forEach(n=>card(n,"events"));
+  show("s-orbs",d.orbsLeft).forEach(o=>{const r=el("div","orow"),a=el("span","",o.what);a.append(el("div","mute",o.until));r.append(a,el("span","",o.amount));$("orbsleft").append(r)});
+  show("s-unv",d.unverified).forEach(t=>$("unverified").append(el("li","",t)));
+  show("s-banners",d.banners);show("s-gq",d.gq&&d.gq.team);
+  d.banners.forEach(b=>{const c=el("article","ban "+b.verdict);if(b.art)c.append(img(b.art,b.title+" banner","art"));
+    const p=el("div","pad"),v=el("div","vr");v.append(el("h3","",b.title),el("span","stamp",b.label));
+    p.append(v,el("p","",b.why),el("p","mute",(b.cost?b.cost+" · ":"")+"ends "+day(b.end)+" ("+left(b.end)+")"),units(b.units));
+    if(b.compare&&b.compare.length){const list=el("ul","cmp");b.compare.forEach(x=>list.append(el("li",x.status==="covered"?"mute":"",(x.fav==="favorite"?"★ ":x.fav?"☆ ":"")+x.text)));p.append(list)}
+    c.append(p);$("banners").append(c)});
+  [d.gq,d.gq&&d.gq.next].forEach(g=>{if(!g||!g.team)return;const box=el("div"),chips=el("div","chips");box.style.marginBottom="14px";
+  box.append(el("p","",day(g.start)+" to "+day(g.end)),chips);g.rules.forEach(r=>chips.append(el("span","",r)));
+  g.team.forEach(u=>{const r=el("div","pick"),m=el("div");m.append(el("b","",u.name),el("span","mute",u.att+" · SM"+u.sm+" · "+u.note));
+    r.append(u.img?img(u.img,u.name):el("span"),m,el("span","role",u.role));box.append(r)});
+  if(g.note){const n=el("p","mute",g.note);n.style.marginTop="8px";box.append(n)}$("gq").append(box)});
+}).catch(()=>{$("headline").textContent="The report did not load. Reload the page."});
+
+/* ---------- GUILD QUEST ---------- */
+let gqs=null,gqOk=false;
+const GQ_REWARD=90;
+function gqWindows(now=Date.now()){
+  /* São Paulo is UTC-3 all year now, so 12:00 there is 15:00 UTC */
+  const out=[],base=new Date(now);base.setUTCHours(15,0,0,0);
+  const mon=new Date(base);mon.setUTCDate(mon.getUTCDate()-((mon.getUTCDay()+6)%7));
+  for(let w=-1;w<=3;w++){
+    const m=mon.getTime()+w*7*864e5;
+    out.push({start:m,end:m+3*864e5},{start:m+3*864e5,end:m+5*864e5});
+  }
+  return out;
+}
+function gqPick(){
+  const now=Date.now(),w=gqWindows(now);
+  return {cur:w.find(x=>x.start<=now&&now<x.end)||null,next:w.find(x=>x.start>now)};
+}
+const iso=t=>new Date(t).toISOString();
+function gqSave(mutator,logText,orbDelta){
+  if(!db||!gqOk||!accOk){say("Saved data is not available yet");return}
+  const next=structuredClone(gqs||{cleared:{},claimed:{}});next.cleared=next.cleared||{};next.claimed=next.claimed||{};
+  mutator(next);gqs=next;
+  queue(()=>db.doc("state/gq").set(next));
+  if(orbDelta&&acct&&acct.orbs!=null){const a=structuredClone(acct);a.orbs+=orbDelta;a.orbsAt=new Date().toISOString();acct=a;queue(()=>db.doc("state/account").set(a));accRender()}
+  if(logText)logAdd("guild",logText);
+  gqRender();
+}
+function gqRender(){
+  const box=$("gwins");if(!box)return;box.replaceChildren();
+  const {cur,next}=gqPick();
+  const rep=REPORT&&REPORT.gq,items=[];
+  if(cur)items.push([cur,"Open now",false]);
+  items.push([next,cur?"Next window":"Next window (closed until then)",true]);
+  for(const [w,label,isNext] of items){
+    const key=iso(w.start),c=el("article","gwin"+(isNext?" next":""));
+    c.append(el("h3","",label+": "+day(w.start)+" to "+day(w.end)));
+    const src=[rep,rep&&rep.next].find(g=>g&&g.start&&new Date(g.start).getTime()===w.start);
+    if(src){
+      const ch=el("div","chips");(src.rules||[]).forEach(r=>ch.append(el("span","",r)));c.append(ch);
+      const tm=el("div","gteam");
+      (src.team||[]).forEach(u=>{const r=el("div","gpick"),m=el("div");m.append(el("b","",u.name),el("span","mute",(u.ver?u.ver+" · ":"")+u.att+" · SM"+u.sm),el("span","mute",u.note||""));
+        const right=el("div");right.append(el("span","role",u.role),m);
+        r.append(u.img?img(u.img,u.name):el("span"),right);tm.append(r)});
+      c.append(tm);if(src.note)c.append(el("p","mute",src.note));
+    }else c.append(el("p","mute","The rules and team for this window are not in today's report yet. The daily run fills them in."));
+    if(!isNext){
+      const t=el("div","gticks"),done=!!(gqs&&gqs.cleared&&gqs.cleared[key]),got=!!(gqs&&gqs.claimed&&gqs.claimed[key]);
+      const b1=el("button","",done?"Nightmare cleared ✓":"Mark Nightmare cleared");b1.setAttribute("aria-pressed",done);b1.disabled=!gqOk||!accOk;
+      b1.onclick=()=>gqSave(g=>{if(done)delete g.cleared[key];else g.cleared[key]=true},"Guild Quest "+day(w.start)+": Nightmare "+(done?"cleared mark removed":"cleared"));
+      const b2=el("button","",got?"Reward claimed ✓ (+"+GQ_REWARD+")":"Reward claimed (+"+GQ_REWARD+" orbs)");b2.setAttribute("aria-pressed",got);b2.disabled=!gqOk||!accOk;
+      b2.onclick=()=>gqSave(g=>{if(got)delete g.claimed[key];else{g.claimed[key]=true;g.cleared[key]=true}},"Guild Quest "+day(w.start)+": score reward "+(got?"claim undone (-"+GQ_REWARD+" orbs)":"claimed (+"+GQ_REWARD+" orbs)"),got?-GQ_REWARD:GQ_REWARD);
+      t.append(b1,b2);c.append(t);
+    }
+    box.append(c);
+  }
+  const n=Object.keys((gqs&&gqs.claimed)||{}).length,m=Object.keys((gqs&&gqs.cleared)||{}).length;
+  $("gtally").textContent=gqOk?"Tracked here: "+m+" Nightmare clears, "+n+" rewards claimed ("+n*GQ_REWARD+" orbs).":"";
+}
+
+function tokenCard(){
+  if(!db||!db.isGit)return;
+  $("tokCard").hidden=false;
+  const show=()=>{$("tokInfo").textContent=db.hasToken()?"A token is saved in this browser, so your changes are saved to the repo. Paste a new one to replace it.":"Without a token you can read everything but not save. Create a fine-grained token on GitHub (Settings, Developer settings) for the repo vinidegrandi/bbs-report with Contents: read and write, and paste it here once per device."};
+  show();
+  $("tokSet").onclick=()=>{const v=$("tokIn").value.trim();if(!v)return;db.setToken(v);$("tokIn").value="";show();say("Token saved in this browser")};
+  $("tokClear").onclick=()=>{db.setToken("");show();say("Token removed")};
+}
+
+/* ---------- ACCOUNT ---------- */
+let acct=null,accOk=false;
+const num=s=>{const n=Number(String(s).replace(/[^\d.+-]/g,""));return Number.isFinite(n)&&String(s).trim()!==""?n:null};
+const fmt=n=>Number(n).toLocaleString("en-US");
+function accSave(mutator,logText){
+  if(!db||!accOk){say("Saved data is not available yet");return}
+  const next=structuredClone(acct||{orbs:null,orbsAt:null,tickets:[],steps:[]});
+  next.tickets=next.tickets||[];next.steps=next.steps||[];
+  mutator(next);acct=next;accRender();
+  queue(()=>db.doc("state/account").set(next));
+  if(logText)logAdd("account",logText);
+}
+function outlook(a){
+  if(a.orbs==null)return "";
+  const end=new Date("2027-01-01T03:00:00Z").getTime(),now=Date.now();
+  const open=gqWindows(now).filter(w=>w.end>now&&w.start<end&&!(gqs&&gqs.claimed&&gqs.claimed[iso(w.start)]));
+  const gq=open.length*GQ_REWARD;
+  let login=0;const o=REPORT&&REPORT.orbsLeft&&REPORT.orbsLeft.find(x=>/December login/i.test(x.what));
+  if(o){const m=String(o.amount).match(/\d+/);if(m)login=+m[0]}
+  const sure=a.orbs+gq,top=sure+login;
+  return "Estimate for Dec 31, from known income only: "+fmt(sure)+(login?" to "+fmt(top):"")+" ("+open.length+" Guild Quest rewards of "+GQ_REWARD+(login?", December login up to "+login:"")+"). Events and one-time clears are not counted.";
+}
+function accRender(){
+  const a=acct||{};
+  $("orbsNow").textContent=a.orbs==null?"Not set":fmt(a.orbs);
+  $("orbsAt").textContent=a.orbsAt?"Last updated "+day(a.orbsAt):"Type your current count to start.";
+  $("orbsOut").textContent=outlook(a);
+  const fill=(box,list,row,none)=>{box.replaceChildren();if(!list.length)box.append(el("p","empty",none));list.forEach(x=>box.append(row(x)))};
+  fill($("tickets"),a.tickets||[],t=>{
+    const r=el("div","item"),m=el("div");m.append(el("b","",t.name),el("span","mute",t.note||""));
+    const u=el("button","","Used");u.disabled=!accOk;u.onclick=()=>accSave(n=>{n.tickets=n.tickets.filter(x=>x.id!==t.id)},"Ticket used: "+t.name);
+    r.append(m,u);return r},"No tickets held.");
+  fill($("steps"),a.steps||[],s=>{
+    const r=el("div","item"),m=el("div");m.append(el("b","",s.name));
+    const i=el("input","n");i.value=s.step;i.inputMode="numeric";i.disabled=!accOk;i.setAttribute("aria-label","Step for "+s.name);
+    i.onchange=()=>{const v=num(i.value);if(v==null)return;accSave(n=>{const x=n.steps.find(y=>y.id===s.id);if(x)x.step=v},s.name+": now at step "+v)};
+    const x=el("button","","Remove");x.disabled=!accOk;x.onclick=()=>accSave(n=>{n.steps=n.steps.filter(y=>y.id!==s.id)});
+    const side=el("div","inline");side.style.flexWrap="nowrap";side.append(i,x);r.append(m,side);return r},"No banner steps tracked.");
+  for(const id of["orbsSet","dAdd","tAdd","sAdd"])$(id).disabled=!accOk;
+}
+$("orbsSet").onclick=()=>{const v=num($("orbsIn").value);if(v==null||v<0)return;accSave(n=>{n.orbs=v;n.orbsAt=new Date().toISOString()},"Orbs confirmed: "+fmt(v));$("orbsIn").value=""};
+$("dAdd").onclick=()=>{const v=num($("dIn").value);if(v==null)return;const note=$("dNote").value.trim();
+  accSave(n=>{n.orbs=(n.orbs||0)+v;n.orbsAt=new Date().toISOString()},(v>0?"+":"")+fmt(v)+" orbs"+(note?": "+note:""));$("dIn").value="";$("dNote").value=""};
+$("tAdd").onclick=()=>{const name=$("tName").value.trim();if(!name)return;const note=$("tNote").value.trim();
+  accSave(n=>{n.tickets.push({id:Date.now().toString(36),name,note})},"Ticket added: "+name);$("tName").value="";$("tNote").value=""};
+$("sAdd").onclick=()=>{const name=$("sName").value.trim(),v=num($("sNum").value);if(!name||v==null)return;
+  accSave(n=>{const x=n.steps.find(y=>y.name.toLowerCase()===name.toLowerCase());if(x)x.step=v;else n.steps.push({id:Date.now().toString(36),name,step:v})},name+": now at step "+v);$("sName").value="";$("sNum").value=""};
+function logRender(docs){
+  const box=$("log");box.replaceChildren();
+  if(!docs.length){box.append(el("p","empty","Nothing logged yet. Changes you make on these pages appear here."));return}
+  for(const d of docs){const r=el("div","logrow");r.append(el("time","",day(d.t)),el("span","",d.text));box.append(r)}
+}
+
+/* ---------- SENKAIMON ---------- */
+const TOWERS=[["sr","Soul Reaper"],["human","Human"],["arrancar","Arrancar"],["quincy","Quincy"],["hollow","Hollow"],["captain","Captain"]];
+const ATT=["Technique","Heart","Power","Speed","Mind"];
+let sk=null,skOk=false;
+function skSave(tower,att,n){
+  if(!db||!skOk){say("Saved data is not available yet");return}
+  const next=structuredClone(sk||{});next[tower]=next[tower]||{};
+  const cur=next[tower][att]||0;next[tower][att]=cur===n?n-1:n;
+  const name=TOWERS.find(t=>t[0]===tower)[1];
+  sk=next;skRender();
+  queue(()=>db.doc("state/senkaimon").set(next));
+  logAdd("senkaimon",name+" tower, "+att+": "+next[tower][att]+" of 5 stages");
+}
+function skRender(){
+  const box=$("towers");box.replaceChildren();
+  for(const [key,name] of TOWERS){
+    const data=(sk&&sk[key])||{};let total=0;
+    const c=el("article","card tower"),sum=el("div","sum");
+    c.append(sum);
+    for(const a of ATT){
+      const n=data[a]||0;total+=n;
+      const row=el("div","att"),st=el("div","stages");
+      for(let i=1;i<=5;i++){const b=el("button",i<=n?"on":"",String(i));b.disabled=!skOk;b.setAttribute("aria-label",name+" "+a+" stage "+i+(i<=n?", cleared":""));b.onclick=()=>skSave(key,a,i);st.append(b)}
+      row.append(el("span","a",a),st,el("span","cnt",n+"/5"));c.append(row);
+    }
+    sum.append(el("b","",name),el("span","mute",total+" of 25 stages"));
+    box.append(c);
+  }
+}
+
+/* ---------- ROSTER ---------- */
+const ATTS=["Technique","Heart","Power","Speed","Mind"];
+let units=[],edits={},col=null,cur=null,rOk=false;
+const f={own:"Owned",tier:"All tiers",att:"All"};
+const tiles=[];
+const state=u=>{const e=edits[u.id];if(e)return e;const o=u.own;return o?{own:true,sm:o.sm,ls:o.ls,tr:null}:{own:false,sm:0,ls:"",tr:null}};
+function chips(box,list,get,set){
+  box.replaceChildren();
+  for(const [label,val] of list){const b=el("button","",label);b.setAttribute("aria-pressed",get()===val);b.onclick=()=>{set(val);chips(box,list,get,set)};box.append(b)}
+}
+function filters(){
+  const mk=(id,key,opts)=>chips($(id),opts.map(o=>[o,o]),()=>f[key],v=>{f[key]=v;apply()});
+  mk("fOwn","own",["Owned","Missing","All units"]);
+  mk("fTier","tier",["All tiers","S","A","B","C","D","E"]);
+  mk("fAtt","att",["All",...ATTS]);
+}
+function paint(i){
+  const u=units[i],s=state(u),t=tiles[i];if(!t)return;
+  t.classList.toggle("no",!s.own);
+  const em=t.querySelector("em");em.textContent=s.own&&s.sm?"SM"+s.sm:"";em.hidden=!(s.own&&s.sm);
+}
+function apply(){
+  const q=$("rq").value.trim().toLowerCase();
+  let shown=0,own=0,ownS=0,allS=0;
+  units.forEach((u,i)=>{
+    const s=state(u);if(s.own)own++;
+    if(u.t==="S"){allS++;if(s.own)ownS++}
+    const tier=(!u.t||u.t==="-")?"Unranked":u.t;
+    const ok=(f.own==="All units"||(f.own==="Owned")===!!s.own)&&(f.tier==="All tiers"||f.tier===tier)&&(f.att==="All"||f.att===u.a)&&(!q||(u.n+" "+u.v).toLowerCase().includes(q));
+    tiles[i].hidden=!ok;if(ok)shown++;
+  });
+  $("rcount").textContent=shown+" shown · owned "+own+" of "+units.length+" · tier S "+ownS+" of "+allS;
+}
+function build(){
+  const frag=document.createDocumentFragment();
+  units.forEach((u,i)=>{
+    const b=el("button","ru");b.title=u.n+(u.v?" ("+u.v+")":"")+" · "+u.a;b.setAttribute("aria-label",b.title);
+    const im=el("i");im.style.backgroundPosition=(i%30)/29*100+"% "+Math.floor(i/30)/29*100+"%";
+    const tag=el("b","",u.t&&u.t!=="-"?u.t+(u.res?" R":""):""),sm=el("em");tag.hidden=!tag.textContent;
+    b.append(im,tag,sm);b.onclick=()=>openUnit(i);tiles[i]=b;frag.append(b);paint(i);
+  });
+  $("rgrid").append(frag);
+}
+function openUnit(i){cur=i;$("rsheet").hidden=false;detail()}
+function detail(){
+  const u=units[cur],s=state(u);
+  $("rpic").style.backgroundPosition=(cur%30)/29*100+"% "+Math.floor(cur/30)/29*100+"%";
+  $("rname").textContent=u.n;
+  $("rinfo").textContent=[u.v||"Base version",u.a,u.s,u.t&&u.t!=="-"?"Tier "+u.t+(u.r!=null?" ("+u.r+"/100)":"")+(u.e?", no Guild Quest ranking yet":""):"",u.md?"Modes: "+u.md:"",u.res?"Resurrected":"",u.lk?"Link value: "+u.lk:"",u.k?"Killer: "+u.k:"",u.g,u.d].filter(Boolean).join(" · ");
+  $("rwhy").replaceChildren();
+  for(const [label,text] of u.why||[]){const p=el("p"),h=el("b","",label);p.append(h,text);$("rwhy").append(p)}
+  chips($("sOwn"),[["Yes",true],["No",false]],()=>!!state(u).own,v=>rSave({own:v}));
+  chips($("sSm"),[1,2,3,4,5].map(n=>[String(n),n]),()=>state(u).sm,v=>rSave({sm:v}));
+  chips($("sTr"),[["Not checked",null],["Yes",true],["No",false]],()=>state(u).tr??null,v=>rSave({tr:v}));
+  if(document.activeElement!==$("rls"))$("rls").value=s.ls||"";
+  $("more").hidden=!s.own;
+  for(const b of $("redit").querySelectorAll("button,input"))b.disabled=!rOk;
+  $("dupe").disabled=!rOk||(s.sm||0)>=5;
+}
+function rSave(patch){
+  if(!rOk||cur===null)return;
+  const i=cur,u=units[i],s=state(u);
+  const doc={n:u.n,v:u.v,a:u.a,own:!!s.own,sm:s.sm||0,ls:s.ls||"",tr:s.tr??null,...patch};
+  if(doc.own&&!doc.sm)doc.sm=1;
+  edits[u.id]=doc;paint(i);apply();if(cur===i)detail();
+  queue(()=>col.doc(u.id).set(doc));
+  const what=("own" in patch)?(patch.own?"owned, SM"+doc.sm:"not owned"):("sm" in patch)?"SM"+doc.sm:("ls" in patch)?"links "+(doc.ls||"cleared"):"transcendence "+(doc.tr===true?"over 10":doc.tr===false?"not over 10":"not checked");
+  logAdd("roster",u.n+" ("+(u.v||"base")+", "+u.a+"): "+what);
+}
+$("rls").onchange=()=>rSave({ls:$("rls").value.trim()});
+$("dupe").onclick=()=>{const s=state(units[cur]);rSave({own:true,sm:Math.min(5,(s.sm||1)+1)})};
+$("rclose").onclick=()=>{$("rls").blur();$("rsheet").hidden=true;cur=null};
+$("rq").oninput=apply;
+
+/* ---------- start ---------- */
+(async()=>{
+  fetch("units.json").then(r=>r.json()).then(list=>{units=list;filters();build();apply();if(db)bindEdits()}).catch(()=>{$("rcount").textContent="The unit list did not load. Reload the page."});
+  skRender();accRender();gqRender();
+  db=(window.claude&&window.claude.use)?await window.claude.use("db"):ghStore();
+  tokenCard();
+  if(!db){for(const id of["tickets","steps"])$(id).replaceChildren(el("p","empty","Saved data is not available in this view."));$("log").replaceChildren(el("p","empty","Saved data is not available in this view."));$("orbsNow").textContent="n/a";return}
+  const fail=t=>{say(t)};
+  const guard=setTimeout(()=>{if(!accOk)say("Saved data can't be reached yet. Editing is off until it loads.")},10000);
+  db.doc("state/account").onSnapshot(s=>{if(s.metadata.fromCache&&!accOk)return;clearTimeout(guard);acct=s.exists?s.data():null;accOk=true;accRender()},()=>fail("Account data can't be read. Reload to try again."));
+  db.doc("state/gq").onSnapshot(s=>{if(s.metadata.fromCache&&!gqOk)return;gqs=s.exists?s.data():null;gqOk=true;gqRender()},()=>fail("Guild Quest data can't be read. Reload to try again."));
+  db.doc("state/senkaimon").onSnapshot(s=>{if(s.metadata.fromCache&&!skOk)return;sk=s.exists?s.data():null;skOk=true;skRender()},()=>fail("Senkaimon data can't be read. Reload to try again."));
+  db.collection("log").orderBy("t","desc").limit(40).onSnapshot(s=>logRender(s.docs.map(d=>d.data())),()=>{});
+  if(units.length)bindEdits();
+})();
+let editsBound=false;
+function bindEdits(){
+  if(editsBound||!db)return;editsBound=true;
+  col=db.collection("edits");
+  col.limit(1000).onSnapshot(snap=>{
+    if(snap.metadata.fromCache&&!rOk)return;
+    const next={};for(const d of snap.docs)next[d.id]=d.data();
+    edits=next;rOk=true;units.forEach((_,i)=>paint(i));apply();if(cur!==null)detail();
+  },()=>{rOk=false;say("Roster changes can't be read. Reload to try again.")});
+}
+</script>
+</body>
+</html>

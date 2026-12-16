@@ -160,6 +160,7 @@ label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 <p class="mute">Tickets stay after their banner ends. Tap Used when you spend one.</p></article>
 <article class="card"><h3>Banner steps</h3><div id="steps"></div>
 <div class="inline"><input id="sName" autocomplete="off" placeholder="Banner"><input id="sNum" inputmode="numeric" class="n" style="max-width:70px" placeholder="Step"><button id="sAdd">Add</button></div></article>
+<article class="card span2" id="tokCard" hidden><h3>Saving to GitHub</h3><p class="mute" id="tokInfo"></p><div class="inline"><input id="tokIn" type="password" autocomplete="off" placeholder="GitHub token (fine-grained, this repo only, Contents: read and write)"><button id="tokSet">Save token</button><button id="tokClear">Remove</button></div></article>
 <article class="card span2"><h3>Recent changes</h3><div id="log"><p class="empty">Loading...</p></div></article>
 </div>
 </main>
@@ -246,6 +247,57 @@ function route(){
   if(r!=="roster")$("rsheet").hidden=true;
 }
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});route();
+
+/* ---------- saved data on GitHub (used when the page is not inside Claude) ---------- */
+function ghStore(){
+  const REPO="vinidegrandi/bbs-report",PATH="site/state.json",API="https://api.github.com/repos/"+REPO+"/contents/"+PATH;
+  const tok=()=>{try{return localStorage.getItem("ghtoken")||""}catch(e){return""}};
+  const hdr=raw=>{const h={Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json"};if(tok())h.Authorization="Bearer "+tok();return h};
+  let docs={},ready=false,failed=false,watchers=[],pending={},timer=0,waiters=[];
+  const snapDoc=p=>({metadata:{fromCache:false},exists:p in docs,data:()=>docs[p]});
+  const snapCol=(name,w)=>{let ids=Object.keys(docs).filter(k=>k.startsWith(name+"/")).map(k=>({id:k.slice(name.length+1),data:()=>docs[k]}));
+    if(w.ord)ids.sort((a,b)=>{const x=a.data()[w.ord],y=b.data()[w.ord];return(x<y?-1:x>y?1:0)*(w.dir==="desc"?-1:1)});
+    if(w.lim)ids=ids.slice(0,w.lim);return{metadata:{fromCache:false},docs:ids}};
+  const fire=()=>{if(!ready)return;for(const w of watchers)w.cb(w.col?snapCol(w.col,w):snapDoc(w.path))};
+  const utf=str=>btoa(unescape(encodeURIComponent(str)));
+  const un=b64=>decodeURIComponent(escape(atob(b64.replace(/\n/g,""))));
+  async function load(){
+    try{
+      const r=await fetch(API+"?ref=main&t="+Date.now(),{headers:hdr(true),cache:"no-store"});
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      const j=await r.json();docs=j.docs||{};ready=true;fire();
+    }catch(e){failed=true;for(const w of watchers)w.err&&w.err(e)}
+  }
+  async function flush(){
+    const mine=waiters;waiters=[];
+    try{
+      if(!tok())throw new Error("Add your GitHub token on the Account page to save changes.");
+      for(let t=0;t<4;t++){
+        const g=await fetch(API+"?ref=main&t="+Date.now(),{headers:hdr(false),cache:"no-store"});
+        if(!g.ok)throw new Error("GitHub said "+g.status);
+        const meta=await g.json(),remote=JSON.parse(un(meta.content)||"{}");
+        const next=remote.docs||{};Object.assign(next,pending);
+        const logs=Object.keys(next).filter(k=>k.startsWith("log/")).sort();
+        for(const k of logs.slice(0,Math.max(0,logs.length-150)))delete next[k];
+        const body={message:"site: update saved data",content:utf(JSON.stringify({docs:next})),sha:meta.sha,branch:"main"};
+        const p=await fetch(API,{method:"PUT",headers:{...hdr(false),"Content-Type":"application/json"},body:JSON.stringify(body)});
+        if(p.ok){pending={};docs=next;fire();mine.forEach(w=>w.ok());return}
+        if(p.status!==409&&p.status!==422)throw new Error("GitHub said "+p.status);
+      }
+      throw new Error("Could not save after several tries");
+    }catch(e){pending={};load();mine.forEach(w=>w.no(e))}
+  }
+  const set=(path,data)=>new Promise((ok,no)=>{docs[path]=data;pending[path]=data;fire();waiters.push({ok,no});clearTimeout(timer);timer=setTimeout(flush,1200)});
+  const view=(col,o)=>({limit:n=>view(col,{...o,lim:n}),orderBy:(f,d)=>view(col,{...o,ord:f,dir:d}),
+    onSnapshot:(cb,err)=>{const w={col,cb,err,...o};watchers.push(w);if(ready)cb(snapCol(col,w));else if(failed&&err)err(new Error("load"))}});
+  load();
+  addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!Object.keys(pending).length&&!timer)load()});
+  return{
+    isGit:true,hasToken:()=>!!tok(),setToken:t=>{try{if(t)localStorage.setItem("ghtoken",t);else localStorage.removeItem("ghtoken")}catch(e){}},
+    doc:path=>({set:d=>set(path,d),onSnapshot:(cb,err)=>{const w={path,cb,err};watchers.push(w);if(ready)cb(snapDoc(path));else if(failed&&err)err(new Error("load"))}}),
+    collection:name=>({...view(name,{}),doc:id=>({set:d=>set(name+"/"+id,d)})})
+  };
+}
 
 /* ---------- saved data (database) ---------- */
 let db=null,canWrite=false,chain=Promise.resolve();
@@ -353,6 +405,15 @@ function gqRender(){
   }
   const n=Object.keys((gqs&&gqs.claimed)||{}).length,m=Object.keys((gqs&&gqs.cleared)||{}).length;
   $("gtally").textContent=gqOk?"Tracked here: "+m+" Nightmare clears, "+n+" rewards claimed ("+n*GQ_REWARD+" orbs).":"";
+}
+
+function tokenCard(){
+  if(!db||!db.isGit)return;
+  $("tokCard").hidden=false;
+  const show=()=>{$("tokInfo").textContent=db.hasToken()?"A token is saved in this browser, so your changes are saved to the repo. Paste a new one to replace it.":"Without a token you can read everything but not save. Create a fine-grained token on GitHub (Settings, Developer settings) for the repo vinidegrandi/bbs-report with Contents: read and write, and paste it here once per device."};
+  show();
+  $("tokSet").onclick=()=>{const v=$("tokIn").value.trim();if(!v)return;db.setToken(v);$("tokIn").value="";show();say("Token saved in this browser")};
+  $("tokClear").onclick=()=>{db.setToken("");show();say("Token removed")};
 }
 
 /* ---------- ACCOUNT ---------- */
@@ -516,7 +577,8 @@ $("rq").oninput=apply;
 (async()=>{
   fetch("units.json").then(r=>r.json()).then(list=>{units=list;filters();build();apply();if(db)bindEdits()}).catch(()=>{$("rcount").textContent="The unit list did not load. Reload the page."});
   skRender();accRender();gqRender();
-  db=await window.claude?.use("db");
+  db=(window.claude&&window.claude.use)?await window.claude.use("db"):ghStore();
+  tokenCard();
   if(!db){for(const id of["tickets","steps"])$(id).replaceChildren(el("p","empty","Saved data is not available in this view."));$("log").replaceChildren(el("p","empty","Saved data is not available in this view."));$("orbsNow").textContent="n/a";return}
   const fail=t=>{say(t)};
   const guard=setTimeout(()=>{if(!accOk)say("Saved data can't be reached yet. Editing is off until it loads.")},10000);
