@@ -54,7 +54,7 @@ def main():
             except Exception as e:
                 print("characters:", str(e)[:200])
         listed = menu("/senkaimon", "/senkaimon/list")
-        wanted = [(kind, q) for kind in ("Main", "Extra Floors") for q in listed.get(kind, [])]
+        wanted = [(kind, q) for kind in ("Quests", "Main", "Extra Floors") for q in listed.get(kind, [])]
         failures = 0
         for kind, q in wanted:
             key = str(q["id"])
