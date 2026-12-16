@@ -18,6 +18,13 @@ def number(url):
     return m.group(1) if m else None
 
 
+def reward(r):
+    """First-clear reward of a stage: amount, kind (from the reward picture's name, e.g. orb) and item number (from its overlay)."""
+    kind = re.search(r"/rewards/([A-Za-z_]+)", r.get("image") or "")
+    item = re.search(r"/item/(\d+)-", r.get("overlay") or "")
+    return {"a": r.get("amount"), "k": kind.group(1) if kind else None, "i": item.group(1) if item else None}
+
+
 def main():
     store = json.loads(OUT.read_text()) if OUT.exists() else {"quests": {}}
     started = time.time()
@@ -51,7 +58,8 @@ def main():
         failures = 0
         for kind, q in wanted:
             key = str(q["id"])
-            if time.time() - store["quests"].get(key, {}).get("fetched", 0) < 35 * 86400:  # towers gain stages now and then
+            old = store["quests"].get(key, {})
+            if time.time() - old.get("fetched", 0) < 35 * 86400 and all("rewards" in f for f in old.get("floors", [])):  # towers gain stages now and then
                 continue
             if time.time() - started > LIMIT_SECONDS or failures >= 6:
                 break
@@ -63,6 +71,7 @@ def main():
                     if not isinstance(f, dict) or not f.get("list"):
                         continue
                     floors.append({"stage": f.get("title"), "rules": [r for r in f.get("rules", []) if isinstance(r, str)],
+                                   "rewards": [reward(r) for r in f.get("rewards", []) if isinstance(r, dict)],
                                    **{g: [number(c.get("image")) for c in f["list"].get(g, []) if isinstance(c, dict)]
                                       for g in ("perfect", "okay", "hard")}})
                 store["quests"][key] = {"fetched": int(started), "name": d.get("name"), "kind": kind, "floors": floors}
