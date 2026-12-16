@@ -201,7 +201,7 @@ def write_scores(chars, lists):
         k = kit[c["id"]]
         rating, rank = rated[c["id"]]
         res_rank = rank["res_rank"]
-        basis = ("GQ rankings" if s["lists"] else "GQ estimate") + " + Senkaimon lists + LB/Conquest estimates" + (" + PvP kit" if "pvp_rank" in rank else "")
+        basis = ("GQ rankings" if s["lists"] else "GQ estimate") + " + Senkaimon lists + stats and skills estimate" + (" + PvP kit" if "pvp_rank" in rank else "")
         out.append({"id": c["id"], "name": c["name"], "version": c["version"], "element": c["element"],
                     "resurrected": bool(c["resurrected"]), **modes[c["id"]], "pvp_rank": rank.get("pvp_rank"), "killers": [x[0] for x in c["killers"]],
                     "rating": rating, "tier": tier_of(rating), "basis": basis, "kit": k,
