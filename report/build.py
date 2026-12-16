@@ -107,6 +107,9 @@ def main(judgement, edits, out):
         rows = []
         for r in j.get(key, []):
             r = dict(r)
+            if not r.get("notice") and r.get("title"):  # no notice id given: match the title against the notice headings
+                t = re.sub(r"[^a-z0-9 ]", "", r["title"].lower()).strip()
+                r["notice"] = next((n["id"] for n in notices if t and t in re.sub(r"[^a-z0-9 ]", "", n["text"][:200].lower())), None)
             if r.get("notice"):
                 r["art"] = art(notice=str(r["notice"]))
             if r.get("units"):

@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "bbs-bot"
           git config user.email "bbs-bot@users.noreply.github.com"
-          mkdir -p site && cp report/units.json report/icons.jpg data/senkaimon_towers.json site/ && cp report/index.html site/
-          git add -A data report/units.json report/icons.jpg site/units.json site/icons.jpg site/senkaimon_towers.json site/index.html
+          mkdir -p site/banners && cp data/art/banner_*.jpg site/banners/ 2>/dev/null; cp report/units.json report/icons.jpg data/senkaimon_towers.json site/ && cp report/index.html site/
+          git add -A data site/banners report/units.json report/icons.jpg site/units.json site/icons.jpg site/senkaimon_towers.json site/index.html
           git diff --cached --quiet || git commit -m "data: $(date -u +%F)"
           git pull --rebase -q -X theirs && git push

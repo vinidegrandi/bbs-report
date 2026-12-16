@@ -223,6 +223,7 @@ label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .tower .sum b{font:800 18px var(--head)}
 .stages{grid-template-columns:repeat(5,1fr)}.stages.many{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
 .stages button.new{border-style:dashed}
+.banart{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:2px;margin-bottom:10px}
 .wide2{grid-column:1/-1}
 .tower .sum{gap:10px;flex-wrap:wrap}
 </style>
@@ -630,8 +631,10 @@ function skRender(){
   if(TW===null){box.append(el("p","empty","Loading the tower list..."));return}
   if(!TW){box.append(el("p","empty","The tower list did not load. Reload the page."));return}
   let orbsLeft=0,unknown=0,open=0;
-  const card=(cls,key,title,note,rows)=>{
-    const c=el("article","card tower "+cls),sum=el("div","sum");c.append(sum);
+  const card=(cls,key,title,note,rows,notice)=>{
+    const c=el("article","card tower "+cls),sum=el("div","sum");
+    if(notice){const im=el("img","banart");im.src="banners/banner_"+notice+".jpg";im.alt=title+" banner";im.loading="lazy";im.onerror=()=>im.remove();c.append(im)}
+    c.append(sum);
     let done=0,total=0,left=0;
     for(const r of rows){
       const cleared=Math.min(r.stages,((sk&&sk[key])||{})[r.attr]||0);done+=cleared;total+=r.stages;
@@ -654,7 +657,7 @@ function skRender(){
     const rows=ATT.map(a=>TW.permanent.find(t=>t.key===key&&t.attr===a)).filter(Boolean).map(t=>({attr:t.attr,stages:t.stages,orbs:t.orbs}));
     if(rows.length)card("tw-"+key,key,AFFN[key],"",rows);
   }
-  for(const t of TW.limited||[])card("tw-lim wide2",t.key,t.name,"Limited time, ends "+day(t.end)+" ("+left(t.end)+")",[{attr:"Stages",stages:t.stages,orbs:t.orbs}]);
+  for(const t of TW.limited||[])card("tw-lim wide2",t.key,t.name,"Limited time, ends "+day(t.end)+" ("+left(t.end)+")",[{attr:"Stages",stages:t.stages,orbs:t.orbs}],t.notice);
   $("skSummary").textContent="Orbs still on offer in the active towers: "+orbsLeft+(unknown?". "+unknown+" newer stages have no reward listed yet, so the real total is higher.":".");
 }
 

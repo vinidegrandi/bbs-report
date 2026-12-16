@@ -8,10 +8,11 @@ OUT = Path("data/art")
 
 
 def banners():
-    """First wide picture of each summon notice (the banner header)."""
+    """First wide picture of each summon and event notice (the banner header)."""
     seen = []
     for n in json.loads(Path("data/notices.json").read_text())["notices"]:
-        if "Summons" not in n["text"][:200]:
+        head = n["text"][:200]
+        if "Summons" not in head and "Events" not in head:
             continue
         target = OUT / f"banner_{n['id']}.jpg"
         if target.exists():

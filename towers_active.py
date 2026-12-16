@@ -47,7 +47,7 @@ def limited(notices, quests, now):
         want = norm(re.sub(r"^the ", "", m.group(1).strip(), flags=re.I))
         for qid, q in quests.items():
             if q["kind"] == "Main" and want and want in norm(q["name"]):
-                found.append((qid, q, end))
+                found.append((qid, q, end, n["id"]))
     return found
 
 
@@ -66,7 +66,7 @@ def main():
         perm.append({"id": qid, "key": AFF[aff], "aff": aff, "attr": attr, "name": q["name"], "stages": max(have, named.get((aff, attr), 0)),
                      "known": have, "orbs": orbs(q["floors"])})
     lim = [{"id": qid, "key": "lim-" + norm(q["name"].replace("Senkaimon", "")), "name": re.sub(r"^Senkaimon \((.*)\)$", r"\1", q["name"]),
-            "end": end.isoformat(), "stages": len(q["floors"]), "orbs": orbs(q["floors"])} for qid, q, end in limited(notices, quests, now)]
+            "end": end.isoformat(), "notice": nid, "stages": len(q["floors"]), "orbs": orbs(q["floors"])} for qid, q, end, nid in limited(notices, quests, now)]
     Path("data/senkaimon_towers.json").write_text(json.dumps({"built": now.isoformat(), "permanent": perm, "limited": lim}, ensure_ascii=False, separators=(",", ":")))
     print(len(perm), "permanent towers;", len(lim), "limited:", [x["name"] for x in lim], "; longer than the simulator:", {f"{a} {b}": n for (a, b), n in named.items()})
 
