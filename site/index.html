@@ -339,13 +339,15 @@ button[aria-pressed="true"]{background:var(--fire);border-color:var(--fire);colo
 @media (min-width:960px){
   .view.today{grid-template-columns:repeat(2,minmax(0,1fr))}
   .view.today > .hero,.view.today > #picked{grid-column:1/-1}
-  .view.today > #s-banners,.view.today > #s-news,.view.today > #s-events{grid-column:1/-1}
+  .view.today > #s-banners,.view.today > #s-news,.view.today > #s-events,.view.today > #s-gq{grid-column:1/-1}
   #banners,#news,#events{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;align-items:start}
   #banners .ban,#news .ban,#events .ban{margin:0}
   .view.today > .hero{padding:30px 34px 28px}
   .hero h1{max-width:26ch}
   .plan{max-width:620px}
 }
+/* Guild Quest: the two rule windows side by side when there is room */
+@media (min-width:720px){#gq{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 28px;align-items:start}}
 /* phone: masthead shrinks, the menu moves to a bottom bar */
 @media (max-width:720px){
   :root{--navh:52px}
@@ -370,7 +372,7 @@ const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const day=d=>new Date(d).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Sao_Paulo"});
 const left=d=>{const h=(new Date(d)-Date.now())/36e5;return h<=0?"Over":h<48?Math.max(1,Math.floor(h))+"h":Math.floor(h/24)+"d"};
-const img=(src,alt,cls)=>{const i=el("img",cls);i.src=src;i.alt=alt;return i};
+const img=(src,alt,cls)=>{const i=el("img",cls);i.src=src;i.alt=alt;i.onerror=()=>i.remove();return i};
 let statusTimer=0;
 function say(t){$("status").textContent=t;clearTimeout(statusTimer);if(t)statusTimer=setTimeout(()=>{$("status").textContent=""},3500)}
 

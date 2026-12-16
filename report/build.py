@@ -71,8 +71,16 @@ def main(judgement, edits, out):
         d.update(extra)
         return d
 
+    art_index = load(ROOT / "data/art/index.json") if (ROOT / "data/art/index.json").exists() else {}
+
     def art(*needles, notice=None):
-        ids = [notice] if notice else [n["id"] for n in notices if any(s in n["text"] for s in needles)]
+        if notice:
+            ids = [notice]
+        else:  # exact notice title first; notices drop off the news list while their banner runs, so titles are saved
+            want = [norm(s) for s in needles if s]
+            ids = [i for i, t in art_index.items() if norm(t) in want]
+            ids += [n["id"] for n in notices if any(s in n["text"] for s in needles)]
+            ids += [i for i, t in art_index.items() if any(w and (w in norm(t) or norm(t) in w) for w in want)]
         for i in ids:
             src = ROOT / f"data/art/banner_{i}.jpg"
             if src.exists():
