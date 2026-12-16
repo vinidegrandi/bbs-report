@@ -1,5 +1,389 @@
 [
  {
-  "error": "Expecting value: line 1 column 1 (char 0)"
+  "name": "Christmas Summons: Dancing (Selection 2)",
+  "start": "2026-12-31T07:00:00.000Z",
+  "end": "2027-01-06T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 0,
+    "Step 2": 15,
+    "Step 3": 20,
+    "Step 4": 25,
+    "Step 5": 25,
+    "Step 6": 25,
+    "Step 7": 25
+   },
+   "multi": {
+    "Step 1": 250
+   },
+   "multiX": {
+    "Step 1": 250
+   }
+  },
+  "guaranteed_steps": [],
+  "featured": "Christmas Summons: Dancing (Selection 2) Riruka Dokugamine (The Lost Agent/Christmas version) [4]"
+ },
+ {
+  "name": "CFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 2)",
+  "start": "2026-12-25T07:00:00.000Z",
+  "end": "2026-12-31T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 0,
+    "Step 2": 15,
+    "Step 3": 20,
+    "Step 4": 25,
+    "Step 5": 25,
+    "Step 6": 25,
+    "Step 7": 25
+   },
+   "multi": {
+    "Step 1": 250
+   },
+   "multiX": {
+    "Step 1": 250
+   }
+  },
+  "guaranteed_steps": [],
+  "featured": "CFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 2) Hikone Ubuginu (CFYOW 2026 version) [4]"
+ },
+ {
+  "name": "Christmas Summons: Dancing (Selection 1)",
+  "start": "2026-12-25T07:00:00.000Z",
+  "end": "2026-12-31T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 0,
+    "Step 2": 15,
+    "Step 3": 20,
+    "Step 4": 25,
+    "Step 5": 25,
+    "Step 6": 25,
+    "Step 7": 25
+   },
+   "multi": {
+    "Step 1": 250
+   },
+   "multiX": {
+    "Step 1": 250
+   }
+  },
+  "guaranteed_steps": [],
+  "featured": "Christmas Summons: Dancing (Selection 1) Ururu Tsumugiya (The Lost Agent/Christmas version) [2]"
+ },
+ {
+  "name": "CFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 1)",
+  "start": "2026-12-19T07:00:00.000Z",
+  "end": "2026-12-25T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 0,
+    "Step 2": 15,
+    "Step 3": 20,
+    "Step 4": 25,
+    "Step 5": 25,
+    "Step 6": 25,
+    "Step 7": 25
+   },
+   "multi": {
+    "Step 1": 250
+   },
+   "multiX": {
+    "Step 1": 250
+   }
+  },
+  "guaranteed_steps": [],
+  "featured": "CFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 1) Nnoitora Gilga (CFYOW 2026 version) [5]"
+ },
+ {
+  "name": "Christmas Glory Summons: Dancing",
+  "start": "2026-12-17T07:00:00.000Z",
+  "end": "2027-01-06T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 25
+   },
+   "multi": {
+    "Step 41": 250,
+    "Step 40": 250,
+    "Step 29": 250,
+    "Step 28": 250,
+    "Step 23": 250,
+    "Step 22": 250,
+    "Step 21": 250,
+    "Step 20": 250,
+    "Step 27": 250,
+    "Step 26": 250,
+    "Step 25": 250,
+    "Step 24": 250,
+    "Step 1": 250,
+    "Step 2": 250,
+    "Step 3": 250,
+    "Step 4": 250,
+    "Step 5": 250,
+    "Step 6": 250,
+    "Step 7": 250,
+    "Step 8": 250,
+    "Step 9": 250,
+    "Step 12": 250,
+    "Step 13": 250,
+    "Step 10": 250,
+    "Step 16": 250,
+    "Step 17": 250,
+    "Step 14": 250,
+    "Step 15": 250,
+    "Step 18": 250,
+    "Step 19": 250,
+    "Step 38": 250,
+    "Step 39": 250,
+    "Step 30": 250,
+    "Step 31": 250,
+    "Step 32": 250,
+    "Step 33": 250,
+    "Step 34": 250,
+    "Step 35": 250,
+    "Step 36": 250,
+    "Step 37": 250
+   },
+   "multiX": {
+    "Step 1": 10000
+   }
+  },
+  "guaranteed_steps": [
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40
+  ],
+  "featured": "Christmas Glory Summons: Dancing Riruka Dokugamine (The Lost Agent/Christmas version) [4],Ururu Tsumugiya (The Lost Agent/Christmas version) [2],Liltotto Lamperd (2025 Swimsuit version) [2],Giselle Gewelle (Magic Society version) [5]"
+ },
+ {
+  "name": "Awe Summons: Thousand-Year Blood War",
+  "start": "2026-12-15T07:00:00.000Z",
+  "end": "2026-12-29T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 25
+   },
+   "multi": {
+    "Step 1": 150,
+    "Step 2": 200,
+    "Step 12": 250,
+    "Step 13": 250,
+    "Step 10": 200,
+    "Step 11": 250,
+    "Step 4": 250,
+    "Step 3": 250,
+    "Step 6": 200,
+    "Step 7": 250,
+    "Step 8": 250,
+    "Step 9": 150,
+    "Step 5": 150
+   },
+   "multiX": {
+    "Step 1": 2800
+   }
+  },
+  "guaranteed_steps": [
+   4,
+   8
+  ],
+  "featured": "Awe Summons: Thousand-Year Blood War Gremmy Thoumeaux (Thousand-Year Blood War 2026 version) [5],Robert Accutrone (Thousand-Year Blood War 2026 version) [2],Meninas McAllon (Santa Society version) [3],Nemu Kurotsuchi (Thousand-Year Blood War 2025 version) [4],Masaki Kurosaki (2025 Swimsuit version) [5],Momo Hinamori (Japanese Parasol version) [1],Tenjiro Kirinji (Thousand-Year Blood War 2024 version) [1],Masaki Kurosaki (Thousand-Year Blood War 2024 version) [3],Kirio Hikifune (Thousand-Year Blood War 2023 version) [2]"
+ },
+ {
+  "name": "Thousand-Year Blood War Summons: Refined 3",
+  "start": "2026-12-11T07:00:00.000Z",
+  "end": "2026-12-25T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 25
+   },
+   "multi": {
+    "Step 2": 250,
+    "Step 1": 250,
+    "Step 10": 250,
+    "Step 11": 250,
+    "Step 4": 250,
+    "Step 3": 250,
+    "Step 6": 250,
+    "Step 7": 250,
+    "Step 8": 250,
+    "Step 9": 250,
+    "Step 5": 250
+   },
+   "multiX": {
+    "Step 1": 2750
+   }
+  },
+  "guaranteed_steps": [
+   5
+  ],
+  "featured": "Thousand-Year Blood War Summons: Refined 3 Ichigo Kurosaki (Thousand-Year Blood War: Refined version 5) [5],Shunsui Kyoraku (Thousand-Year Blood War 2026 version) [1],Giselle Gewelle (Santa Society version) [2],Yoruichi Shihoin (2025 Swimsuit version) [4],Äs Nödt (Thousand-Year Blood War 2025 version) [4],Robert Accutrone (Thousand-Year Blood War 2024 version) [1]"
+ },
+ {
+  "name": "Bright Summons: Burn the Witch Collaboration",
+  "start": "2026-12-09T09:00:00.000Z",
+  "end": "2026-12-17T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 25
+   },
+   "multi": {
+    "Step 1": 150,
+    "Step 2": 200,
+    "Step 12": 250,
+    "Step 13": 250,
+    "Step 10": 200,
+    "Step 11": 250,
+    "Step 4": 250,
+    "Step 3": 250,
+    "Step 6": 200,
+    "Step 7": 250,
+    "Step 8": 250,
+    "Step 9": 150,
+    "Step 5": 150
+   },
+   "multiX": {
+    "Step 1": 2800
+   }
+  },
+  "guaranteed_steps": [
+   4,
+   8
+  ],
+  "featured": "Bright Summons: Burn the Witch Collaboration Ninny Spangcole and Osushi (Burn the Witch Christmas version) [4],Noel Niihashi and Osushi (Burn the Witch Christmas version) [4],Ninny Spangcole (Burn the Witch Swimsuit version) [3],Noel Niihashi (Burn the Witch Swimsuit version) [4],Macy Baljure (Burn the Witch Swimsuit version) [1],Ninny Spangcole (Burn The Witch Halloween version) [5],Noel Niihashi (Burn The Witch Halloween version) [2],Ninny Spangcole (Burn the Witch Christmas version) [2],Noel Niihashi (Burn the Witch Christmas version) [4]"
+ },
+ {
+  "name": "Virtuous Summons: Thousand-Year Blood War",
+  "start": "2026-12-07T07:00:00.000Z",
+  "end": "2026-12-21T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 25
+   },
+   "multi": {
+    "Step 1": 150,
+    "Step 2": 200,
+    "Step 12": 250,
+    "Step 13": 250,
+    "Step 10": 200,
+    "Step 11": 250,
+    "Step 4": 250,
+    "Step 3": 250,
+    "Step 6": 200,
+    "Step 7": 250,
+    "Step 8": 250,
+    "Step 9": 150,
+    "Step 5": 150
+   },
+   "multiX": {
+    "Step 1": 2800
+   }
+  },
+  "guaranteed_steps": [
+   4,
+   8
+  ],
+  "featured": "Virtuous Summons: Thousand-Year Blood War Rukia Kuchiki (Thousand-Year Blood War 2026 version) [3],Byakuya Kuchiki (Thousand-Year Blood War 2026 version) [1],Ikkaku Madarame (Thousand-Year Blood War 2026 version) [5],Ganju Shiba (Thousand-Year Blood War 2025 version) [2],Askin Nakk Le Vaar (Magic Society version) [1],Riruka Dokugamine (Japanese Parasol version) [2],Oh-Etsu Nimaiya (Thousand-Year Blood War 2024 version) [4],Yumichika Ayasegawa (Thousand-Year Blood War 2024 version) [5],Senjumaru Shutara  (Thousand-Year Blood War 2023 version) [4]"
+ },
+ {
+  "name": "The Calamity Tie-In Project Summons: Round 2 Redux",
+  "start": "2026-12-04T07:00:00.000Z",
+  "end": "2027-01-03T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 25
+   },
+   "multi": {
+    "Step 2": 250,
+    "Step 1": 250,
+    "Step 10": 250,
+    "Step 11": 250,
+    "Step 4": 250,
+    "Step 3": 250,
+    "Step 6": 250,
+    "Step 7": 250,
+    "Step 8": 250,
+    "Step 9": 250,
+    "Step 5": 250
+   },
+   "multiX": {
+    "Step 1": 2750
+   }
+  },
+  "guaranteed_steps": [
+   5
+  ],
+  "featured": "The Calamity Tie-In Project Summons: Round 2 Redux Ichigo Kurosaki (Thousand-Year Blood War 2026 version) [4],Uryu Ishida (Thousand-Year Blood War 2025 version) [2],Toshiro Hitsugaya (Thousand-Year Blood War 2025 version) [4],Isshin Shiba (Thousand-Year Blood War 2024 version) [5],Orihime Inoue (Thousand-Year Blood War version) [3],Yhwach (Thousand-Year Blood War version) [5]"
+ },
+ {
+  "name": "CFYOW Glory Summons: The Alternate Rebirth, New Phase 1",
+  "start": "2026-11-30T07:00:00.000Z",
+  "end": "2026-12-19T06:59:59.000Z",
+  "price": {
+   "single": {
+    "Step 1": 25
+   },
+   "multi": {
+    "Step 41": 250,
+    "Step 40": 250,
+    "Step 29": 250,
+    "Step 28": 250,
+    "Step 23": 250,
+    "Step 22": 250,
+    "Step 21": 250,
+    "Step 20": 250,
+    "Step 27": 250,
+    "Step 26": 250,
+    "Step 25": 250,
+    "Step 24": 250,
+    "Step 1": 250,
+    "Step 2": 250,
+    "Step 3": 250,
+    "Step 4": 250,
+    "Step 5": 250,
+    "Step 6": 250,
+    "Step 7": 250,
+    "Step 8": 250,
+    "Step 9": 250,
+    "Step 12": 250,
+    "Step 13": 250,
+    "Step 10": 250,
+    "Step 16": 250,
+    "Step 17": 250,
+    "Step 14": 250,
+    "Step 15": 250,
+    "Step 18": 250,
+    "Step 19": 250,
+    "Step 38": 250,
+    "Step 39": 250,
+    "Step 30": 250,
+    "Step 31": 250,
+    "Step 32": 250,
+    "Step 33": 250,
+    "Step 34": 250,
+    "Step 35": 250,
+    "Step 36": 250,
+    "Step 37": 250
+   },
+   "multiX": {
+    "Step 1": 10000
+   }
+  },
+  "guaranteed_steps": [
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40
+  ],
+  "featured": "CFYOW Glory Summons: The Alternate Rebirth, New Phase 1 Hikone Ubuginu (CFYOW 2026 version) [4],Nnoitora Gilga (CFYOW 2026 version) [5],Ichigo Kurosaki (10th Anniversary version) [5],Sosuke Aizen (Renewed version) [3]"
  }
 ]
