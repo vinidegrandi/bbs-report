@@ -7,6 +7,7 @@ Conquest      monthly event, shown as a note only (not in the rating)
 PvP           only for units with PvP-exclusive skills: those skills, their stats and how recent they are
 """
 import json, math, re
+import ln
 from datetime import date
 from pathlib import Path
 
@@ -118,6 +119,7 @@ def mode_scores(chars, seen, kit, percentile):
     newer = percentile({c["id"]: date.fromisoformat(c["released"][:10]).toordinal() for c in pvp_units})
     pvp = {c["id"]: .35 * kit_pvp[c["id"]] + .2 * stats[c["id"]] + .45 * newer[c["id"]] for c in pvp_units}
     quests = conquest_quests()
+    ln_info, ln_names = ln.analyse(chars) if ln.RATE else ({}, set())
     modes = {}
     for c in chars:
         i = c["id"]
@@ -125,6 +127,10 @@ def mode_scores(chars, seen, kit, percentile):
         gq = .7 * s["score"] + 30 * min(1, s["top10"] / 6) if s else .6 * kit[i]
         if s and s["top3"] >= 3:
             gq = max(gq, 90)
+        if i in ln_info:  # real tested teams outweigh the weekly lists: share of the rotation leader plus the lead over the next unit
+            gq = .7 * ln_info[i]["gq"] + .3 * gq
+        elif ln.unseen(c, ln_names):  # never used by Las Noches as damage dealer or support: capped, but not written off
+            gq = min(gq, ln.CAP)
         m = {"gq": round(gq), "lb": round(.7 * lb[i] + .3 * damage[i]),
              "senkaimon": round(.5 * breadth[i] + .5 * peak[i]) if i in total else 0,
              "conquest": round(.6 * niche.get(i, 0) + .4 * damage[i])}

@@ -57,50 +57,70 @@ def skill_lines(c):
     return out
 
 
-LN_ATT = {"tech": 1, "heart": 2, "power": 3, "speed": 4, "mind": 5}
-LN_ROTA = {"squad_zero": "Squad Zero", "no_affiliation": "No Affiliation", "stern_ritter": "Stern Ritter", "quincy": "Quincy", "espada": "Espada", "arrancar": "Arrancar",
-           "hollow": "Hollow", "human": "Human", "captain": "Captain", "shinigami": "Shinigami"}
+import ln
 
 
-def las_noches():
-    """Las Noches damage ranking (real tested teams, same gear for everyone) -> per-unit evidence text, keyed by benchmark id."""
-    path = OUT / "lasnoches.json"
-    if not path.exists():
-        return {}, set(), 0, set()
-    rows = json.loads(path.read_text())["rows"]
-    bench = [u for u in json.loads((OUT / "benchmark.json").read_text()) if u.get("released")]
-    days = lambda a, b: abs((date.fromisoformat(a[:10]) - date.fromisoformat(b[:10])).days)
-    score = lambda x: (x["SA1"] + x["SA2"] + x["SA3"]) / 3
-    top = {}
-    for x in rows:
-        if x["sm"] == 5:
-            top.setdefault((x["affiliation"], x["range"]), []).append(x)
-    for v in top.values():
-        v.sort(key=score, reverse=True)
-    evidence, listed = {}, set()
-    for x in rows:
-        cands = [u for u in bench if u["name"].split()[0].lower() == x["name"].split()[0].lower() and u["element"] == LN_ATT[x["attribute"]] and days(u["released"], x["released"]) <= 4]
-        if not cands:
-            continue
-        u = min(cands, key=lambda u: days(u["released"], x["released"]))
-        listed.add(u["id"])
-        if x["sm"] != 5:
-            continue
-        group = top[(x["affiliation"], x["range"])]
-        pos = next(i for i, g in enumerate(group) if g is x) + 1
-        place = f"#{pos} of {len(group)} in {LN_ROTA.get(x['affiliation'], x['affiliation'])} {x['range']} (5/5)"
-        if pos == 1 and len(group) > 1:
-            place += f", {score(x) / score(group[1]):.2f}x the next unit"
-        elif pos > 1:
-            place += f", {100 * score(x) / score(group[0]):.0f}% of the leader's damage"
-        evidence.setdefault(u["id"], []).append(place)
-    names = {s["name"].split()[0].lower() for x in rows for s in x["support"] if s} | {x["name"].split()[0].lower() for x in rows}
-    return evidence, listed, len(rows), names
+def pick(values, n):
+    return values[:n]
 
 
-def las_noches_safe():
-    got = las_noches()
-    return got if len(got) == 4 else ({}, set(), 0, set())
+def towers_text(towers):
+    names = []
+    for t in towers:
+        m = re.match(r"(.+?) Tower \((\w+)", t)
+        names.append(m[1] if m else t)
+    names = list(dict.fromkeys(names))
+    return ", ".join(names[:3]) + (f" and {len(names) - 3} more" if len(names) > 3 else "")
+
+
+def describe(c, b, k, beats, mode, info, ln_on, names, best_lists, calls):
+    """A short written explanation of why this unit is rated the way it is."""
+    i, m = c["id"], b["modes"]
+    kind = "resurrected" if b["resurrected"] else "regular"
+    out = []
+    word = {"S": "top tier", "A": "a strong unit", "B": "a good unit", "C": "an average unit", "D": "a below-average unit", "E": "a weak unit"}[b["tier"]]
+    out.append(f"Tier {b['tier']}, {word}: it beats about {beats[i]}% of {kind} 6-star units"
+               + (f" and ranks {b['pvp_rank']} among PvP units" if b["pvp_rank"] else "") + ".")
+    # Guild Quest: the biggest part of the rating
+    place = info.get(i)
+    if place:
+        txt = "; ".join(place["places"][:2]).replace("; ", ", and ")
+        out.append(f"In Guild Quest, Las Noches' tested teams (real players, same gear for everyone) put it {txt}.")
+    elif names and ln.unseen(c, names):
+        out.append("Las Noches, which tests teams for each Guild Quest rotation, never uses this character as a damage dealer or as a support, so its Guild Quest score is held back"
+                   + (" (it is not written off: a niche pick can still be good in the right week)." if ln_on else "; the weekly damage lists below still count."))
+    elif names:
+        out.append("Las Noches lists no version of this unit as a damage dealer, so for Guild Quest I rely on the weekly damage lists.")
+    if best_lists:
+        what, share, weeks = best_lists
+        out.append(f"In the weekly lists its best result is {share}% of the top damage against {what}, in {weeks} week{'s' if weeks != 1 else ''}"
+                   + (", which is too short a record to be sure." if b["lists"] < 5 else "."))
+    elif not place:
+        out.append("It has not appeared in any weekly Guild Quest ranking, so its Guild Quest score is estimated from its kit.")
+    # kit
+    lines = skill_lines(c)
+    if lines:
+        out.append("Its kit: " + ", ".join(lines[:5]).replace(" ·", ",") + (", and more." if len(lines) > 5 else "."))
+    else:
+        out.append("Its kit has no standout damage skills.")
+    # Senkaimon
+    if b["towers"]:
+        out.append(f"In Senkaimon it is a recommended pick for {towers_text(b['towers'])}.")
+    elif m.get("senkaimon", 0) >= 50:
+        out.append("In Senkaimon it is an alternative pick rather than a first choice.")
+    else:
+        out.append("It is rarely a pick in the Senkaimon towers that are open now.")
+    # link / support / resurrection
+    if b["resurrected"]:
+        out.append(f"As a resurrected unit it is compared with other resurrected units, and its link value ({b['link_grade']}) counts for part of that.")
+    elif b.get("link_grade") == "great":
+        out.append("It also makes a great link for other units.")
+    if i in calls.get("pvp_best", []) or i in calls.get("min_rating", {}):
+        out.append("I raised this rating from what you have seen in your own play.")
+    released = b.get("released")
+    if released and (date.today() - date.fromisoformat(released[:10])).days < 30:
+        out.append("It is very new, so expect this to move as more data arrives.")
+    return " ".join(out)
 
 
 def main(path):
@@ -108,13 +128,13 @@ def main(path):
     bench = {u["id"]: u for u in json.loads((OUT / "benchmark.json").read_text())}
     calls = json.loads((OUT / "my_calls.json").read_text())
     scores = kit.score(chars)
-    ln_evidence, ln_listed, ln_rows, ln_names = las_noches_safe()
+    info, names = ln.analyse(chars)
     hits = defaultdict(lambda: defaultdict(list))
     for l in json.loads((OUT / "gq_rank.json").read_text())["lists"]:
         top = max((r["dps"] or 0 for r in l["rows"]), default=0)
         for r in l["rows"]:
             if r["dps"] and top:
-                what = f"{' / '.join(t.replace("neutral", "no affiliation").replace('_', ' ') for t in l['enemy_types'])}, {l['boosted']}, {l['bosses']} boss"
+                what = " / ".join(t.replace("neutral", "no affiliation").replace("_", " ") for t in l["enemy_types"]) + f" enemies ({l['boosted']}, {l['bosses']} boss)"
                 hits[r["id"]][what].append(round(100 * r["dps"] / top))
     mode = {i: overall(b["modes"]) for i, b in bench.items()}
     beats = {}
@@ -137,33 +157,14 @@ def main(path):
             missing += 1
             continue
         c = found[0]
-        i, b, k = c["id"], bench[c["id"]], scores[c["id"]]
+        i, b = c["id"], bench[c["id"]]
         u["t"], u["r"], u["e"], u["res"] = b["tier"], b["rating"], not b["lists"], bool(b["resurrected"])  # icon tier and rating always follow the latest benchmark
         if b.get("link_grade"):
             u["lk"] = b["link_grade"]
-        m = b["modes"]
-        parts = [f"Guild Quest {m.get('gq', 0)}", f"Stats and skills {m.get('lb', 0)}", f"Senkaimon {m.get('senkaimon', 0)}"]
-        kind = "resurrected" if b["resurrected"] else "non-resurrected"
-        why = [["Why", f"Tier {b['tier']} ({b['rating']}/100): " + " · ".join(parts) + " (weights 50/30/20)"
-                + (", plus link value" if b["resurrected"] else "") + f". Beats {beats[i]}% of {kind} units"
-                + (f", PvP rank {b['pvp_rank']}" if b["pvp_rank"] else "") + "."]]
-        if i in calls.get("pvp_best", []) or i in calls.get("min_rating", {}):
-            why.append(["Your call", "rating adjusted from your own experience"])
-        best = sorted(hits.get(i, {}).items(), key=lambda kv: (-max(kv[1]), -len(kv[1])))[:3]
-        why.append(["Guild Quest", "; ".join(f"vs {w}: best {max(v)}% of top damage, ranked {len(v)} wk" for w, v in best) or "never ranked, so this is an estimate"])
-        if b["towers"]:
-            why.append(["Senkaimon", ", ".join(re.sub(r"\((\w+) \((\d+) stages?\)?", lambda m: f"({m[1]}): {m[2]} stage{'s' if m[2] != '1' else ''}", t) for t in b["towers"])])
-        if ln_rows:
-            if i in ln_evidence:
-                why.append(["Las Noches", "; ".join(ln_evidence[i][:3]) + " (real tested teams, same gear for all)"])
-            elif i in ln_listed:
-                why.append(["Las Noches", "Listed as a damage dealer, only at lower Special Move levels"])
-            elif not b["resurrected"] and (b["tier"] in "SA"):
-                first = b["name"].split()[0].lower()
-                why.append(["Las Noches", "Not in its damage ranking" + (" and never used as a support in its tested teams" if first not in ln_names else " (the character appears in other versions)") + "; it lists only about 43 top damage dealers"])
-        why.append(["Kit (not in rating)", f"damage {round(k['damage'])} · survival {round(k['survival'])} · utility {round(k['utility'])}"])
-        why.append(["Skills", " · ".join(skill_lines(c))])
-        u["why"] = why
+        best = sorted(hits.get(i, {}).items(), key=lambda kv: (-max(kv[1]), -len(kv[1])))[:1]
+        best_lists = (best[0][0], max(best[0][1]), len(best[0][1])) if best else None
+        b = {**b, "released": b.get("released")}
+        u["why"] = [["Why", describe(c, b, scores[i], beats, mode, info, ln.RATE, names, best_lists, calls)]]
     Path(path).write_text(json.dumps(units, ensure_ascii=False, separators=(",", ":")))
     print(len(units), "units,", missing, "unmatched")
 
