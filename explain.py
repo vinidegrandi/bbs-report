@@ -90,6 +90,9 @@ def main(path):
             continue
         c = found[0]
         i, b, k = c["id"], bench[c["id"]], scores[c["id"]]
+        u["t"], u["r"], u["e"], u["res"] = b["tier"], b["rating"], not b["lists"], bool(b["resurrected"])  # icon tier and rating always follow the latest benchmark
+        if b.get("link_grade"):
+            u["lk"] = b["link_grade"]
         m = b["modes"]
         parts = [f"Guild Quest {m.get('gq', 0)}", f"Stats and skills {m.get('lb', 0)}", f"Senkaimon {m.get('senkaimon', 0)}"]
         kind = "resurrected" if b["resurrected"] else "non-resurrected"
