@@ -2,8 +2,8 @@
 
 Guild Quest   observed damage rankings (Urahara), kit estimate where a unit never ranked
 Limit Breaker no public ranking exists, so an estimate: damage plus survival, against units of the same attribute
-Senkaimon     BBS-Simulator's Perfect / Okay lists for every tower stage; rare picks count more
-Conquest      entry is limited by affiliation + attribute, so strength inside that niche
+Senkaimon     BBS-Simulator's Perfect / Okay / Hard lists for every stage of the ACTIVE towers (data/senkaimon_towers.json); rare picks count more
+Conquest      monthly event, shown as a note only (not in the rating)
 PvP           only for units with PvP-exclusive skills: those skills, their stats and how recent they are
 """
 import json, math, re
@@ -11,7 +11,9 @@ from datetime import date
 from pathlib import Path
 
 OUT = Path("data")
-WEIGHTS = {"gq": .45, "lb": .25, "senkaimon": .18, "conquest": .12}
+# Conquest Challenge rotates every month, so it is reported as a note (conquest_now) and kept out of the rating.
+WEIGHTS = {"gq": .50, "lb": .30, "senkaimon": .20}
+PICK_VALUE = {"perfect": 1.0, "okay": .35, "hard": .12}  # Hard picks can clear a stage, so they count, just far less
 ELEMENT = {"Technique": 1, "Heart": 2, "Power": 3, "Speed": 4, "Mind": 5}
 SURVIVAL = ("dmg_invalid", "super_armor", "barrier", "dying_survival", "evade", "dmg_down", "heal", "penetrate", "invalid_guard", "invalid_gurard", "regist_")
 NAMES = {"neutral": "No Affiliation", "soul_reaper": "Soul Reaper", "arrancar": "Arrancar", "hollow": "Hollow", "quincy": "Quincy",
@@ -43,12 +45,22 @@ def senkaimon(chars):
         if m and uid:
             portrait[m.group(1)] = uid
     total, best, towers = {}, {}, {}
-    for quest in json.loads(ranks.read_text())["quests"].values():
+    active = OUT / "senkaimon_towers.json"
+    ids = None
+    if active.exists():
+        a = json.loads(active.read_text())
+        ids = {t["id"] for t in a["permanent"] + a["limited"]}
+    for qid, quest in json.loads(ranks.read_text())["quests"].items():
+        if ids is not None and qid not in ids:
+            continue  # the simulator keeps every tower ever released
         floors = quest["floors"]
         here = {}
         for f in floors:
-            perfect, okay = f.get("perfect", []), f.get("okay", [])
-            for group, value in ((perfect, 1 / math.sqrt(len(perfect) or 1)), (okay, .25 / math.sqrt(len(perfect) + len(okay) or 1))):
+            perfect, okay, hard = f.get("perfect", []), f.get("okay", []), f.get("hard", [])
+            size = len(perfect) + len(okay) + len(hard) or 1
+            for group, value in ((perfect, PICK_VALUE["perfect"] / math.sqrt(len(perfect) or 1)),
+                                 (okay, PICK_VALUE["okay"] / math.sqrt(len(perfect) + len(okay) or 1)),
+                                 (hard, PICK_VALUE["hard"] / math.sqrt(size))):
                 for n in group:
                     uid = portrait.get(n)
                     if not uid:

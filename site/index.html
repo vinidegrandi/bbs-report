@@ -221,9 +221,14 @@ label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .tower .cnt{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
 .tower .sum{display:flex;justify-content:space-between;align-items:baseline}
 .tower .sum b{font:800 18px var(--head)}
+.stages{grid-template-columns:repeat(5,1fr)}.stages.many{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
+.stages button.new{border-style:dashed}
+.wide2{grid-column:1/-1}
+.tower .sum{gap:10px;flex-wrap:wrap}
 </style>
-<div class="kicker"><i>穿界門</i>Six towers, five attributes</div><h2>Senkaimon towers</h2>
-<p class="mute" style="margin-bottom:12px">Tap the stage number you have cleared up to in each attribute. Tap the same number again to take one back.</p>
+<div class="kicker"><i>穿界門</i>Active towers only</div><h2>Senkaimon towers</h2>
+<p class="mute" style="margin-bottom:6px">Tap the stage number you have cleared up to in each attribute. Tap the same number again to take one back. New stages arrive on Fridays and limited towers appear only while they are open.</p>
+<p id="skSummary" style="margin-bottom:14px;color:var(--gold);font-weight:600"></p>
 <div class="cards" id="towers"></div>
 </main>
 
@@ -313,11 +318,11 @@ button[aria-pressed="true"]{background:var(--fire);border-color:var(--fire);colo
 .gwin h3{font:800 19px var(--head)}
 .gticks button{padding:11px 16px;font-weight:600}
 /* account */
-.cards > .card:nth-child(1){--sec:var(--fire)}.cards > .card:nth-child(2){--sec:var(--gold)}.cards > .card:nth-child(3){--sec:var(--blue)}.cards > .card:nth-child(4){--sec:var(--slate)}
+#v-account .cards > .card:nth-child(1){--sec:var(--fire)}#v-account .cards > .card:nth-child(2){--sec:var(--gold)}#v-account .cards > .card:nth-child(3){--sec:var(--blue)}#v-account .cards > .card:nth-child(4){--sec:var(--slate)}
 .big{font:800 54px/1 var(--head);color:var(--paper);text-shadow:0 0 28px rgba(255,106,43,.35)}
 #orbsOut{font-size:12.5px;line-height:1.5;margin-top:2px}
 /* senkaimon: one colour per tower */
-.tw-sr{--sec:#dfe4ee}.tw-human{--sec:var(--good)}.tw-arrancar{--sec:#e6dccb}.tw-quincy{--sec:var(--blue)}.tw-hollow{--sec:var(--violet)}.tw-captain{--sec:var(--gold)}
+.tw-sr{--sec:#dfe4ee}.tw-human{--sec:var(--good)}.tw-arrancar{--sec:#e6dccb}.tw-quincy{--sec:var(--blue)}.tw-hollow{--sec:var(--violet)}.tw-captain{--sec:var(--gold)}.tw-na{--sec:var(--slate)}.tw-lim{--sec:var(--fire)}
 .stages button.on{background:var(--sec,var(--good));border-color:var(--sec,var(--good));color:#0d0d11}
 .tower .sum b{font:800 20px var(--head)}
 /* roster: frame colour by tier */
@@ -607,33 +612,50 @@ function logRender(docs){
 }
 
 /* ---------- SENKAIMON ---------- */
-const TOWERS=[["sr","Soul Reaper"],["human","Human"],["arrancar","Arrancar"],["quincy","Quincy"],["hollow","Hollow"],["captain","Captain"]];
+const AFFN={sr:"Soul Reaper",captain:"Captain / Squad Zero",human:"Human",hollow:"Hollow",arrancar:"Arrancar / Espada",quincy:"Quincy / Stern Ritter",na:"No Affiliation"};
+const ORDER=["sr","captain","human","hollow","arrancar","quincy","na"];
 const ATT=["Technique","Heart","Power","Speed","Mind"];
-let sk=null,skOk=false;
-function skSave(tower,att,n){
+let sk=null,skOk=false,TW=null;
+fetch("senkaimon_towers.json").then(r=>r.json()).then(j=>{TW=j;skRender()}).catch(()=>{TW=false;skRender()});
+function skSave(tower,att,n,label){
   if(!db||!skOk){say("Saved data is not available yet");return}
   const next=structuredClone(sk||{});next[tower]=next[tower]||{};
   const cur=next[tower][att]||0;next[tower][att]=cur===n?n-1:n;
-  const name=TOWERS.find(t=>t[0]===tower)[1];
   sk=next;skRender();
   queue(()=>db.doc("state/senkaimon").set(next));
-  logAdd("senkaimon",name+" tower, "+att+": "+next[tower][att]+" of 5 stages");
+  logAdd("senkaimon",label+(att==="Stages"?"":", "+att)+": "+next[tower][att]+" stages cleared");
 }
 function skRender(){
   const box=$("towers");box.replaceChildren();
-  for(const [key,name] of TOWERS){
-    const data=(sk&&sk[key])||{};let total=0;
-    const c=el("article","card tower tw-"+key),sum=el("div","sum");
-    c.append(sum);
-    for(const a of ATT){
-      const n=data[a]||0;total+=n;
-      const row=el("div","att"),st=el("div","stages");
-      for(let i=1;i<=5;i++){const b=el("button",i<=n?"on":"",String(i));b.disabled=!skOk;b.setAttribute("aria-label",name+" "+a+" stage "+i+(i<=n?", cleared":""));b.onclick=()=>skSave(key,a,i);st.append(b)}
-      row.append(el("span","a",a),st,el("span","cnt",n+"/5"));c.append(row);
+  if(TW===null){box.append(el("p","empty","Loading the tower list..."));return}
+  if(!TW){box.append(el("p","empty","The tower list did not load. Reload the page."));return}
+  let orbsLeft=0,unknown=0,open=0;
+  const card=(cls,key,title,note,rows)=>{
+    const c=el("article","card tower "+cls),sum=el("div","sum");c.append(sum);
+    let done=0,total=0,left=0;
+    for(const r of rows){
+      const cleared=Math.min(r.stages,((sk&&sk[key])||{})[r.attr]||0);done+=cleared;total+=r.stages;
+      left+=r.orbs.slice(cleared).reduce((x,y)=>x+y,0);unknown+=Math.max(0,r.stages-Math.max(cleared,r.orbs.length));
+      const row=el("div","att"),st=el("div","stages"+(r.stages>10?" many":""));
+      for(let i=1;i<=r.stages;i++){
+        const b=el("button",(i<=cleared?"on":"")+(i>r.orbs.length?" new":""),String(i));b.disabled=!skOk;
+        b.title=i<=r.orbs.length?(r.orbs[i-1]?r.orbs[i-1]+" orbs on first clear":"no orbs on first clear"):"New stage: reward not listed yet";
+        b.setAttribute("aria-label",title+" "+r.attr+" stage "+i+(i<=cleared?", cleared":""));
+        b.onclick=()=>skSave(key,r.attr,i,title);st.append(b);
+      }
+      row.append(el("span","a",r.attr==="Stages"?"Stages":r.attr),st,el("span","cnt",cleared+"/"+r.stages));c.append(row);
     }
-    sum.append(el("b","",name),el("span","mute",total+" of 25 stages"));
+    orbsLeft+=left;open+=total-done;
+    sum.append(el("b","",title),el("span","mute",done+" of "+total+" stages · "+left+" orbs left"));
+    if(note)c.append(el("p","mute",note));
     box.append(c);
+  };
+  for(const key of ORDER){
+    const rows=ATT.map(a=>TW.permanent.find(t=>t.key===key&&t.attr===a)).filter(Boolean).map(t=>({attr:t.attr,stages:t.stages,orbs:t.orbs}));
+    if(rows.length)card("tw-"+key,key,AFFN[key],"",rows);
   }
+  for(const t of TW.limited||[])card("tw-lim wide2",t.key,t.name,"Limited time, ends "+day(t.end)+" ("+left(t.end)+")",[{attr:"Stages",stages:t.stages,orbs:t.orbs}]);
+  $("skSummary").textContent="Orbs still on offer in the active towers: "+orbsLeft+(unknown?". "+unknown+" newer stages have no reward listed yet, so the real total is higher.":".");
 }
 
 /* ---------- ROSTER ---------- */

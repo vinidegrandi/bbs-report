@@ -5,7 +5,7 @@ on:
     - cron: "47 7 * * *"   # 04:47 Sao Paulo, after the 07:00 UTC news drop
   workflow_dispatch:
   push:
-    paths: ["scrape.py", "roster_sync.py", "icon_sync.py", "benchmark.py", "modes.py", "provisional.py", "notices.py", "art.py", "youtube.py", "steam.py", ".github/workflows/scrape.yml"]
+    paths: ["scrape.py", "roster_sync.py", "icon_sync.py", "benchmark.py", "modes.py", "towers_active.py", "provisional.py", "notices.py", "art.py", "youtube.py", "steam.py", ".github/workflows/scrape.yml"]
 permissions:
   contents: write
 concurrency:
@@ -29,6 +29,8 @@ jobs:
         continue-on-error: true
       - run: python youtube.py
         continue-on-error: true
+      - run: python towers_active.py
+        continue-on-error: true
       - run: python benchmark.py
       - run: python roster_sync.py
         continue-on-error: true
@@ -38,7 +40,7 @@ jobs:
         run: |
           git config user.name "bbs-bot"
           git config user.email "bbs-bot@users.noreply.github.com"
-          mkdir -p site && cp report/units.json report/icons.jpg site/ && cp report/index.html site/
-          git add -A data report/units.json report/icons.jpg site/units.json site/icons.jpg site/index.html
+          mkdir -p site && cp report/units.json report/icons.jpg data/senkaimon_towers.json site/ && cp report/index.html site/
+          git add -A data report/units.json report/icons.jpg site/units.json site/icons.jpg site/senkaimon_towers.json site/index.html
           git diff --cached --quiet || git commit -m "data: $(date -u +%F)"
           git pull --rebase -q -X theirs && git push
