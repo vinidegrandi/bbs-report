@@ -47,6 +47,7 @@ button[aria-pressed="true"]{background:var(--fire);color:#111;border-color:var(-
 .bar{height:10px;background:var(--line);display:flex;margin:6px 0}
 .bar i{display:block;height:100%}
 .plan div.row{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+.plan div.row.done span:first-child{text-decoration:line-through;color:var(--mute)}
 .now{display:flex;flex-direction:column;gap:8px}
 .task{display:flex;align-items:center;gap:12px;background:var(--panel);border-left:4px solid var(--line);padding:8px 10px}
 .task.hot{border-left-color:var(--fire)}
@@ -462,11 +463,7 @@ function tile(u){
 }
 fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   REPORT=d;gqRender();accRender();
-  $("asof").textContent=d.asOf;$("headline").textContent=d.headline;$("sub").textContent=d.sub;
-  const total=d.plan.reduce((s,p)=>s+p[1],0),bar=el("div","bar"),rows=el("div");
-  d.plan.forEach((p,i)=>{const s=el("i");s.style.width=p[1]/d.orbs*100+"%";s.style.background=i?"var(--gold)":"var(--fire)";bar.append(s);
-    const r=el("div","row");r.append(el("span","",p[0]),el("span","",p[1].toLocaleString("en-US")));rows.append(r)});
-  $("plan").append(el("div","mute",d.orbs.toLocaleString("en-US")+" orbs · "+(d.orbs-total).toLocaleString("en-US")+" left after both"),bar,rows);
+  $("asof").textContent=d.asOf;heroRender();
   const show=(id,list)=>{$(id).hidden=!(list&&list.length);return list||[]};
   const units=list=>{const g=el("div","units");list.forEach(u=>g.append(tile(u)));return g};
   const card=(n,box)=>{const k=kindOf(n),c=el("article","ban k-"+k.id);if(n.art)c.append(img(n.art,n.title,"art"));const p=el("div","pad");
@@ -484,15 +481,53 @@ fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   show("s-banners",d.banners);show("s-gq",d.gq&&d.gq.team);
   d.banners.forEach(b=>{const c=el("article","ban "+b.verdict);if(b.art)c.append(img(b.art,b.title+" banner","art"));
     const p=el("div","pad"),v=el("div","vr");v.append(el("h3","",b.title),el("span","stamp",b.label));
-    p.append(v,el("p","",b.why),el("p","mute",(b.cost?b.cost+" · ":"")+"ends "+day(b.end)+" ("+left(b.end)+")"),units(b.units));
+    b.stampEl=v.lastChild;b.whyEl=el("p","",b.why);
+    p.append(v,b.whyEl,el("p","mute",(b.cost?b.cost+" · ":"")+"ends "+day(b.end)+" ("+left(b.end)+")"),units(b.units));
     if(b.compare&&b.compare.length){const list=el("ul","cmp");b.compare.forEach(x=>list.append(el("li",x.status==="covered"?"mute":"",(x.fav==="favorite"?"★ ":x.fav?"☆ ":"")+x.text)));p.append(list)}
     c.append(p);$("banners").append(c)});
+  heroRender();
   [d.gq,d.gq&&d.gq.next].forEach(g=>{if(!g||!g.team)return;const box=el("div"),chips=el("div","chips");box.style.marginBottom="14px";
   box.append(el("p","",day(g.start)+" to "+day(g.end)),chips);g.rules.forEach(r=>chips.append(el("span","",r)));
   g.team.forEach(u=>{const r=el("div","pick"),m=el("div");m.append(el("b","",u.name),el("span","mute",u.att+" · SM"+u.sm+" · "+u.note));
     r.append(u.img?img(u.img,u.name):el("span"),m,el("span","role",u.role));box.append(r)});
   if(g.note){const n=el("p","mute",g.note);n.style.marginTop="8px";box.append(n)}$("gq").append(box)});
 }).catch(()=>{$("headline").textContent="The report did not load. Reload the page."});
+
+/* The report is written once in the morning. What you do on the site later (using a ticket, adding a unit)
+   is read back from the saved log here, so the Today page stops telling you to do it again. */
+let LOG=[];
+const STOP=new Set("the a an and of to your you use used ticket tickets guaranteed summon x 5 5★ ★5 ★ version".split(" "));
+const words=t=>String(t||"").toLowerCase().replace(/[★☆]/g," ").split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w));
+function reportDone(text){
+  if(!REPORT||!/ticket/i.test(text))return null;
+  const since=REPORT.builtAt?Date.parse(REPORT.builtAt):REPORT.reportDate?Date.parse(REPORT.reportDate+"T00:00:00-03:00"):Date.now()-864e5;
+  const have=new Set(words(text)),fits=name=>{const w=words(name);return w.length&&w.every(x=>have.has(x))};
+  const held=((acct&&acct.tickets)||[]).some(t=>fits(t.name));
+  for(const e of LOG){
+    if(Date.parse(e.t)<since)continue;
+    let m=/^Ticket used: (.+)$/.exec(e.text||"");
+    if(m&&!held&&fits(m[1]))return "Ticket used "+day(e.t);
+    m=/^(.+?) \(.*\): owned/.exec(e.text||"");  // a unit the ticket was for, added to the roster
+    const after=words(text.split(":").slice(1).join(":")),unit=m?words(m[1]):[];
+    if(m&&after.length&&after.every(x=>unit.includes(x))&&!held)return "Added to your roster "+day(e.t);
+  }
+  return null;
+}
+function heroRender(){
+  const d=REPORT;if(!d)return;
+  const plan=d.plan.map(p=>({text:p[0],orbs:p[1],done:reportDone(p[0])}));
+  const open=plan.filter(p=>!p.done);
+  const hd=reportDone(d.headline);
+  $("headline").textContent=hd?(open.length?"Done. Next: "+open[0].text:"All done for today"):d.headline;
+  $("sub").textContent=hd?hd+". "+d.sub:d.sub;
+  const total=open.reduce((s,p)=>s+p.orbs,0),bar=el("div","bar"),rows=el("div");
+  open.forEach((p,i)=>{const s=el("i");s.style.width=p.orbs/d.orbs*100+"%";s.style.background=i?"var(--gold)":"var(--fire)";bar.append(s)});
+  plan.forEach(p=>{const r=el("div","row"+(p.done?" done":""));r.append(el("span","",p.text),el("span","",p.done?"done":p.orbs.toLocaleString("en-US")));rows.append(r)});
+  $("plan").replaceChildren(el("div","mute",d.orbs.toLocaleString("en-US")+" orbs · "+(d.orbs-total).toLocaleString("en-US")+" left after the plan"),bar,rows);
+  for(const b of d.banners||[]){if(!b.stampEl||!/ticket/i.test(b.label+" "+(b.cost||"")))continue;
+    const done=reportDone(b.title+" ticket: "+b.label.replace(/^\s*ticket:\s*/i,""));
+    b.stampEl.textContent=done?"Done":b.label;b.whyEl.textContent=done?done+". "+b.why:b.why}
+}
 
 /* ---------- GUILD QUEST ---------- */
 let gqs=null,gqOk=false;
@@ -570,7 +605,7 @@ function accSave(mutator,logText){
   if(!db||!accOk){say("Saved data is not available yet");return}
   const next=structuredClone(acct||{orbs:null,orbsAt:null,tickets:[],steps:[]});
   next.tickets=next.tickets||[];next.steps=next.steps||[];
-  mutator(next);acct=next;accRender();
+  mutator(next);acct=next;accRender();heroRender();
   queue(()=>db.doc("state/account").set(next));
   if(logText)logAdd("account",logText);
 }
@@ -611,6 +646,7 @@ $("sAdd").onclick=()=>{const name=$("sName").value.trim(),v=num($("sNum").value)
   accSave(n=>{const x=n.steps.find(y=>y.name.toLowerCase()===name.toLowerCase());if(x)x.step=v;else n.steps.push({id:Date.now().toString(36),name,step:v})},name+": now at step "+v);$("sName").value="";$("sNum").value=""};
 function logRender(docs){
   const box=$("log");box.replaceChildren();
+  LOG=docs;heroRender();
   if(!docs.length){box.append(el("p","empty","Nothing logged yet. Changes you make on these pages appear here."));return}
   for(const d of docs){const r=el("div","logrow");r.append(el("time","",day(d.t)),el("span","",d.text));box.append(r)}
 }
@@ -747,7 +783,7 @@ $("rq").oninput=apply;
   if(!db){for(const id of["tickets","steps"])$(id).replaceChildren(el("p","empty","Saved data is not available in this view."));$("log").replaceChildren(el("p","empty","Saved data is not available in this view."));$("orbsNow").textContent="n/a";return}
   const fail=t=>{say(t)};
   const guard=setTimeout(()=>{if(!accOk)say("Saved data can't be reached yet. Editing is off until it loads.")},10000);
-  db.doc("state/account").onSnapshot(s=>{if(s.metadata.fromCache&&!accOk)return;clearTimeout(guard);acct=s.exists?s.data():null;accOk=true;accRender()},()=>fail("Account data can't be read. Reload to try again."));
+  db.doc("state/account").onSnapshot(s=>{if(s.metadata.fromCache&&!accOk)return;clearTimeout(guard);acct=s.exists?s.data():null;accOk=true;accRender();heroRender()},()=>fail("Account data can't be read. Reload to try again."));
   db.doc("state/gq").onSnapshot(s=>{if(s.metadata.fromCache&&!gqOk)return;gqs=s.exists?s.data():null;gqOk=true;gqRender()},()=>fail("Guild Quest data can't be read. Reload to try again."));
   db.doc("state/senkaimon").onSnapshot(s=>{if(s.metadata.fromCache&&!skOk)return;sk=s.exists?s.data():null;skOk=true;skRender()},()=>fail("Senkaimon data can't be read. Reload to try again."));
   db.collection("log").orderBy("t","desc").limit(40).onSnapshot(s=>logRender(s.docs.map(d=>d.data())),()=>{});
