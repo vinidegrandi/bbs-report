@@ -8,6 +8,7 @@ on:
     paths: ["scrape.py", "roster_sync.py", "icon_sync.py", "explain.py", "benchmark.py", "modes.py", "towers_active.py", "lasnoches.py", "provisional.py", "notices.py", "art.py", "youtube.py", "steam.py", ".github/workflows/scrape.yml"]
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: bbs-news
 jobs:
@@ -48,3 +49,7 @@ jobs:
           git add -A data site/banners report/units.json report/icons.jpg site/units.json site/icons.jpg site/senkaimon_towers.json site/index.html
           git diff --cached --quiet || git commit -m "data: $(date -u +%F)"
           git pull --rebase -q -X theirs && git push
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main || true

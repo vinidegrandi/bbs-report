@@ -150,3 +150,12 @@ Report rule: Senkaimon stage rewards. BBS-Simulator lists first-clear rewards fo
 - Source: https://www.las-noches-bbs.net (French community site, Damage Dealers ranking). lasnoches.py reads its JSON once per day into data/lasnoches.json: ~43 top damage dealers, per Special Move level and per Guild Quest rotation, damage per attack (SA1/SA2/SA3/SAX/SPE), plus the support profiles tested. Real-player scores, same gear for everyone. No robots.txt (it redirects to the home page); one request a day.
 - It is shown as the "Las Noches" line of each unit's Why. It is NOT in the rating yet: any change to the Guild Quest score from it needs the user's go-ahead after a before/after of tiers.
 - Facts learned: team boosts overwrite each other (only one counts per team); same-type team/party buffs do not stack, the highest wins. Units not in its list are not relevant as damage dealers there; Halloween Soi Fon is neither a damage dealer nor a support in any of its tested teams.
+
+## Handoff: state of the project (2026-12-16, read this first in a new chat)
+- Site: https://vinidegrandi.github.io/bbs-report/ (repo vinidegrandi/bbs-report, GitHub Pages from site/). Daily report task "BBS daily report" trig_01HDTRezFsbDxzcg836CQjqQ (05:32 Sao Paulo, cloud). Aaroniero check trig_01B2H6vuaQJbwkfPYAj7qjeT (weekdays 16:51, needs the PC on, built-in browser muted). Guild Quest update task stays disabled.
+- Rating: GQ 50% / stats and skills 30% / Senkaimon 20%. Conquest is only a note. GQ now uses Las Noches (data/ln_rating_on turns it on; delete that file to switch it off). Units absent from Las Noches are capped at 60 GQ, not written off (Soi Fon Halloween = A 82). Open question: raise cap to ~70 (Bambietta Orient, Shunsui Parasol, Mayuri Alt fell S to B).
+- Why text (explain.py) is prose but too wordy: shorten, drop "Guild Quest only" kit entries.
+- Rule: show S/A tier changes to the user before shipping a rating change.
+- Deploy: scrape.yml now triggers pages.yml at the end (pushes by the bot do not trigger it alone).
+- Never take passwords/tokens; the GitHub token is pasted by the user on the site only. Do not fire scheduled tasks without approval. Videos stay muted.
+- Todo: read more Aaroniero videos to calibrate good/great/insane; check Today page banners after the 05:32 run; Ururu icon.
