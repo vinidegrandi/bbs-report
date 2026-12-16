@@ -1,5 +1,5 @@
 """Writes a 'why' block onto every unit of the roster page data: python3 explain.py units.json"""
-import json, sys
+import json, re, sys
 from collections import defaultdict
 from pathlib import Path
 import kit
@@ -66,7 +66,7 @@ def main(path):
         top = max((r["dps"] or 0 for r in l["rows"]), default=0)
         for r in l["rows"]:
             if r["dps"] and top:
-                what = f"{' / '.join(t.replace('_', ' ') for t in l['enemy_types'])}, {l['boosted']}, {l['bosses']} boss"
+                what = f"{' / '.join(t.replace("neutral", "no affiliation").replace('_', ' ') for t in l['enemy_types'])}, {l['boosted']}, {l['bosses']} boss"
                 hits[r["id"]][what].append(round(100 * r["dps"] / top))
     mode = {i: overall(b["modes"]) for i, b in bench.items()}
     beats = {}
@@ -90,15 +90,18 @@ def main(path):
             continue
         c = found[0]
         i, b, k = c["id"], bench[c["id"]], scores[c["id"]]
-        why = [["Why", f"mode average {round(mode[i])}/100" + (", plus link value" if b["resurrected"] else "")
-                + f"; beats {beats[i]}% of {'resurrected' if b['resurrected'] else 'non-resurrected'} units"
-                + (", also ranked among PvP units" if b["pvp_rank"] else "")]]
+        m = b["modes"]
+        parts = [f"Guild Quest {m.get('gq', 0)}", f"Stats and skills {m.get('lb', 0)}", f"Senkaimon {m.get('senkaimon', 0)}"]
+        kind = "resurrected" if b["resurrected"] else "non-resurrected"
+        why = [["Why", f"Tier {b['tier']} ({b['rating']}/100): " + " · ".join(parts) + " (weights 50/30/20)"
+                + (", plus link value" if b["resurrected"] else "") + f". Beats {beats[i]}% of {kind} units"
+                + (f", PvP rank {b['pvp_rank']}" if b["pvp_rank"] else "") + "."]]
         if i in calls.get("pvp_best", []) or i in calls.get("min_rating", {}):
             why.append(["Your call", "rating adjusted from your own experience"])
         best = sorted(hits.get(i, {}).items(), key=lambda kv: (-max(kv[1]), -len(kv[1])))[:3]
         why.append(["Guild Quest", "; ".join(f"vs {w}: best {max(v)}% of top damage, ranked {len(v)} wk" for w, v in best) or "never ranked, so this is an estimate"])
         if b["towers"]:
-            why.append(["Senkaimon", ", ".join(b["towers"])])
+            why.append(["Senkaimon", ", ".join(re.sub(r"\((\w+) \((\d+) stages?\)?", lambda m: f"({m[1]}): {m[2]} stage{'s' if m[2] != '1' else ''}", t) for t in b["towers"])])
         why.append(["Kit (not in rating)", f"damage {round(k['damage'])} · survival {round(k['survival'])} · utility {round(k['utility'])}"])
         why.append(["Skills", " · ".join(skill_lines(c))])
         u["why"] = why
