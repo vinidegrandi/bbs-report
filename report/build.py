@@ -4,7 +4,7 @@ usage (from the repo root): python3 report/build.py judgement.json [edits.json] 
 judgement.json follows report/judgement.example.json. edits.json is a list of the roster page's "edits"
 documents ({n, v, a, own, sm, ls, tr}). Writes OUTDIR/data.json and OUTDIR/img/*, and prints the file list.
 """
-import json, re, shutil, sys
+import datetime as dt, json, re, shutil, sys
 from pathlib import Path
 from PIL import Image
 
@@ -130,6 +130,9 @@ def main(judgement, edits, out):
         data["gq"] = team(gq)
         if gq.get("next"):
             data["gq"]["next"] = team(gq["next"])
+    now = dt.datetime.now(dt.timezone.utc)
+    data["builtAt"] = now.isoformat(timespec="seconds")  # machine-readable build time, read by pipeline.py status
+    data["reportDate"] = (now - dt.timedelta(hours=3)).date().isoformat()  # São Paulo date (UTC-3, no DST)
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     files = [{"as": str(p.relative_to(out)), "path": str(p.resolve())} for p in sorted(out.rglob("*")) if p.is_file()]
     print(json.dumps({"files": files, "not_found": missing}))
