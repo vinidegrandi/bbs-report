@@ -7,14 +7,26 @@ from notices import get
 OUT = Path("data/art")
 
 
+INDEX = OUT / "index.json"  # notice id -> notice title, kept after the notice leaves the news list
+
+
+def title(head):
+    m = re.search(r"^\s*(?:Summons|Events)\s*[\n|]\s*(.+?)\s*(?:\n|\||$)", head, re.M)
+    return m.group(1) if m else None
+
+
 def banners():
     """First wide picture of each summon and event notice (the banner header)."""
     seen = []
+    index = json.loads(INDEX.read_text()) if INDEX.exists() else {}
     for n in json.loads(Path("data/notices.json").read_text())["notices"]:
         head = n["text"][:200]
         if "Summons" not in head and "Events" not in head:
             continue
         target = OUT / f"banner_{n['id']}.jpg"
+        t = title(head)
+        if t:
+            index[n["id"]] = t
         if target.exists():
             continue
         page = get(f"news/view?id={n['id']}")
@@ -32,6 +44,7 @@ def banners():
                 img.thumbnail((900, 600))
                 img.save(target, quality=82)
                 break
+    INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=0, sort_keys=True))
     for i, s in seen:
         print(i, s)
 

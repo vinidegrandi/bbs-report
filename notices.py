@@ -23,11 +23,16 @@ def text(page):
 
 
 def main():
-    index = get("")
-    ids = list(dict.fromkeys(re.findall(r"news(?:%2F|/)view(?:%3F|\?)id(?:%3D|=)(\d+)", index)))
+    pat = r"news(?:%2F|/)view(?:%3F|\?)id(?:%3D|=)(\d+)"
+    ids = re.findall(pat, get(""))
+    try:  # "Older Notices": summons still running whose notice has dropped off the front page
+        ids += re.findall(pat, get("news/history"))
+    except Exception as e:
+        print("history", e)
+    ids = list(dict.fromkeys(ids))
     old = {n["id"]: n for n in json.loads(OUT.read_text())["notices"]} if OUT.exists() else {}
     notices = []
-    for i in ids[:45]:
+    for i in ids[:70]:
         try:
             t = text(get(f"news/view?id={i}"))
             first = old.get(i, {}).get("first_seen") or dt.date.today().isoformat()
