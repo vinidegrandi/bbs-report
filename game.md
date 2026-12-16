@@ -157,5 +157,6 @@ Report rule: Senkaimon stage rewards. BBS-Simulator lists first-clear rewards fo
 - Why text (explain.py) is prose but too wordy: shorten, drop "Guild Quest only" kit entries.
 - Rule: show S/A tier changes to the user before shipping a rating change.
 - Deploy: scrape.yml now triggers pages.yml at the end (pushes by the bot do not trigger it alone).
+- Reliability (2026-12-16): GitHub's scheduled scrape (07:17/07:47 UTC = 04:17/04:47 São Paulo) can run hours late (on 12-16 it ran at 18:03 UTC). The report task (05:32 São Paulo = 08:32 UTC) runs `python3 pipeline.py fresh` first, which starts the collection itself when data/notices.json predates today's 07:10 UTC drop. `python3 pipeline.py status` says whether today's report is on main and deployed (build.py now writes reportDate/builtAt into data.json). The report task and the "BBS report check" task live in the BBS Report project so their runs get push access; on 12-16 the old personal task's run had no push access (git proxy 403), which is why nothing was published.
 - Never take passwords/tokens; the GitHub token is pasted by the user on the site only. Do not fire scheduled tasks without approval. Videos stay muted.
 - Todo: read more Aaroniero videos to calibrate good/great/insane; check Today page banners after the 05:32 run; Ururu icon.
