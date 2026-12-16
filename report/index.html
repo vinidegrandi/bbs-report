@@ -458,7 +458,7 @@ function tile(u){
   b.append(u.img?img(u.img,""):el("span","",u.name.split(" ").pop()),el("b","",u.tier),el("em","",u.sm?"SM"+u.sm:"NEW"));
   b.onclick=()=>$("picked").textContent=full;return b;
 }
-fetch("data.json").then(r=>r.json()).then(d=>{
+fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   REPORT=d;gqRender();accRender();
   $("asof").textContent=d.asOf;$("headline").textContent=d.headline;$("sub").textContent=d.sub;
   const total=d.plan.reduce((s,p)=>s+p[1],0),bar=el("div","bar"),rows=el("div");
@@ -618,7 +618,7 @@ const AFFN={sr:"Soul Reaper",captain:"Captain / Squad Zero",human:"Human",hollow
 const ORDER=["sr","captain","human","hollow","arrancar","quincy","na"];
 const ATT=["Technique","Heart","Power","Speed","Mind"];
 let sk=null,skOk=false,TW=null;
-fetch("senkaimon_towers.json").then(r=>r.json()).then(j=>{TW=j;skRender()}).catch(()=>{TW=false;skRender()});
+fetch("senkaimon_towers.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{TW=j;skRender()}).catch(()=>{TW=false;skRender()});
 function skSave(tower,att,n,label){
   if(!db||!skOk){say("Saved data is not available yet");return}
   const next=structuredClone(sk||{});next[tower]=next[tower]||{};
@@ -738,7 +738,7 @@ $("rq").oninput=apply;
 
 /* ---------- start ---------- */
 (async()=>{
-  fetch("units.json").then(r=>r.json()).then(list=>{units=list;filters();build();apply();if(db)bindEdits()}).catch(()=>{$("rcount").textContent="The unit list did not load. Reload the page."});
+  fetch("units.json",{cache:"no-cache"}).then(r=>r.json()).then(list=>{units=list;filters();build();apply();if(db)bindEdits()}).catch(()=>{$("rcount").textContent="The unit list did not load. Reload the page."});
   skRender();accRender();gqRender();
   db=(window.claude&&window.claude.use)?await window.claude.use("db"):ghStore();
   tokenCard();
