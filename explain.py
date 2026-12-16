@@ -1,5 +1,6 @@
 """Writes a 'why' block onto every unit of the roster page data: python3 explain.py units.json"""
 import json, re, sys
+from datetime import date
 from collections import defaultdict
 from pathlib import Path
 import kit
@@ -56,11 +57,58 @@ def skill_lines(c):
     return out
 
 
+LN_ATT = {"tech": 1, "heart": 2, "power": 3, "speed": 4, "mind": 5}
+LN_ROTA = {"squad_zero": "Squad Zero", "no_affiliation": "No Affiliation", "stern_ritter": "Stern Ritter", "quincy": "Quincy", "espada": "Espada", "arrancar": "Arrancar",
+           "hollow": "Hollow", "human": "Human", "captain": "Captain", "shinigami": "Shinigami"}
+
+
+def las_noches():
+    """Las Noches damage ranking (real tested teams, same gear for everyone) -> per-unit evidence text, keyed by benchmark id."""
+    path = OUT / "lasnoches.json"
+    if not path.exists():
+        return {}, set(), 0, set()
+    rows = json.loads(path.read_text())["rows"]
+    bench = [u for u in json.loads((OUT / "benchmark.json").read_text()) if u.get("released")]
+    days = lambda a, b: abs((date.fromisoformat(a[:10]) - date.fromisoformat(b[:10])).days)
+    score = lambda x: (x["SA1"] + x["SA2"] + x["SA3"]) / 3
+    top = {}
+    for x in rows:
+        if x["sm"] == 5:
+            top.setdefault((x["affiliation"], x["range"]), []).append(x)
+    for v in top.values():
+        v.sort(key=score, reverse=True)
+    evidence, listed = {}, set()
+    for x in rows:
+        cands = [u for u in bench if u["name"].split()[0].lower() == x["name"].split()[0].lower() and u["element"] == LN_ATT[x["attribute"]] and days(u["released"], x["released"]) <= 4]
+        if not cands:
+            continue
+        u = min(cands, key=lambda u: days(u["released"], x["released"]))
+        listed.add(u["id"])
+        if x["sm"] != 5:
+            continue
+        group = top[(x["affiliation"], x["range"])]
+        pos = next(i for i, g in enumerate(group) if g is x) + 1
+        place = f"#{pos} of {len(group)} in {LN_ROTA.get(x['affiliation'], x['affiliation'])} {x['range']} (5/5)"
+        if pos == 1 and len(group) > 1:
+            place += f", {score(x) / score(group[1]):.2f}x the next unit"
+        elif pos > 1:
+            place += f", {100 * score(x) / score(group[0]):.0f}% of the leader's damage"
+        evidence.setdefault(u["id"], []).append(place)
+    names = {s["name"].split()[0].lower() for x in rows for s in x["support"] if s} | {x["name"].split()[0].lower() for x in rows}
+    return evidence, listed, len(rows), names
+
+
+def las_noches_safe():
+    got = las_noches()
+    return got if len(got) == 4 else ({}, set(), 0, set())
+
+
 def main(path):
     chars = json.loads((OUT / "characters.json").read_text())
     bench = {u["id"]: u for u in json.loads((OUT / "benchmark.json").read_text())}
     calls = json.loads((OUT / "my_calls.json").read_text())
     scores = kit.score(chars)
+    ln_evidence, ln_listed, ln_rows, ln_names = las_noches_safe()
     hits = defaultdict(lambda: defaultdict(list))
     for l in json.loads((OUT / "gq_rank.json").read_text())["lists"]:
         top = max((r["dps"] or 0 for r in l["rows"]), default=0)
@@ -105,6 +153,14 @@ def main(path):
         why.append(["Guild Quest", "; ".join(f"vs {w}: best {max(v)}% of top damage, ranked {len(v)} wk" for w, v in best) or "never ranked, so this is an estimate"])
         if b["towers"]:
             why.append(["Senkaimon", ", ".join(re.sub(r"\((\w+) \((\d+) stages?\)?", lambda m: f"({m[1]}): {m[2]} stage{'s' if m[2] != '1' else ''}", t) for t in b["towers"])])
+        if ln_rows:
+            if i in ln_evidence:
+                why.append(["Las Noches", "; ".join(ln_evidence[i][:3]) + " (real tested teams, same gear for all)"])
+            elif i in ln_listed:
+                why.append(["Las Noches", "Listed as a damage dealer, only at lower Special Move levels"])
+            elif not b["resurrected"] and (b["tier"] in "SA"):
+                first = b["name"].split()[0].lower()
+                why.append(["Las Noches", "Not in its damage ranking" + (" and never used as a support in its tested teams" if first not in ln_names else " (the character appears in other versions)") + "; it lists only about 43 top damage dealers"])
         why.append(["Kit (not in rating)", f"damage {round(k['damage'])} · survival {round(k['survival'])} · utility {round(k['utility'])}"])
         why.append(["Skills", " · ".join(skill_lines(c))])
         u["why"] = why
