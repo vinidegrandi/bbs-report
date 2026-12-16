@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soul Report</title>
 <meta name="claude:search" content="A personal Bleach Brave Souls control room with four pages: the daily report with summon verdicts and banner art, an account page for orbs, tickets and banner steps, a roster of every 6-star unit with icons and filters, and a Senkaimon progress grid. Dark, manga-styled, works on desktop and phone.">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* ink black, shihakusho panels, reiatsu orange; a top menu over four pages; narrow reading column for the report, wide grids for the tools */
-:root{color-scheme:dark;--ink:#0d0d10;--panel:#17171c;--line:#2c2c35;--paper:#f3efe6;--mute:#9c98a3;--fire:#ff7a1a;--gold:#f2c14e;--violet:#b48cff;--blue:#6fb3ff;--good:#6bd49a;
---head:'Shippori Mincho B1',Georgia,serif;--body:Barlow,system-ui,sans-serif;--navh:46px}
+:root{color-scheme:dark;--ink:#09090d;--panel:#14141a;--panel2:#1a1a22;--line:#2a2a34;--paper:#f3efe6;--mute:#a09cab;--fire:#ff6a2b;--gold:#e9b84a;--violet:#b394ff;--blue:#7fb7ff;--good:#5fd0a5;--rose:#ff7a92;--slate:#8791a8;
+--head:'Shippori Mincho B1',Georgia,serif;--body:Barlow,system-ui,sans-serif;--cond:'Barlow Condensed',Barlow,sans-serif;--navh:60px;--cut:14px}
 *{box-sizing:border-box}
 html{scroll-padding-top:60px}
-body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.4 var(--body)}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 h2{font:800 20px var(--head);border-bottom:2px solid var(--paper);padding-bottom:4px;margin-bottom:10px}
 img{max-width:100%;display:block}
@@ -24,10 +24,6 @@ button:hover{border-color:var(--paper)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--fire);outline-offset:1px}
 button:disabled,input:disabled{opacity:.45;cursor:default}
 button[aria-pressed="true"]{background:var(--fire);color:#111;border-color:var(--fire);font-weight:700}
-nav#top{position:sticky;top:0;z-index:6;height:var(--navh);display:flex;align-items:center;gap:4px;padding:0 10px;background:var(--ink);border-bottom:2px solid var(--paper);overflow-x:auto}
-nav#top b{font:800 18px var(--head);margin-right:12px;white-space:nowrap}
-nav#top a{color:var(--mute);text-decoration:none;padding:8px 12px;white-space:nowrap;font-weight:600;border-bottom:3px solid transparent}
-nav#top a[aria-current="page"]{color:var(--paper);border-bottom-color:var(--fire)}
 .view{margin:0 auto;padding:16px 16px 40px}
 .narrow{max-width:640px}
 .wide{max-width:1120px}
@@ -37,12 +33,12 @@ nav#top a[aria-current="page"]{color:var(--paper);border-bottom-color:var(--fire
 </style>
 </head>
 <body>
-<nav id="top" aria-label="Pages"><b>Soul Report</b>
-<a id="n-today" href="#today">Today</a><a id="n-guild" href="#guild">Guild Quest</a><a id="n-account" href="#account">Account</a><a id="n-roster" href="#roster">Roster</a><a id="n-senkaimon" href="#senkaimon">Senkaimon</a></nav>
+<header id="mast"><a class="brand" href="#today" aria-label="Soul Report, today"><span class="seal" aria-hidden="true">魂</span><span class="bt"><b>Soul Report</b><small>Brave Souls advisor</small></span></a>
+<nav id="top" aria-label="Pages"><a id="n-today" href="#today"><i aria-hidden="true">今日</i>Today</a><a id="n-guild" href="#guild"><i aria-hidden="true">戦</i>Guild Quest</a><a id="n-account" href="#account"><i aria-hidden="true">帳</i>Account</a><a id="n-roster" href="#roster"><i aria-hidden="true">名簿</i>Roster</a><a id="n-senkaimon" href="#senkaimon"><i aria-hidden="true">穿界門</i>Senkaimon</a></nav></header>
 <div id="status" role="status" aria-live="polite"></div>
 
 <!-- TODAY: the daily report, rewritten every morning from data.json -->
-<main id="v-today" class="view narrow" style="display:flex;flex-direction:column;gap:22px">
+<main id="v-today" class="view today">
 <style>
 .hero{border:2px solid var(--paper);background:var(--panel);border-top:6px solid var(--fire);padding:16px}
 .hero .top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
@@ -90,7 +86,7 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
 .role{margin-left:auto;font:800 14px var(--head);color:var(--fire);text-align:right}
 </style>
 <section class="hero">
-<div class="top"><span>Soul Report</span><span id="asof"></span></div>
+<div class="top"><span class="kicker" style="margin:0"><i>今日</i>Today's briefing</span><span id="asof"></span></div>
 <h1 id="headline">Loading today's report</h1>
 <p id="sub"></p>
 <div class="plan" id="plan"></div>
@@ -124,7 +120,7 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
 .gticks button{padding:9px 14px}
 .gtally{color:var(--mute);font-size:13px}
 </style>
-<h2>Guild Quest</h2>
+<div class="kicker"><i>戦</i>Nightmare, every window</div><h2>Guild Quest</h2>
 <p class="mute" style="margin-bottom:12px">Always Nightmare. Windows run Monday 12:00 to Thursday 12:00 and Thursday 12:00 to Saturday 12:00 (São Paulo). Ticking the reward adds its 90 orbs to your count, and unticking takes them back.</p>
 <div class="cards" id="gwins"></div>
 <p class="gtally" id="gtally" style="margin-top:12px"></p>
@@ -148,7 +144,7 @@ label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .empty{color:var(--mute);font-size:13px}
 .span2{grid-column:1/-1}
 </style>
-<h2>Account</h2>
+<div class="kicker"><i>帳</i>Your ledger</div><h2>Account</h2>
 <div class="cards">
 <article class="card"><h3>Spirit Orbs</h3>
 <div class="big" id="orbsNow">...</div><div class="mute" id="orbsAt"></div><div class="mute" id="orbsOut"></div>
@@ -194,6 +190,7 @@ label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 #rwhy b{display:block;color:var(--mute);font-size:11px}
 </style>
 <div id="rhead">
+<div class="kicker" style="margin:0 0 6px"><i>名簿</i>Every 6★ unit</div>
 <input id="rq" type="search" placeholder="Search name or version" aria-label="Search the roster" autocomplete="off">
 <div class="rrow" id="fOwn"></div><div class="rrow" id="fTier"></div><div class="rrow" id="fAtt"></div>
 <div id="rcount"></div>
@@ -225,11 +222,142 @@ label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .tower .sum{display:flex;justify-content:space-between;align-items:baseline}
 .tower .sum b{font:800 18px var(--head)}
 </style>
-<h2>Senkaimon towers</h2>
+<div class="kicker"><i>穿界門</i>Six towers, five attributes</div><h2>Senkaimon towers</h2>
 <p class="mute" style="margin-bottom:12px">Tap the stage number you have cleared up to in each attribute. Tap the same number again to take one back.</p>
 <div class="cards" id="towers"></div>
 </main>
 
+<style id="skin">
+/* ---------- SKIN: ink, paper grain, reiatsu glow, chamfered panels (the cut corner echoes the octagonal unit portraits) ---------- */
+body{background:
+  radial-gradient(900px 420px at 12% -8%,rgba(255,106,43,.17),transparent 62%),
+  radial-gradient(800px 460px at 100% 4%,rgba(127,183,255,.09),transparent 60%),
+  linear-gradient(#0a0a0e,#08080b) fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+main,#mast{position:relative;z-index:1}
+/* masthead */
+#mast{position:sticky;top:0;z-index:7;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;
+  background:linear-gradient(rgba(9,9,13,.96),rgba(9,9,13,.88));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#mast::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--fire),rgba(255,106,43,0) 38%)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--paper);text-decoration:none;min-width:0}
+.seal{width:34px;height:34px;display:grid;place-items:center;background:var(--fire);color:#150a04;font:800 20px/1 var(--head);transform:rotate(-4deg);
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.bt{display:flex;flex-direction:column;line-height:1}
+.bt b{font:800 21px/1 var(--head);letter-spacing:.01em;white-space:nowrap}
+.bt small{font:600 10px/1 var(--cond);letter-spacing:.28em;text-transform:uppercase;color:var(--mute);margin-top:5px;white-space:nowrap}
+nav#top{display:flex;gap:2px;align-items:stretch;height:100%}
+nav#top a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:0 13px;color:var(--mute);text-decoration:none;font:600 13px/1 var(--body);letter-spacing:.04em;position:relative;white-space:nowrap}
+nav#top a i{font:500 10px/1 var(--head);font-style:normal;color:var(--slate);letter-spacing:.14em}
+nav#top a:hover{color:var(--paper)}
+nav#top a[aria-current="page"]{color:var(--paper)}
+nav#top a[aria-current="page"] i{color:var(--fire)}
+nav#top a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--fire);box-shadow:0 0 14px 1px rgba(255,106,43,.7)}
+/* page frame */
+.view{padding:26px 20px 60px}
+.kicker{display:flex;align-items:center;gap:9px;font:600 11px/1 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.kicker i{font:800 15px/1 var(--head);font-style:normal;letter-spacing:.06em;color:var(--fire);padding-right:9px;border-right:1px solid var(--line)}
+h2{font:800 24px/1.15 var(--head);border:0;padding:0;margin:0 0 14px;display:flex;align-items:center;gap:12px;letter-spacing:.01em}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+main > section > h2::before{content:"";width:6px;height:22px;background:var(--sec,var(--paper));clip-path:polygon(0 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%)}
+/* surfaces */
+.card,.ban,.gwin,.task,.pick,.gpick,#rsheet,.hero{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.card,.gwin{border-top:1px solid var(--line);box-shadow:inset 3px 0 0 var(--sec,var(--fire))}
+.card h3,.gwin h3,.ban h3{font:800 18px/1.2 var(--head)}
+button,input,select{border-radius:0;background:#101015;border:1px solid var(--line)}
+button:hover{border-color:var(--paper);background:#16161d}
+button[aria-pressed="true"]{background:var(--fire);border-color:var(--fire);color:#160a04}
+/* section colour coding on Today */
+#s-today{--sec:var(--paper)}#s-now{--sec:var(--rose)}#s-gq{--sec:var(--blue)}#s-news{--sec:var(--gold)}
+#s-banners{--sec:var(--fire)}#s-events{--sec:var(--good)}#s-orbs{--sec:var(--gold)}#s-unv{--sec:var(--slate)}
+#s-today li::marker{color:var(--fire)}
+/* hero */
+.hero{position:relative;overflow:hidden;border:1px solid #33333f;padding:22px 22px 20px;
+  background:radial-gradient(520px 220px at 0 0,rgba(255,106,43,.16),transparent 70%),linear-gradient(160deg,#1c1c25,#121217)}
+.hero::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--fire),var(--gold) 55%,transparent)}
+.hero::after{content:"魂";position:absolute;right:-8px;bottom:-46px;font:800 190px/1 var(--head);color:#fff;opacity:.035;pointer-events:none}
+.hero .top{align-items:center;font:500 12px var(--body)}
+.hero h1{font:800 clamp(28px,4.6vw,40px)/1.08 var(--head);margin:14px 0 8px;letter-spacing:.005em}
+.hero #sub{color:#cfcad6}
+.plan{margin-top:18px}
+.bar{height:8px;background:#23232c}
+.bar i:first-child{background:linear-gradient(90deg,var(--fire),#ff9a4a)!important}
+/* today lists and cards */
+.task{border-left:0;box-shadow:inset 3px 0 0 var(--line);padding:11px 14px;gap:14px}
+.task.hot{box-shadow:inset 3px 0 0 var(--rose);background:linear-gradient(160deg,rgba(255,122,146,.10),var(--panel))}
+.left{font:800 22px var(--head);min-width:58px}.hot .left{color:var(--rose)}
+.ban{margin-bottom:16px;--sec:var(--violet);box-shadow:inset 3px 0 0 var(--sec)}
+.ban .pad{padding:14px 16px 16px}
+.ban .art{aspect-ratio:3/1;filter:saturate(1.05)}
+.ban .tag{display:inline-block;font:600 10px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:#120a06;background:var(--sec);padding:4px 8px 3px;margin-bottom:8px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.ban p{margin-top:4px;color:#d9d5df}
+.k-summon{--sec:var(--fire)}.k-event{--sec:var(--gold)}.k-notice{--sec:var(--blue)}.k-reward{--sec:var(--good)}.k-news{--sec:var(--violet)}
+.ban.go{--sec:var(--fire);border-color:rgba(255,106,43,.45)}.ban.maybe{--sec:var(--gold)}.ban.skip{--sec:var(--slate)}
+.ban.go,.ban.maybe,.ban.skip{box-shadow:inset 3px 0 0 var(--sec)}
+.stamp{font:800 14px var(--head);letter-spacing:.08em;border-width:2px;padding:4px 11px;transform:rotate(-4deg);background:rgba(0,0,0,.25)}
+.units .u,.ru{border-width:1px}
+.units .u{border-color:var(--fire);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.pick,.gpick{clip-path:none;border-width:0 0 1px;background:none;border-bottom:1px solid var(--line)}
+.gpick{background:#0e0e13;border:1px solid var(--line);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.pick img,.gpick img{border:1px solid #3a3a46;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.role,.gpick .role{font:600 11px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--fire)}
+.chips span,.gwin .chips span{border:1px solid var(--line);background:#0f0f14;font:500 12px var(--body);letter-spacing:.02em;padding:4px 10px}
+#s-gq .chips span{border-color:rgba(127,183,255,.35)}
+.orow{padding:9px 0}
+.orow span:nth-child(2){color:var(--gold)}
+#picked{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+/* guild quest */
+.gwin{--sec:var(--blue)}.gwin.next{--sec:var(--violet)}
+.gwin h3{font:800 19px var(--head)}
+.gticks button{padding:11px 16px;font-weight:600}
+/* account */
+.cards > .card:nth-child(1){--sec:var(--fire)}.cards > .card:nth-child(2){--sec:var(--gold)}.cards > .card:nth-child(3){--sec:var(--blue)}.cards > .card:nth-child(4){--sec:var(--slate)}
+.big{font:800 54px/1 var(--head);color:var(--paper);text-shadow:0 0 28px rgba(255,106,43,.35)}
+#orbsOut{font-size:12.5px;line-height:1.5;margin-top:2px}
+/* senkaimon: one colour per tower */
+.tw-sr{--sec:#dfe4ee}.tw-human{--sec:var(--good)}.tw-arrancar{--sec:#e6dccb}.tw-quincy{--sec:var(--blue)}.tw-hollow{--sec:var(--violet)}.tw-captain{--sec:var(--gold)}
+.stages button.on{background:var(--sec,var(--good));border-color:var(--sec,var(--good));color:#0d0d11}
+.tower .sum b{font:800 20px var(--head)}
+/* roster: frame colour by tier */
+#rhead{background:linear-gradient(rgba(9,9,13,.97),rgba(9,9,13,.92));backdrop-filter:blur(6px);top:var(--navh);z-index:4;border-bottom:1px solid var(--line)}
+.ru{border:1px solid #2c2c36;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+.ru.t-S{border-color:var(--gold)}.ru.t-A{border-color:var(--violet)}.ru.t-B{border-color:var(--blue)}.ru.t-C{border-color:#4d6b63}
+.ru:hover{border-color:var(--paper)}
+#rsheet{border-top:3px solid var(--fire);clip-path:none}
+/* Today: two columns on desktop, wide cards in grids */
+.view.today{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px 34px;align-items:start}
+.view.today > .hero{max-width:none}
+@media (min-width:960px){
+  .view.today{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .view.today > .hero,.view.today > #picked{grid-column:1/-1}
+  .view.today > #s-banners,.view.today > #s-news,.view.today > #s-events{grid-column:1/-1}
+  #banners,#news,#events{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;align-items:start}
+  #banners .ban,#news .ban,#events .ban{margin:0}
+  .view.today > .hero{padding:30px 34px 28px}
+  .hero h1{max-width:26ch}
+  .plan{max-width:620px}
+}
+/* phone: masthead shrinks, the menu moves to a bottom bar */
+@media (max-width:720px){
+  :root{--navh:52px}
+  #mast{padding:0 14px;backdrop-filter:none;background:rgba(9,9,13,.97)}
+  .hero .top .kicker{white-space:nowrap;letter-spacing:.14em}
+  .hero .top{flex-wrap:wrap}
+  .bt small{display:none}
+  nav#top{position:fixed;left:0;right:0;bottom:0;height:58px;z-index:8;background:rgba(9,9,13,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);justify-content:space-around}
+  nav#top a{flex:1;padding:0 2px;font-size:11.5px}
+  nav#top a[aria-current="page"]::after{top:0;bottom:auto;left:22%;right:22%;height:3px}
+  .view{padding:18px 14px 84px}
+  #picked{bottom:66px}
+  #status{bottom:68px}
+  .hero{padding:18px 16px}
+  .hero::after{font-size:140px}
+  h2{font-size:21px}
+  .big{font-size:46px}
+}
+</style>
 <script>
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -309,6 +437,14 @@ function logAdd(kind,text){
 
 /* ---------- TODAY ---------- */
 let REPORT=null;
+function kindOf(n){
+  const t=((n.title||"")+" "+(n.text||"")).toLowerCase();
+  if(/summon|banner|lucky box|step up|gacha|glory/.test(t))return{id:"summon",label:"Summons"};
+  if(/maintenance|update|known issue|bug|fix|version/.test(t.slice(0,160)))return{id:"notice",label:"Notice"};
+  if(/conquest|event|quest|raid|senkaimon|tower|guild|challenge|co-op/.test(t))return{id:"event",label:"Event"};
+  if(/login|reward|orb|gift|bonus|campaign|ticket/.test(t))return{id:"reward",label:"Rewards"};
+  return{id:"news",label:"News"};
+}
 function tile(u){
   const full=u.name+" ("+u.ver+", "+u.att+") · tier "+u.tier+(u.sm?" · you have it, SM"+u.sm+(u.res&&u.stars==="Gold"?" in gold, not resurrected yet":""):" · not in your box");
   const b=el("button","u t-"+u.tier+(u.sm?" own":""));b.title=full;b.setAttribute("aria-label",full);
@@ -324,13 +460,14 @@ fetch("data.json").then(r=>r.json()).then(d=>{
   $("plan").append(el("div","mute",d.orbs.toLocaleString("en-US")+" orbs · "+(d.orbs-total).toLocaleString("en-US")+" left after both"),bar,rows);
   const show=(id,list)=>{$(id).hidden=!(list&&list.length);return list||[]};
   const units=list=>{const g=el("div","units");list.forEach(u=>g.append(tile(u)));return g};
-  const card=(n,box)=>{const c=el("article","ban");if(n.art)c.append(img(n.art,n.title,"art"));const p=el("div","pad");
-    p.append(el("h3","",n.title),el("p","",n.text));if(n.end)p.append(el("p","mute","ends "+day(n.end)+" ("+left(n.end)+")"));
+  const card=(n,box)=>{const k=kindOf(n),c=el("article","ban k-"+k.id);if(n.art)c.append(img(n.art,n.title,"art"));const p=el("div","pad");
+    p.append(el("span","tag",k.label),el("h3","",n.title),el("p","",n.text));if(n.end)p.append(el("p","mute","ends "+day(n.end)+" ("+left(n.end)+")"));
     if(n.units)p.append(units(n.units));c.append(p);$(box).append(c)};
   show("s-today",d.today).forEach(t=>$("today").append(el("li","",t)));
   show("s-now",d.expiring).filter(t=>new Date(t.end)>Date.now()).forEach(t=>{const h=(new Date(t.end)-Date.now())/36e5;const row=el("div","task"+(h<72?" hot":""));const body=el("div");body.style.flex="1";
     body.append(el("b","",t.what),el("span","mute",t.gain+" · ends "+day(t.end)));if(t.art)body.append(img(t.art,t.what));
     row.append(el("div","left",left(t.end)),body);$("now").append(row)});
+  $("s-now").hidden=!$("now").children.length;
   show("s-news",d.news).forEach(n=>card(n,"news"));
   show("s-events",d.events).forEach(n=>card(n,"events"));
   show("s-orbs",d.orbsLeft).forEach(o=>{const r=el("div","orow"),a=el("span","",o.what);a.append(el("div","mute",o.until));r.append(a,el("span","",o.amount));$("orbsleft").append(r)});
@@ -486,7 +623,7 @@ function skRender(){
   const box=$("towers");box.replaceChildren();
   for(const [key,name] of TOWERS){
     const data=(sk&&sk[key])||{};let total=0;
-    const c=el("article","card tower"),sum=el("div","sum");
+    const c=el("article","card tower tw-"+key),sum=el("div","sum");
     c.append(sum);
     for(const a of ATT){
       const n=data[a]||0;total+=n;
@@ -535,7 +672,7 @@ function apply(){
 function build(){
   const frag=document.createDocumentFragment();
   units.forEach((u,i)=>{
-    const b=el("button","ru");b.title=u.n+(u.v?" ("+u.v+")":"")+" · "+u.a;b.setAttribute("aria-label",b.title);
+    const b=el("button","ru t-"+(u.t||"x"));b.title=u.n+(u.v?" ("+u.v+")":"")+" · "+u.a;b.setAttribute("aria-label",b.title);
     const im=el("i");im.style.backgroundPosition=(i%30)/29*100+"% "+Math.floor(i/30)/29*100+"%";
     const tag=el("b","",u.t&&u.t!=="-"?u.t+(u.res?" R":""):""),sm=el("em");tag.hidden=!tag.textContent;
     b.append(im,tag,sm);b.onclick=()=>openUnit(i);tiles[i]=b;frag.append(b);paint(i);
