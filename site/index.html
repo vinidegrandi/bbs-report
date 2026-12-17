@@ -193,7 +193,7 @@ label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 </style>
 <div id="rhead">
 <div class="kicker" style="margin:0 0 6px"><i>名簿</i>Every 6★ unit</div>
-<input id="rq" type="search" placeholder="Search name or version" aria-label="Search the roster" autocomplete="off">
+<input id="rq" type="search" placeholder="Search name or version (searches all units)" aria-label="Search the roster" autocomplete="off">
 <div class="rrow" id="fOwn"></div><div class="rrow" id="fTier"></div><div class="rrow" id="fAtt"></div>
 <div id="rcount"></div>
 </div>
@@ -728,7 +728,7 @@ function apply(){
     const s=state(u);if(s.own)own++;
     if(u.t==="S"){allS++;if(s.own)ownS++}
     const tier=(!u.t||u.t==="-")?"Unranked":u.t;
-    const ok=(f.own==="All units"||(f.own==="Owned")===!!s.own)&&(f.tier==="All tiers"||f.tier===tier)&&(f.att==="All"||f.att===u.a)&&(!q||(u.n+" "+u.v).toLowerCase().includes(q));
+    const ok=(q||f.own==="All units"||(f.own==="Owned")===!!s.own)&&(f.tier==="All tiers"||f.tier===tier)&&(f.att==="All"||f.att===u.a)&&(!q||q.split(/\s+/).every(w=>(u.n+" "+u.v+" "+(u.lb||"")+" "+u.a).toLowerCase().includes(w)));
     tiles[i].hidden=!ok;if(ok)shown++;
   });
   $("rcount").textContent=shown+" shown · owned "+own+" of "+units.length+" · tier S "+ownS+" of "+allS;
@@ -736,7 +736,7 @@ function apply(){
 function build(){
   const frag=document.createDocumentFragment();
   units.forEach((u,i)=>{
-    const b=el("button","ru t-"+(u.t||"x"));b.title=u.n+(u.v?" ("+u.v+")":"")+" · "+u.a;b.setAttribute("aria-label",b.title);
+    const b=el("button","ru t-"+(u.t||"x"));b.title=u.n+((u.lb||u.v)?" ("+(u.lb||u.v)+")":"")+" · "+u.a;b.setAttribute("aria-label",b.title);
     const im=el("i");im.style.backgroundPosition=(i%30)/29*100+"% "+Math.floor(i/30)/29*100+"%";
     const tag=el("b","",u.t&&u.t!=="-"?u.t+(u.res?" R":""):""),sm=el("em");tag.hidden=!tag.textContent;
     b.append(im,tag,sm);b.onclick=()=>openUnit(i);tiles[i]=b;frag.append(b);paint(i);
@@ -748,7 +748,7 @@ function detail(){
   const u=units[cur],s=state(u);
   $("rpic").style.backgroundPosition=(cur%30)/29*100+"% "+Math.floor(cur/30)/29*100+"%";
   $("rname").textContent=u.n;
-  $("rinfo").textContent=[u.v||"Base version",u.a,u.s,u.t&&u.t!=="-"?"Tier "+u.t+(u.r!=null?" ("+u.r+"/100)":"")+(u.e?", no Guild Quest ranking yet":""):"",u.md?"Modes: "+u.md:"",u.res?"Resurrected":"",u.lk?"Link value: "+u.lk:"",u.k?"Killer: "+u.k:"",u.g,u.d].filter(Boolean).join(" · ");
+  $("rinfo").textContent=[u.lb||u.v||"Base version",u.a,u.s,u.t&&u.t!=="-"?"Tier "+u.t+(u.r!=null?" ("+u.r+"/100)":"")+(u.e?", no Guild Quest ranking yet":""):"",u.md?"Modes: "+u.md:"",u.res?"Resurrected":"",u.lk?"Link value: "+u.lk:"",u.k?"Killer: "+u.k:"",u.g,u.d].filter(Boolean).join(" · ");
   $("rwhy").replaceChildren();
   for(const [label,text] of u.why||[]){const p=el("p"),h=el("b","",label);p.append(h,text);$("rwhy").append(p)}
   chips($("sOwn"),[["Yes",true],["No",false]],()=>!!state(u).own,v=>rSave({own:v}));
