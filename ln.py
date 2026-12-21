@@ -8,6 +8,7 @@ from pathlib import Path
 ATT = {"tech": 1, "heart": 2, "power": 3, "speed": 4, "mind": 5}
 ROTA = {"squad_zero": "Squad Zero", "no_affiliation": "No Affiliation", "stern_ritter": "Stern Ritter", "quincy": "Quincy", "espada": "Espada", "arrancar": "Arrancar",
         "hollow": "Hollow", "human": "Human", "captain": "Captain", "shinigami": "Shinigami"}
+ALIAS = {"nnoitra": "Nnoitora", "ichibei": "Ichibe"}  # Las Noches spelling -> spelling in data/characters.json
 CAP = 60          # Guild Quest score of a unit that Las Noches never uses (neither as damage dealer nor support)
 FRESH_DAYS = 21   # a unit this new may simply not be tested yet
 RATE = Path("data/ln_rating_on").exists()  # Las Noches shapes the Guild Quest score only while this flag file exists (the user decides)
@@ -27,7 +28,11 @@ def damage(x):
 
 def load(path="data/lasnoches.json"):
     p = Path(path)
-    return json.loads(p.read_text())["rows"] if p.exists() else []
+    rows = json.loads(p.read_text())["rows"] if p.exists() else []
+    for x in rows:
+        for unit in (x, *(s for s in x["support"] if s)):
+            unit["name"] = ALIAS.get(unit["name"].lower(), unit["name"])
+    return rows
 
 
 def analyse(chars, rows=None):

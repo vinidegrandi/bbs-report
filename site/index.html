@@ -392,7 +392,27 @@ function ghStore(){
   const REPO="vinidegrandi/bbs-report",PATH="site/state.json",API="https://api.github.com/repos/"+REPO+"/contents/"+PATH;
   const tok=()=>{try{return localStorage.getItem("ghtoken")||""}catch(e){return""}};
   const hdr=raw=>{const h={Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json"};if(tok())h.Authorization="Bearer "+tok();return h};
-  let docs={},ready=false,failed=false,watchers=[],pending={},timer=0,waiters=[];
+  /* pending = changes not sent yet, sending = the batch on its way to GitHub. Both always sit on top of what GitHub returns,
+     so a tap never disappears from the screen while an earlier one is being saved. */
+  let docs={},ready=false,failed=false,watchers=[],pending={},sending=null,timer=0,waiters=[];
+  /* unsaved changes also live in this browser, with the version they were made on, in case the page closes too soon */
+  const KEEP="ghunsaved",base={};
+  const keep=()=>{try{const all={...sending,...pending},ks=Object.keys(all);
+    if(ks.length)localStorage.setItem(KEEP,JSON.stringify(ks.map(k=>[k,all[k],base[k]??null])));else localStorage.removeItem(KEEP)}catch(e){}};
+  const stable=v=>JSON.stringify(v,(k,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort()):x);
+  function restore(){
+    let list=[];try{list=JSON.parse(localStorage.getItem(KEEP)||"[]")}catch(e){}
+    if(!list.length||!tok())return;
+    let lost=0;
+    for(const [k,data,was] of list){
+      if(k in pending)continue;
+      if(stable(docs[k]??null)===stable(was)){base[k]=was;pending[k]=data;docs[k]=data}
+      else if(stable(docs[k])!==stable(data))lost++;  // changed on another device since: keep the newer version
+    }
+    keep();
+    if(Object.keys(pending).length)later();
+    if(lost)say("Some unsaved changes were older than the saved data and were dropped.");
+  }
   const snapDoc=p=>({metadata:{fromCache:false},exists:p in docs,data:()=>docs[p]});
   const snapCol=(name,w)=>{let ids=Object.keys(docs).filter(k=>k.startsWith(name+"/")).map(k=>({id:k.slice(name.length+1),data:()=>docs[k]}));
     if(w.ord)ids.sort((a,b)=>{const x=a.data()[w.ord],y=b.data()[w.ord];return(x<y?-1:x>y?1:0)*(w.dir==="desc"?-1:1)});
@@ -404,33 +424,48 @@ function ghStore(){
     try{
       const r=await fetch(API+"?ref=main&t="+Date.now(),{headers:hdr(true),cache:"no-store"});
       if(!r.ok)throw new Error("HTTP "+r.status);
-      const j=await r.json();docs=j.docs||{};ready=true;fire();
+      const j=await r.json();docs={...j.docs,...sending,...pending};if(!ready){ready=true;restore()}fire();
     }catch(e){failed=true;for(const w of watchers)w.err&&w.err(e)}
   }
+  const later=()=>{clearTimeout(timer);timer=setTimeout(flush,1200)};
   async function flush(){
-    const mine=waiters;waiters=[];
+    clearTimeout(timer);timer=0;
+    if(sending||!Object.keys(pending).length)return;  // one save at a time; what arrives meanwhile goes in the next one
+    const mine=waiters;waiters=[];sending=pending;pending={};
+    let error=null,saved=false;
     try{
       if(!tok())throw new Error("Add your GitHub token on the Account page to save changes.");
-      for(let t=0;t<4;t++){
-        const g=await fetch(API+"?ref=main&t="+Date.now(),{headers:hdr(false),cache:"no-store"});
-        if(!g.ok)throw new Error("GitHub said "+g.status);
-        const meta=await g.json(),remote=JSON.parse(un(meta.content)||"{}");
-        const next=remote.docs||{};Object.assign(next,pending);
-        const logs=Object.keys(next).filter(k=>k.startsWith("log/")).sort();
-        for(const k of logs.slice(0,Math.max(0,logs.length-150)))delete next[k];
-        const body={message:"site: update saved data",content:utf(JSON.stringify({docs:next})),sha:meta.sha,branch:"main"};
-        const p=await fetch(API,{method:"PUT",headers:{...hdr(false),"Content-Type":"application/json"},body:JSON.stringify(body)});
-        if(p.ok){pending={};docs=next;fire();mine.forEach(w=>w.ok());return}
-        if(p.status!==409&&p.status!==422)throw new Error("GitHub said "+p.status);
+      for(let t=0;t<4&&!saved;t++){
+        if(t)await new Promise(z=>setTimeout(z,800*t));
+        let g,p;
+        try{
+          g=await fetch(API+"?ref=main&t="+Date.now(),{headers:hdr(false),cache:"no-store"});
+          if(!g.ok){error=new Error("GitHub said "+g.status);if(g.status<500)break;continue}
+          const meta=await g.json(),remote=JSON.parse(un(meta.content)||"{}");
+          const next={...remote.docs,...sending};
+          const logs=Object.keys(next).filter(k=>k.startsWith("log/")).sort();
+          for(const k of logs.slice(0,Math.max(0,logs.length-150)))delete next[k];
+          const body={message:"site: update saved data",content:utf(JSON.stringify({docs:next})),sha:meta.sha,branch:"main"};
+          p=await fetch(API,{method:"PUT",headers:{...hdr(false),"Content-Type":"application/json"},body:JSON.stringify(body)});
+          if(p.ok){saved=true;for(const k in sending)if(k in pending)base[k]=sending[k];else delete base[k];docs={...next,...pending}}
+          else{error=new Error("GitHub said "+p.status);if(p.status!==409&&p.status!==422&&p.status<500)break}
+        }catch(e){error=e}  // connection dropped: try again
       }
-      throw new Error("Could not save after several tries");
-    }catch(e){pending={};load();mine.forEach(w=>w.no(e))}
+    }catch(e){error=e}
+    sending=null;
+    if(saved){keep();fire();mine.forEach(w=>w.ok())}
+    else{pending={};waiters.splice(0).concat(mine).forEach(w=>w.no(error));for(const k in base)delete base[k];keep();load()}
+    if(Object.keys(pending).length&&!timer)later();
   }
-  const set=(path,data)=>new Promise((ok,no)=>{docs[path]=data;pending[path]=data;fire();waiters.push({ok,no});clearTimeout(timer);timer=setTimeout(flush,1200)});
+  const set=(path,data)=>new Promise((ok,no)=>{if(!(path in pending)&&!(sending&&path in sending))base[path]=docs[path]??null;
+    docs[path]=data;pending[path]=data;keep();fire();waiters.push({ok,no});later()});
   const view=(col,o)=>({limit:n=>view(col,{...o,lim:n}),orderBy:(f,d)=>view(col,{...o,ord:f,dir:d}),
     onSnapshot:(cb,err)=>{const w={col,cb,err,...o};watchers.push(w);if(ready)cb(snapCol(col,w));else if(failed&&err)err(new Error("load"))}});
   load();
-  addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!Object.keys(pending).length&&!timer)load()});
+  addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden")flush();
+    else if(!Object.keys(pending).length&&!sending)load();
+  });
   return{
     isGit:true,hasToken:()=>!!tok(),setToken:t=>{try{if(t)localStorage.setItem("ghtoken",t);else localStorage.removeItem("ghtoken")}catch(e){}},
     doc:path=>({set:d=>set(path,d),onSnapshot:(cb,err)=>{const w={path,cb,err};watchers.push(w);if(ready)cb(snapDoc(path));else if(failed&&err)err(new Error("load"))}}),
@@ -440,7 +475,9 @@ function ghStore(){
 
 /* ---------- saved data (database) ---------- */
 let db=null,canWrite=false,chain=Promise.resolve();
-const queue=fn=>{chain=chain.then(fn).then(()=>say("Saved"),()=>say("That change was not saved. Reload and try again."))};
+const queue=fn=>{
+  if(db&&db.isGit){say("Saving...");fn().then(()=>say("Saved"),e=>say("That change was not saved. "+(e&&e.message||"Try again.")));return}  // ghStore groups the changes itself
+  chain=chain.then(fn).then(()=>say("Saved"),()=>say("That change was not saved. Reload and try again."))};
 function logAdd(kind,text){
   if(!db)return;const t=new Date().toISOString();
   queue(()=>db.collection("log").doc(t.replace(/\D/g,"")+Math.random().toString(36).slice(2,5)).set({t,kind,text}));
@@ -537,7 +574,7 @@ function gqWindows(now=Date.now()){
   /* São Paulo is UTC-3 all year now, so 12:00 there is 15:00 UTC */
   const out=[],base=new Date(now);base.setUTCHours(15,0,0,0);
   const mon=new Date(base);mon.setUTCDate(mon.getUTCDate()-((mon.getUTCDay()+6)%7));
-  for(let w=-1;w<=3;w++){
+  for(let w=-1;w<=6;w++){
     const m=mon.getTime()+w*7*864e5;
     out.push({start:m,end:m+3*864e5},{start:m+3*864e5,end:m+5*864e5});
   }
@@ -612,13 +649,16 @@ function accSave(mutator,logText){
 }
 function outlook(a){
   if(a.orbs==null)return "";
-  const end=new Date("2027-01-01T03:00:00Z").getTime(),now=Date.now();
+  /* to the end of this month in São Paulo (03:00 UTC on the 1st); in its last week, to the end of the next one */
+  const now=Date.now(),sp=new Date(now-3*36e5),monthEnd=n=>Date.UTC(sp.getUTCFullYear(),sp.getUTCMonth()+n,1,3);
+  const end=monthEnd(1)-now<7*864e5?monthEnd(2):monthEnd(1);
+  const until=new Date(end-864e5).toLocaleString("en-US",{month:"short",day:"numeric",timeZone:"America/Sao_Paulo"});
   const open=gqWindows(now).filter(w=>w.end>now&&w.start<end&&!(gqs&&gqs.claimed&&gqs.claimed[iso(w.start)]));
   const gq=open.length*GQ_REWARD;
-  let login=0;const o=REPORT&&REPORT.orbsLeft&&REPORT.orbsLeft.find(x=>/December login/i.test(x.what));
+  let login=0;const o=REPORT&&REPORT.orbsLeft&&REPORT.orbsLeft.find(x=>/login/i.test(x.what));
   if(o){const m=String(o.amount).match(/\d+/);if(m)login=+m[0]}
   const sure=a.orbs+gq,top=sure+login;
-  return "Estimate for Dec 31, from known income only: "+fmt(sure)+(login?" to "+fmt(top):"")+" ("+open.length+" Guild Quest rewards of "+GQ_REWARD+(login?", December login up to "+login:"")+"). Events and one-time clears are not counted.";
+  return "Estimate for "+until+", from known income only: "+fmt(sure)+(login?" to "+fmt(top):"")+" ("+open.length+" Guild Quest rewards of "+GQ_REWARD+(login?", login bonuses up to "+login:"")+"). Events and one-time clears are not counted.";
 }
 function accRender(){
   const a=acct||{};
