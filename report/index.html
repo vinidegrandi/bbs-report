@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soul Report</title>
-<meta name="claude:search" content="A personal Bleach Brave Souls control room with four pages: the daily report with summon verdicts and banner art, an account page for orbs, tickets and banner steps, a roster of every 6-star unit with icons and filters, and a Senkaimon progress grid. Dark, manga-styled, works on desktop and phone.">
+<meta name="claude:search" content="A personal Bleach Brave Souls control room with six pages: the daily briefing, Guild Quest teams, summon verdicts with banner art, an account page for orbs, tickets and banner steps, a roster of every 6-star unit with icons and filters, and a Senkaimon progress grid. Dark, manga-styled, works on desktop and phone.">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* ink black, shihakusho panels, reiatsu orange; a top menu over four pages; narrow reading column for the report, wide grids for the tools */
@@ -34,7 +34,7 @@ button[aria-pressed="true"]{background:var(--fire);color:#111;border-color:var(-
 </head>
 <body>
 <header id="mast"><a class="brand" href="#today" aria-label="Soul Report, today"><span class="seal" aria-hidden="true">魂</span><span class="bt"><b>Soul Report</b><small>Brave Souls advisor</small></span></a>
-<nav id="top" aria-label="Pages"><a id="n-today" href="#today"><i aria-hidden="true">今日</i>Today</a><a id="n-guild" href="#guild"><i aria-hidden="true">戦</i>Guild Quest</a><a id="n-account" href="#account"><i aria-hidden="true">帳</i>Account</a><a id="n-roster" href="#roster"><i aria-hidden="true">名簿</i>Roster</a><a id="n-senkaimon" href="#senkaimon"><i aria-hidden="true">穿界門</i>Senkaimon</a></nav></header>
+<nav id="top" aria-label="Pages"><a id="n-today" href="#today"><i aria-hidden="true">今日</i>Today</a><a id="n-guild" href="#guild"><i aria-hidden="true">戦</i>Guild Quest</a><a id="n-summons" href="#summons"><i aria-hidden="true">召喚</i>Summons</a><a id="n-account" href="#account"><i aria-hidden="true">帳</i>Account</a><a id="n-roster" href="#roster"><i aria-hidden="true">名簿</i>Roster</a><a id="n-senkaimon" href="#senkaimon"><i aria-hidden="true">穿界門</i>Senkaimon</a></nav></header>
 <div id="status" role="status" aria-live="polite"></div>
 
 <!-- TODAY: the daily report, rewritten every morning from data.json -->
@@ -78,8 +78,8 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
 .units .u em{bottom:0;right:0;background:var(--fire);color:#111}
 .units .u.own em{background:#000c;color:var(--paper)}
 .t-S b{background:var(--gold)!important;color:#111!important}.t-A b{background:var(--violet)!important;color:#111!important}.t-B b{background:var(--blue)!important;color:#111!important}
-#picked{position:sticky;bottom:8px;background:var(--paper);color:#111;padding:8px 10px;font-weight:600}
-#picked:empty{display:none}
+.picked{position:sticky;bottom:8px;background:var(--paper);color:#111;padding:8px 10px;font-weight:600}
+.picked:empty{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chips span{border:1px solid var(--line);padding:2px 9px;font-size:13px}
 .pick{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -95,14 +95,20 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
 </section>
 <section id="s-today"><h2>Today</h2><ul id="today"></ul></section>
 <section id="s-now"><h2>Before it expires</h2><div class="now" id="now"></div></section>
-<section id="s-gq"><h2>Guild Quest teams</h2><div id="gq"></div></section>
+<a id="sumlink" class="task" href="#summons" hidden></a>
 <section id="s-news"><h2>New</h2><div id="news"></div></section>
-<section id="s-banners"><h2>Banners</h2><p class="mute" style="margin-bottom:10px">Orange frame: you don't have it. Faded: you own it (SM level). Tap a unit for its name.</p><div id="banners"></div></section>
-<section id="s-events"><h2>Events and rewards</h2><div id="events"></div></section>
-<section id="s-orbs"><h2>Orbs you can still earn</h2><div id="orbsleft"></div></section>
-<section id="s-unv"><h2>Not verified</h2><ul id="unverified" class="mute"></ul></section>
-<p id="picked" aria-live="polite"></p>
-<p class="mute">Tiers for new units come from current rankings and can change.</p>
+<details id="s-events" class="fold"><summary>Events and rewards <span class="mute" id="evcount"></span></summary><div id="events"></div></details>
+<details id="s-unv" class="fold"><summary>Not verified <span class="mute" id="unvcount"></span></summary><ul id="unverified" class="mute"></ul></details>
+<p class="picked" aria-live="polite"></p>
+</main>
+
+<!-- SUMMONS -->
+<main id="v-summons" class="view wide" hidden>
+<div class="kicker"><i>召喚</i>Worth your orbs or not</div><h2>Summons</h2>
+<p class="mute" style="margin-bottom:14px">Orange frame: you don't have it. Faded: you own it (SM level). Tap a unit for its name.</p>
+<div id="banners"></div><p class="empty" id="nobanners" hidden>No banners in today's report.</p>
+<p class="mute" style="margin-top:14px">Tiers for new units come from current rankings and can change.</p>
+<p class="picked" aria-live="polite"></p>
 </main>
 
 <!-- GUILD QUEST -->
@@ -158,6 +164,7 @@ label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 <p class="mute">Tickets stay after their banner ends. Tap Used when you spend one.</p></article>
 <article class="card"><h3>Banner steps</h3><div id="steps"></div>
 <div class="inline"><input id="sName" autocomplete="off" placeholder="Banner"><input id="sNum" inputmode="numeric" class="n" style="max-width:70px" placeholder="Step"><button id="sAdd">Add</button></div></article>
+<article class="card span2" id="s-orbs"><h3>Orbs you can still earn</h3><div id="orbsleft"></div></article>
 <article class="card span2" id="tokCard" hidden><h3>Saving to GitHub</h3><p class="mute" id="tokInfo"></p><div class="inline"><input id="tokIn" type="password" autocomplete="off" placeholder="GitHub token (fine-grained, this repo only, Contents: read and write)"><button id="tokSet">Save token</button><button id="tokClear">Remove</button></div></article>
 <article class="card span2"><h3>Recent changes</h3><div id="log"><p class="empty">Loading...</p></div></article>
 </div>
@@ -278,8 +285,8 @@ button,input,select{border-radius:0;background:#101015;border:1px solid var(--li
 button:hover{border-color:var(--paper);background:#16161d}
 button[aria-pressed="true"]{background:var(--fire);border-color:var(--fire);color:#160a04}
 /* section colour coding on Today */
-#s-today{--sec:var(--paper)}#s-now{--sec:var(--rose)}#s-gq{--sec:var(--blue)}#s-news{--sec:var(--gold)}
-#s-banners{--sec:var(--fire)}#s-events{--sec:var(--good)}#s-orbs{--sec:var(--gold)}#s-unv{--sec:var(--slate)}
+#s-today{--sec:var(--paper)}#s-now{--sec:var(--rose)}#s-news{--sec:var(--gold)}
+#s-events{--sec:var(--good)}#s-unv{--sec:var(--slate)}
 #s-today li::marker{color:var(--fire)}
 /* hero */
 .hero{position:relative;overflow:hidden;border:1px solid #33333f;padding:22px 22px 20px;
@@ -313,10 +320,9 @@ button[aria-pressed="true"]{background:var(--fire);border-color:var(--fire);colo
 .pick img,.gpick img{border:1px solid #3a3a46;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
 .role,.gpick .role{font:600 11px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--fire)}
 .chips span,.gwin .chips span{border:1px solid var(--line);background:#0f0f14;font:500 12px var(--body);letter-spacing:.02em;padding:4px 10px}
-#s-gq .chips span{border-color:rgba(127,183,255,.35)}
 .orow{padding:9px 0}
 .orow span:nth-child(2){color:var(--gold)}
-#picked{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.picked{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
 /* guild quest */
 .gwin{--sec:var(--blue)}.gwin.next{--sec:var(--violet)}
 .gwin h3{font:800 19px var(--head)}
@@ -340,28 +346,33 @@ button[aria-pressed="true"]{background:var(--fire);border-color:var(--fire);colo
 .view.today > .hero{max-width:none}
 @media (min-width:960px){
   .view.today{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .view.today > .hero,.view.today > #picked{grid-column:1/-1}
-  .view.today > #s-banners,.view.today > #s-news,.view.today > #s-events,.view.today > #s-gq{grid-column:1/-1}
+  .view.today > .hero,.view.today > .picked{grid-column:1/-1}
+  .view.today > #s-news,.view.today > .fold,.view.today > #sumlink{grid-column:1/-1}
   #banners,#news,#events{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;align-items:start}
   #banners .ban,#news .ban,#events .ban{margin:0}
   .view.today > .hero{padding:30px 34px 28px}
   .hero h1{max-width:26ch}
   .plan{max-width:620px}
 }
-/* Guild Quest: the two rule windows side by side when there is room */
-@media (min-width:720px){#gq{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 28px;align-items:start}}
+.fold{border-top:1px solid var(--line);padding-top:14px}
+.fold summary{cursor:pointer;font:800 21px/1.2 var(--head)}
+.fold summary .mute{font:500 13px var(--body);margin-left:6px}
+.fold[open] summary{margin-bottom:14px}
+#sumlink{color:var(--paper);text-decoration:none;box-shadow:inset 3px 0 0 var(--fire)}
+#sumlink .go{margin-left:auto;color:var(--fire);font-weight:700;white-space:nowrap}
 /* phone: masthead shrinks, the menu moves to a bottom bar */
 @media (max-width:720px){
   :root{--navh:52px}
   #mast{padding:0 14px;backdrop-filter:none;background:rgba(9,9,13,.97)}
+  nav#top a{letter-spacing:0}
   .hero .top .kicker{white-space:nowrap;letter-spacing:.14em}
   .hero .top{flex-wrap:wrap}
   .bt small{display:none}
   nav#top{position:fixed;left:0;right:0;bottom:0;height:58px;z-index:8;background:rgba(9,9,13,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);justify-content:space-around}
-  nav#top a{flex:1;padding:0 2px;font-size:11.5px}
+  nav#top a{flex:1 1 auto;padding:0 2px;font-size:11px}
   nav#top a[aria-current="page"]::after{top:0;bottom:auto;left:22%;right:22%;height:3px}
   .view{padding:18px 14px 84px}
-  #picked{bottom:66px}
+  .picked{bottom:66px}
   #status{bottom:68px}
   .hero{padding:18px 16px}
   .hero::after{font-size:140px}
@@ -379,7 +390,7 @@ let statusTimer=0;
 function say(t){$("status").textContent=t;clearTimeout(statusTimer);if(t)statusTimer=setTimeout(()=>{$("status").textContent=""},3500)}
 
 /* ---------- routing ---------- */
-const ROUTES=["today","guild","account","roster","senkaimon"];
+const ROUTES=["today","guild","summons","account","roster","senkaimon"];
 function route(){
   const h=location.hash.slice(1),r=ROUTES.includes(h)?h:"today";
   for(const v of ROUTES){$("v-"+v).hidden=v!==r;$("n-"+v).setAttribute("aria-current",v===r?"page":"false")}
@@ -497,7 +508,7 @@ function tile(u){
   const full=u.name+" ("+u.ver+", "+u.att+") · tier "+u.tier+(u.sm?" · you have it, SM"+u.sm+(u.res&&u.stars==="Gold"?" in gold, not resurrected yet":""):" · not in your box");
   const b=el("button","u t-"+u.tier+(u.sm?" own":""));b.title=full;b.setAttribute("aria-label",full);
   b.append(u.img?img(u.img,""):el("span","",u.name.split(" ").pop()),el("b","",u.tier),el("em","",u.sm?"SM"+u.sm:"NEW"));
-  b.onclick=()=>$("picked").textContent=full;return b;
+  b.onclick=()=>b.closest("main").querySelector(".picked").textContent=full;return b;
 }
 fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   REPORT=d;gqRender();accRender();
@@ -513,22 +524,22 @@ fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
     row.append(el("div","left",left(t.end)),body);$("now").append(row)});
   $("s-now").hidden=!$("now").children.length;
   show("s-news",d.news).forEach(n=>card(n,"news"));
+  $("evcount").textContent=(d.events||[]).length;$("unvcount").textContent=(d.unverified||[]).length;
   show("s-events",d.events).forEach(n=>card(n,"events"));
   show("s-orbs",d.orbsLeft).forEach(o=>{const r=el("div","orow"),a=el("span","",o.what);a.append(el("div","mute",o.until));r.append(a,el("span","",o.amount));$("orbsleft").append(r)});
   show("s-unv",d.unverified).forEach(t=>$("unverified").append(el("li","",t)));
-  show("s-banners",d.banners);show("s-gq",d.gq&&d.gq.team);
-  d.banners.forEach(b=>{const c=el("article","ban "+b.verdict);if(b.art)c.append(img(b.art,b.title+" banner","art"));
+  const bans=d.banners||[];$("nobanners").hidden=!!bans.length;
+  if(bans.length){  // Today keeps one line; the verdicts live on the Summons page
+    const pick=bans.filter(b=>b.verdict!=="skip"),skip=bans.length-pick.length,m=el("div");
+    m.append(el("b","",pick.length?pick.map(b=>b.title+": "+b.label).join(" · "):"Nothing worth summoning on"),el("span","mute",skip?skip+(pick.length?" other":"")+(skip>1?" banners":" banner")+" to skip":""));
+    $("sumlink").append(m,el("span","go","Summons ›"));$("sumlink").hidden=false}
+  bans.forEach(b=>{const c=el("article","ban "+b.verdict);if(b.art)c.append(img(b.art,b.title+" banner","art"));
     const p=el("div","pad"),v=el("div","vr");v.append(el("h3","",b.title),el("span","stamp",b.label));
     b.stampEl=v.lastChild;b.whyEl=el("p","",b.why);
     p.append(v,b.whyEl,el("p","mute",(b.cost?b.cost+" · ":"")+"ends "+day(b.end)+" ("+left(b.end)+")"),units(b.units));
     if(b.compare&&b.compare.length){const list=el("ul","cmp");b.compare.forEach(x=>list.append(el("li",x.status==="covered"?"mute":"",(x.fav==="favorite"?"★ ":x.fav?"☆ ":"")+x.text)));p.append(list)}
     c.append(p);$("banners").append(c)});
   heroRender();
-  [d.gq,d.gq&&d.gq.next].forEach(g=>{if(!g||!g.team)return;const box=el("div"),chips=el("div","chips");box.style.marginBottom="14px";
-  box.append(el("p","",day(g.start)+" to "+day(g.end)),chips);g.rules.forEach(r=>chips.append(el("span","",r)));
-  g.team.forEach(u=>{const r=el("div","pick"),m=el("div");m.append(el("b","",u.name),el("span","mute",u.att+" · SM"+u.sm+" · "+u.note));
-    r.append(u.img?img(u.img,u.name):el("span"),m,el("span","role",u.role));box.append(r)});
-  if(g.note){const n=el("p","mute",g.note);n.style.marginTop="8px";box.append(n)}$("gq").append(box)});
 }).catch(()=>{$("headline").textContent="The report did not load. Reload the page."});
 
 /* The report is written once in the morning. What you do on the site later (using a ticket, adding a unit)
