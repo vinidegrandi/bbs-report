@@ -1,7 +1,8 @@
 """How every unit fares in each game mode, combined into one overall rating.
 
 Guild Quest   observed damage rankings (Urahara), kit estimate where a unit never ranked
-Limit Breaker no public ranking exists, so an estimate: damage plus survival, against units of the same attribute
+Limit Breaker "stats and skills" on the site. No public ranking exists, so an estimate: damage predicted from the kit plus survival, against
+              units of the same attribute. A unit's own Guild Quest result stays out: it already has its 50% (Vini, 2026-12-21)
 Senkaimon     BBS-Simulator's Perfect / Okay / Hard lists for every stage of the ACTIVE towers (data/senkaimon_towers.json); rare picks count more
 Conquest      monthly event, shown as a note only (not in the rating)
 PvP           only for units with PvP-exclusive skills: those skills, their stats and how recent they are
@@ -104,7 +105,7 @@ def mode_scores(chars, seen, kit, percentile):
     survive = percentile({c["id"]: len({n for n, _ in skills(c) if any(k in n for k in SURVIVAL)}) for c in chars})
     lb = {}
     for element in {c["element"] for c in chars}:
-        lb.update(percentile({c["id"]: .65 * damage[c["id"]] + .35 * survive[c["id"]] for c in chars if c["element"] == element}))
+        lb.update(percentile({c["id"]: .65 * kit[c["id"]] + .35 * survive[c["id"]] for c in chars if c["element"] == element}))
     niche = {}
     for key in {(c["element"], a) for c in chars for a in c["affiliation"]}:
         group = percentile({c["id"]: damage[c["id"]] for c in chars if c["element"] == key[0] and key[1] in c["affiliation"]})
@@ -131,7 +132,7 @@ def mode_scores(chars, seen, kit, percentile):
             gq = .7 * ln_info[i]["gq"] + .3 * gq
         elif ln.unseen(c, ln_names):  # never used by Las Noches as damage dealer or support: capped, but not written off
             gq = min(gq, ln.CAP)
-        m = {"gq": round(gq), "lb": round(.7 * lb[i] + .3 * damage[i]),
+        m = {"gq": round(gq), "lb": round(.7 * lb[i] + .3 * kit[i]),
              "senkaimon": round(.5 * breadth[i] + .5 * peak[i]) if i in total else 0,
              "conquest": round(.6 * niche.get(i, 0) + .4 * damage[i])}
         if i in pvp:
