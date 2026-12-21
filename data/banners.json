@@ -4,21 +4,14 @@
   "start": "2026-12-31T07:00:00.000Z",
   "end": "2027-01-06T06:59:59.000Z",
   "price": {
-   "single": {
-    "Step 1": 0,
-    "Step 2": 15,
-    "Step 3": 20,
-    "Step 4": 25,
-    "Step 5": 25,
-    "Step 6": 25,
-    "Step 7": 25
-   },
+   "single": null,
    "multi": {
     "Step 1": 250
    },
    "multiX": {
     "Step 1": 250
-   }
+   },
+   "single_note": "unknown: the simulator's price list is not reliable here"
   },
   "guaranteed_steps": [],
   "featured": "Christmas Summons: Dancing (Selection 2) Riruka Dokugamine (The Lost Agent/Christmas version) [4]"
@@ -28,21 +21,14 @@
   "start": "2026-12-25T07:00:00.000Z",
   "end": "2026-12-31T06:59:59.000Z",
   "price": {
-   "single": {
-    "Step 1": 0,
-    "Step 2": 15,
-    "Step 3": 20,
-    "Step 4": 25,
-    "Step 5": 25,
-    "Step 6": 25,
-    "Step 7": 25
-   },
+   "single": null,
    "multi": {
     "Step 1": 250
    },
    "multiX": {
     "Step 1": 250
-   }
+   },
+   "single_note": "unknown: the simulator's price list is not reliable here"
   },
   "guaranteed_steps": [],
   "featured": "CFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 2) Hikone Ubuginu (CFYOW 2026 version) [4]"
@@ -52,21 +38,14 @@
   "start": "2026-12-25T07:00:00.000Z",
   "end": "2026-12-31T06:59:59.000Z",
   "price": {
-   "single": {
-    "Step 1": 0,
-    "Step 2": 15,
-    "Step 3": 20,
-    "Step 4": 25,
-    "Step 5": 25,
-    "Step 6": 25,
-    "Step 7": 25
-   },
+   "single": null,
    "multi": {
     "Step 1": 250
    },
    "multiX": {
     "Step 1": 250
-   }
+   },
+   "single_note": "unknown: the simulator's price list is not reliable here"
   },
   "guaranteed_steps": [],
   "featured": "Christmas Summons: Dancing (Selection 1) Ururu Tsumugiya (The Lost Agent/Christmas version) [2]"
@@ -77,20 +56,15 @@
   "end": "2026-12-25T06:59:59.000Z",
   "price": {
    "single": {
-    "Step 1": 0,
-    "Step 2": 15,
-    "Step 3": 20,
-    "Step 4": 25,
-    "Step 5": 25,
-    "Step 6": 25,
-    "Step 7": 25
+    "Step 1": 25
    },
    "multi": {
     "Step 1": 250
    },
    "multiX": {
     "Step 1": 250
-   }
+   },
+   "single_note": "from the in-game notice"
   },
   "guaranteed_steps": [],
   "featured": "CFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 1) Nnoitora Gilga (CFYOW 2026 version) [5]"
@@ -147,7 +121,8 @@
    },
    "multiX": {
     "Step 1": 10000
-   }
+   },
+   "single_note": "from the in-game notice"
   },
   "guaranteed_steps": [
    5,
@@ -186,7 +161,8 @@
    },
    "multiX": {
     "Step 1": 2800
-   }
+   },
+   "single_note": "from the in-game notice"
   },
   "guaranteed_steps": [
    4,
@@ -217,7 +193,8 @@
    },
    "multiX": {
     "Step 1": 2750
-   }
+   },
+   "single_note": "from the in-game notice"
   },
   "guaranteed_steps": [
    5
@@ -247,7 +224,8 @@
    },
    "multiX": {
     "Step 1": 2750
-   }
+   },
+   "single_note": "from the in-game notice"
   },
   "guaranteed_steps": [
    5

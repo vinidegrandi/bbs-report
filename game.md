@@ -120,6 +120,14 @@ Daily/weekly order rewards and exchange shop item lists (icons in notices, need 
 7. Refined units: stop at the first copy.
 8. Look ahead: orbs kept for the announced or expected end of month, anniversary and Calamity units.
 
+## Report rule: free pulls
+- Say a banner has a free pull only when its own in-game notice says so. BBS-Simulator's x1 price list for Selection Summons (0, 15, 20, 25) is wrong: the game charges 25 from the first pull (player, 2026-12-21). When a price is unknown, leave it out.
+- The daily "Free Brave Souls Summons" is a separate event with its own notice.
+
+## Report rule: what goes on which page (player, 2026-12-21)
+- Today shows only the briefing, what needs action, what expires soon and the news. Guild Quest teams show only on the Guild Quest page; banners and verdicts only on the Summons page (Today gets one automatic line with the banners that are not "skip"); orbs left on the Account page. Events and unverified items are folded at the bottom of Today.
+- data.json keeps the same sections: the page places them. So put anything in events that needs action soon into "today" or "expiring" too, do not repeat banner verdicts or teams in "today", "plan" or "news", and keep news to what is really new.
+
 ## Report rule: stale data
 - Game notices drop around 07:00 UTC (04:00 São Paulo). If `fetched_at_utc` in data/notices.json is earlier than today 07:10 UTC, say at the top that today's news is not included yet and give the collection time. Never write "nothing new" or "still unannounced" from stale data.
 

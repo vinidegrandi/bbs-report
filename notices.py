@@ -22,6 +22,21 @@ def text(page):
     return page.split("\nRewards\nStrategy")[0]
 
 
+def confirm_prices(notices, path=Path("data/banners.json")):
+    """x1 price of each banner as its own in-game notice states it; the notice wins over the simulator."""
+    if not path.exists():
+        return
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    banners = json.loads(path.read_text())
+    for b in banners:
+        for n in notices:
+            m = re.search(r"Spirit Orb cost: (\d+) for a x1 Summons", n["text"])
+            if m and b.get("name") and norm(b["name"]) in norm(n["text"][:300]):
+                b["price"] = {**(b.get("price") or {}), "single": {"Step 1": int(m.group(1))}, "single_note": "from the in-game notice"}
+                break
+    path.write_text(json.dumps(banners, ensure_ascii=False, indent=1))
+
+
 def main():
     pat = r"news(?:%2F|/)view(?:%3F|\?)id(?:%3D|=)(\d+)"
     ids = re.findall(pat, get(""))
@@ -43,6 +58,7 @@ def main():
     if not notices:
         raise SystemExit("no notices read")
     OUT.write_text(json.dumps({"fetched_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "notices": notices}, ensure_ascii=False, separators=(",", ":")))
+    confirm_prices(notices)
     print(len(notices), "notices")
 
 

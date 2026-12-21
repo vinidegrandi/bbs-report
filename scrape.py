@@ -22,6 +22,14 @@ def load(page, url):
     page.wait_for_timeout(3000)
     return r.status if r else None
 
+def checked_price(price):
+    """The simulator gives Selection Summons a made-up x1 price list (first pull free, then 15, 20, 25); the game charges 25 from
+    the first pull (player, 2026-12-21). So its cheap singles are dropped, and notices.py fills in the price from the game's own notice."""
+    if price and any(v < 25 for v in (price.get("single") or {}).values()):
+        return {**price, "single": None, "single_note": "unknown: the simulator's price list is not reliable here"}
+    return price
+
+
 def banners(page, base="https://bbs-simulator.com"):
     """Running character banners with step costs, taken from the data the simulator pages load."""
     out = []
@@ -39,7 +47,7 @@ def banners(page, base="https://bbs-simulator.com"):
             if d.get("end", "") < now:
                 continue
             multi = (d.get("ratesDetails") or {}).get("multi", [])
-            out.append({"name": d["name"], "start": d["start"], "end": d["end"], "price": d.get("price"),
+            out.append({"name": d["name"], "start": d["start"], "end": d["end"], "price": checked_price(d.get("price")),
                         "guaranteed_steps": [i + 1 for i, st in enumerate(multi) if any(r.get("guaranteed") for r in st)],
                         "featured": g.get("string")})
             page.wait_for_timeout(2000)
