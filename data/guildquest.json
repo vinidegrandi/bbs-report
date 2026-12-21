@@ -1,294 +1,5 @@
 [
  {
-  "id": "nBF7J",
-  "start_date": "2026-12-14T15:00:00+00:00",
-  "end_date": "2026-12-21T14:59:59+00:00",
-  "stages": [
-   {
-    "level": 3,
-    "enemies": {
-     "count": 65,
-     "max_hp": [
-      5200000,
-      7800000,
-      10400000,
-      45500000,
-      58500000,
-      71500000,
-      84500000,
-      91000000
-     ],
-     "types": [
-      "human"
-     ]
-    },
-    "additional_rules": [
-     {
-      "id": 1503,
-      "target_type": "restriction",
-      "rule_type": "restriction",
-      "rule_param": "",
-      "rule_value": 308,
-      "description": "lb_twr_link_slot_level",
-      "description_params_1": "30",
-      "description_params_2": "",
-      "content": {
-       "content_en": "Only characters with more than {level} Link Slot levels",
-       "content_fr": "Emplacements de Link[nbsp]: total de {level} minimum",
-       "content_ja": "リンクスロットレベル合計{level}以上のキャラクター限定"
-      }
-     },
-     {
-      "id": 1515,
-      "target_type": "restriction",
-      "rule_type": "restriction",
-      "rule_param": "",
-      "rule_value": 321,
-      "description": "lb_twr_potential_level",
-      "description_params_1": "10",
-      "description_params_2": "",
-      "content": {
-       "content_en": "Only characters with more than {level} Transcendence Slots levels",
-       "content_fr": "Pouvoirs latents[nbsp]: total de {level} minimum",
-       "content_ja": "潜在能力開眼スロットレベル合計{level}以上のキャラクター限定"
-      }
-     },
-     {
-      "id": 2011,
-      "target_type": "player",
-      "rule_type": "blue_damage_rate",
-      "rule_param": "",
-      "rule_value": 2000,
-      "description": "lb_twr_attack_types_rate_up",
-      "description_params_1": "blue",
-      "description_params_2": "2",
-      "content": {
-       "content_en": "{attack_types} attack damage [ffff00]x{rate}[-]",
-       "content_fr": "Attaques {attack_types}[nbsp]: dégâts [ffff00]x{rate}[-]",
-       "content_ja": "敵への{attack_types}攻撃のダメージ[ffff00]{rate}倍[-]"
-      }
-     },
-     {
-      "id": 2042,
-      "target_type": "player",
-      "rule_type": "ex_skill_damage_rate",
-      "rule_param": "",
-      "rule_value": 500,
-      "description": "lb_twr_attack_types_rate_down_sp_halp",
-      "description_params_1": "ex",
-      "description_params_2": "2",
-      "content": {
-       "content_en": "Special Move damage x[ff0000]1/2[-]",
-       "content_fr": "Attaques spéciales[nbsp]: dégâts [ff0000]x1/2[-]",
-       "content_ja": "敵への必殺技のダメージ[ff0000]1/2[-]"
-      }
-     },
-     {
-      "id": 2404,
-      "target_type": "quest",
-      "rule_type": "text_only",
-      "rule_param": "",
-      "rule_value": 0,
-      "description": "lb_twr_bad_status_effect_alert",
-      "description_params_1": "Frz",
-      "description_params_2": "",
-      "content": {
-       "content_en": "{status_effect_types}",
-       "content_fr": "Attention[nbsp]: {status_effect_types}",
-       "content_ja": "{status_effect_types}注意"
-      }
-     },
-     {
-      "id": 4007,
-      "target_type": "player",
-      "rule_type": "killer_damage_rate",
-      "rule_param": "human",
-      "rule_value": 5000,
-      "description": "",
-      "description_params_1": "",
-      "description_params_2": "",
-      "content": {
-       "content_en": "",
-       "content_fr": "",
-       "content_ja": ""
-      }
-     },
-     {
-      "id": 4031,
-      "target_type": "player",
-      "rule_type": "red_damage_rate",
-      "rule_param": "",
-      "rule_value": 500,
-      "description": "lb_twr_enemy_invalidate_red_rate_down__halp",
-      "description_params_1": "",
-      "description_params_2": "",
-      "content": {
-       "content_en": "Melee attack resistance & melee damage halved",
-       "content_fr": "Attaques rouges[nbsp]: résistance et dégâts [ff0000]x1/2[-]",
-       "content_ja": "敵への赤攻撃の無効&ダメージ[ff0000]1/2[-]"
-      }
-     }
-    ],
-    "start_date": "2026-12-14T15:00:00+00:00",
-    "end_date": "2026-12-17T14:59:59+00:00",
-    "extra_enemies": {
-     "count": 6,
-     "max_hp": [
-      290000000,
-      319000000,
-      348000000,
-      377000000
-     ],
-     "types": [
-      "human"
-     ]
-    }
-   },
-   {
-    "level": 3,
-    "enemies": {
-     "count": 65,
-     "max_hp": [
-      5200000,
-      7800000,
-      10400000,
-      45500000,
-      58500000,
-      71500000,
-      84500000,
-      91000000
-     ],
-     "types": [
-      "human",
-      "quincy"
-     ]
-    },
-    "additional_rules": [
-     {
-      "id": 1503,
-      "target_type": "restriction",
-      "rule_type": "restriction",
-      "rule_param": "",
-      "rule_value": 308,
-      "description": "lb_twr_link_slot_level",
-      "description_params_1": "30",
-      "description_params_2": "",
-      "content": {
-       "content_en": "Only characters with more than {level} Link Slot levels",
-       "content_fr": "Emplacements de Link[nbsp]: total de {level} minimum",
-       "content_ja": "リンクスロットレベル合計{level}以上のキャラクター限定"
-      }
-     },
-     {
-      "id": 1515,
-      "target_type": "restriction",
-      "rule_type": "restriction",
-      "rule_param": "",
-      "rule_value": 321,
-      "description": "lb_twr_potential_level",
-      "description_params_1": "10",
-      "description_params_2": "",
-      "content": {
-       "content_en": "Only characters with more than {level} Transcendence Slots levels",
-       "content_fr": "Pouvoirs latents[nbsp]: total de {level} minimum",
-       "content_ja": "潜在能力開眼スロットレベル合計{level}以上のキャラクター限定"
-      }
-     },
-     {
-      "id": 2001,
-      "target_type": "player",
-      "rule_type": "red_damage_rate",
-      "rule_param": "",
-      "rule_value": 2000,
-      "description": "lb_twr_attack_types_rate_up",
-      "description_params_1": "red",
-      "description_params_2": "2",
-      "content": {
-       "content_en": "{attack_types} attack damage [ffff00]x{rate}[-]",
-       "content_fr": "Attaques {attack_types}[nbsp]: dégâts [ffff00]x{rate}[-]",
-       "content_ja": "敵への{attack_types}攻撃のダメージ[ffff00]{rate}倍[-]"
-      }
-     },
-     {
-      "id": 2042,
-      "target_type": "player",
-      "rule_type": "ex_skill_damage_rate",
-      "rule_param": "",
-      "rule_value": 500,
-      "description": "lb_twr_attack_types_rate_down_sp_halp",
-      "description_params_1": "ex",
-      "description_params_2": "2",
-      "content": {
-       "content_en": "Special Move damage x[ff0000]1/2[-]",
-       "content_fr": "Attaques spéciales[nbsp]: dégâts [ff0000]x1/2[-]",
-       "content_ja": "敵への必殺技のダメージ[ff0000]1/2[-]"
-      }
-     },
-     {
-      "id": 2406,
-      "target_type": "quest",
-      "rule_type": "text_only",
-      "rule_param": "",
-      "rule_value": 0,
-      "description": "lb_twr_bad_status_effect_alert",
-      "description_params_1": "Wek",
-      "description_params_2": "",
-      "content": {
-       "content_en": "{status_effect_types}",
-       "content_fr": "Attention[nbsp]: {status_effect_types}",
-       "content_ja": "{status_effect_types}注意"
-      }
-     },
-     {
-      "id": 4017,
-      "target_type": "player",
-      "rule_type": "killer_damage_rate",
-      "rule_param": "quincy",
-      "rule_value": 5000,
-      "description": "",
-      "description_params_1": "",
-      "description_params_2": "",
-      "content": {
-       "content_en": "",
-       "content_fr": "",
-       "content_ja": ""
-      }
-     },
-     {
-      "id": 4030,
-      "target_type": "player",
-      "rule_type": "blue_damage_rate",
-      "rule_param": "",
-      "rule_value": 500,
-      "description": "lb_twr_enemy_invalidate_blue_rate_down_halp",
-      "description_params_1": "",
-      "description_params_2": "",
-      "content": {
-       "content_en": "Ranged attack resistance & ranged damage halved",
-       "content_fr": "Attaques bleues[nbsp]: résistance et dégâts [ff0000]x1/2[-]",
-       "content_ja": "敵への青攻撃の無効&ダメージ[ff0000]1/2[-]"
-      }
-     }
-    ],
-    "start_date": "2026-12-17T15:00:00+00:00",
-    "end_date": "2026-12-20T14:59:59+00:00",
-    "extra_enemies": {
-     "count": 6,
-     "max_hp": [
-      230000000,
-      253000000,
-      276000000,
-      299000000
-     ],
-     "types": [
-      "human",
-      "quincy"
-     ]
-    }
-   }
-  ]
- },
- {
   "id": "nBF7Q",
   "start_date": "2026-12-21T15:00:00+00:00",
   "end_date": "2026-12-28T14:59:59+00:00",
@@ -570,6 +281,293 @@
      ],
      "types": [
       "soul_reaper"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "nBF7X",
+  "start_date": "2026-12-28T15:00:00+00:00",
+  "end_date": "2027-01-04T14:59:59+00:00",
+  "stages": [
+   {
+    "level": 3,
+    "enemies": {
+     "count": 65,
+     "max_hp": [
+      4000000,
+      6000000,
+      8000000,
+      45500000,
+      58500000,
+      71500000,
+      84500000,
+      91000000
+     ],
+     "types": [
+      "quincy"
+     ]
+    },
+    "additional_rules": [
+     {
+      "id": 1503,
+      "target_type": "restriction",
+      "rule_type": "restriction",
+      "rule_param": "",
+      "rule_value": 308,
+      "description": "lb_twr_link_slot_level",
+      "description_params_1": "30",
+      "description_params_2": "",
+      "content": {
+       "content_en": "Only characters with more than {level} Link Slot levels",
+       "content_fr": "Emplacements de Link[nbsp]: total de {level} minimum",
+       "content_ja": "リンクスロットレベル合計{level}以上のキャラクター限定"
+      }
+     },
+     {
+      "id": 1515,
+      "target_type": "restriction",
+      "rule_type": "restriction",
+      "rule_param": "",
+      "rule_value": 321,
+      "description": "lb_twr_potential_level",
+      "description_params_1": "10",
+      "description_params_2": "",
+      "content": {
+       "content_en": "Only characters with more than {level} Transcendence Slots levels",
+       "content_fr": "Pouvoirs latents[nbsp]: total de {level} minimum",
+       "content_ja": "潜在能力開眼スロットレベル合計{level}以上のキャラクター限定"
+      }
+     },
+     {
+      "id": 2011,
+      "target_type": "player",
+      "rule_type": "blue_damage_rate",
+      "rule_param": "",
+      "rule_value": 2000,
+      "description": "lb_twr_attack_types_rate_up",
+      "description_params_1": "blue",
+      "description_params_2": "2",
+      "content": {
+       "content_en": "{attack_types} attack damage [ffff00]x{rate}[-]",
+       "content_fr": "Attaques {attack_types}[nbsp]: dégâts [ffff00]x{rate}[-]",
+       "content_ja": "敵への{attack_types}攻撃のダメージ[ffff00]{rate}倍[-]"
+      }
+     },
+     {
+      "id": 2042,
+      "target_type": "player",
+      "rule_type": "ex_skill_damage_rate",
+      "rule_param": "",
+      "rule_value": 500,
+      "description": "lb_twr_attack_types_rate_down_sp_halp",
+      "description_params_1": "ex",
+      "description_params_2": "2",
+      "content": {
+       "content_en": "Special Move damage x[ff0000]1/2[-]",
+       "content_fr": "Attaques spéciales[nbsp]: dégâts [ff0000]x1/2[-]",
+       "content_ja": "敵への必殺技のダメージ[ff0000]1/2[-]"
+      }
+     },
+     {
+      "id": 2406,
+      "target_type": "quest",
+      "rule_type": "text_only",
+      "rule_param": "",
+      "rule_value": 0,
+      "description": "lb_twr_bad_status_effect_alert",
+      "description_params_1": "Wek",
+      "description_params_2": "",
+      "content": {
+       "content_en": "{status_effect_types}",
+       "content_fr": "Attention[nbsp]: {status_effect_types}",
+       "content_ja": "{status_effect_types}注意"
+      }
+     },
+     {
+      "id": 4018,
+      "target_type": "player",
+      "rule_type": "killer_damage_rate",
+      "rule_param": "stern_ritter",
+      "rule_value": 5000,
+      "description": "",
+      "description_params_1": "",
+      "description_params_2": "",
+      "content": {
+       "content_en": "",
+       "content_fr": "",
+       "content_ja": ""
+      }
+     },
+     {
+      "id": 4031,
+      "target_type": "player",
+      "rule_type": "red_damage_rate",
+      "rule_param": "",
+      "rule_value": 500,
+      "description": "lb_twr_enemy_invalidate_red_rate_down__halp",
+      "description_params_1": "",
+      "description_params_2": "",
+      "content": {
+       "content_en": "Melee attack resistance & melee damage halved",
+       "content_fr": "Attaques rouges[nbsp]: résistance et dégâts [ff0000]x1/2[-]",
+       "content_ja": "敵への赤攻撃の無効&ダメージ[ff0000]1/2[-]"
+      }
+     }
+    ],
+    "start_date": "2026-12-28T15:00:00+00:00",
+    "end_date": "2026-12-31T14:59:59+00:00",
+    "extra_enemies": {
+     "count": 6,
+     "max_hp": [
+      220000000,
+      242000000,
+      264000000,
+      286000000
+     ],
+     "types": [
+      "quincy"
+     ]
+    }
+   },
+   {
+    "level": 3,
+    "enemies": {
+     "count": 65,
+     "max_hp": [
+      5200000,
+      7800000,
+      10400000,
+      45500000,
+      58500000,
+      71500000,
+      84500000,
+      91000000
+     ],
+     "types": [
+      "neutral"
+     ]
+    },
+    "additional_rules": [
+     {
+      "id": 1503,
+      "target_type": "restriction",
+      "rule_type": "restriction",
+      "rule_param": "",
+      "rule_value": 308,
+      "description": "lb_twr_link_slot_level",
+      "description_params_1": "30",
+      "description_params_2": "",
+      "content": {
+       "content_en": "Only characters with more than {level} Link Slot levels",
+       "content_fr": "Emplacements de Link[nbsp]: total de {level} minimum",
+       "content_ja": "リンクスロットレベル合計{level}以上のキャラクター限定"
+      }
+     },
+     {
+      "id": 1515,
+      "target_type": "restriction",
+      "rule_type": "restriction",
+      "rule_param": "",
+      "rule_value": 321,
+      "description": "lb_twr_potential_level",
+      "description_params_1": "10",
+      "description_params_2": "",
+      "content": {
+       "content_en": "Only characters with more than {level} Transcendence Slots levels",
+       "content_fr": "Pouvoirs latents[nbsp]: total de {level} minimum",
+       "content_ja": "潜在能力開眼スロットレベル合計{level}以上のキャラクター限定"
+      }
+     },
+     {
+      "id": 2011,
+      "target_type": "player",
+      "rule_type": "blue_damage_rate",
+      "rule_param": "",
+      "rule_value": 2000,
+      "description": "lb_twr_attack_types_rate_up",
+      "description_params_1": "blue",
+      "description_params_2": "2",
+      "content": {
+       "content_en": "{attack_types} attack damage [ffff00]x{rate}[-]",
+       "content_fr": "Attaques {attack_types}[nbsp]: dégâts [ffff00]x{rate}[-]",
+       "content_ja": "敵への{attack_types}攻撃のダメージ[ffff00]{rate}倍[-]"
+      }
+     },
+     {
+      "id": 2042,
+      "target_type": "player",
+      "rule_type": "ex_skill_damage_rate",
+      "rule_param": "",
+      "rule_value": 500,
+      "description": "lb_twr_attack_types_rate_down_sp_halp",
+      "description_params_1": "ex",
+      "description_params_2": "2",
+      "content": {
+       "content_en": "Special Move damage x[ff0000]1/2[-]",
+       "content_fr": "Attaques spéciales[nbsp]: dégâts [ff0000]x1/2[-]",
+       "content_ja": "敵への必殺技のダメージ[ff0000]1/2[-]"
+      }
+     },
+     {
+      "id": 2404,
+      "target_type": "quest",
+      "rule_type": "text_only",
+      "rule_param": "",
+      "rule_value": 0,
+      "description": "lb_twr_bad_status_effect_alert",
+      "description_params_1": "Frz",
+      "description_params_2": "",
+      "content": {
+       "content_en": "{status_effect_types}",
+       "content_fr": "Attention[nbsp]: {status_effect_types}",
+       "content_ja": "{status_effect_types}注意"
+      }
+     },
+     {
+      "id": 4006,
+      "target_type": "player",
+      "rule_type": "killer_damage_rate",
+      "rule_param": "neutral",
+      "rule_value": 5000,
+      "description": "",
+      "description_params_1": "",
+      "description_params_2": "",
+      "content": {
+       "content_en": "",
+       "content_fr": "",
+       "content_ja": ""
+      }
+     },
+     {
+      "id": 4031,
+      "target_type": "player",
+      "rule_type": "red_damage_rate",
+      "rule_param": "",
+      "rule_value": 500,
+      "description": "lb_twr_enemy_invalidate_red_rate_down__halp",
+      "description_params_1": "",
+      "description_params_2": "",
+      "content": {
+       "content_en": "Melee attack resistance & melee damage halved",
+       "content_fr": "Attaques rouges[nbsp]: résistance et dégâts [ff0000]x1/2[-]",
+       "content_ja": "敵への赤攻撃の無効&ダメージ[ff0000]1/2[-]"
+      }
+     }
+    ],
+    "start_date": "2026-12-31T15:00:00+00:00",
+    "end_date": "2027-01-03T14:59:59+00:00",
+    "extra_enemies": {
+     "count": 6,
+     "max_hp": [
+      240000000,
+      264000000,
+      288000000,
+      312000000
+     ],
+     "types": [
+      "neutral"
      ]
     }
    }
