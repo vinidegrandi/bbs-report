@@ -10,7 +10,9 @@ from playwright.sync_api import sync_playwright
 BASE = "https://bbs-simulator.com"
 OUT = Path("data/senkaimon_rank.json")
 CHARS = Path("data/bbs_characters.json")
+TOWERS = Path("data/senkaimon_towers.json")
 LIMIT_SECONDS = 30 * 60
+WEEK = 5 * 86400  # the job runs weekly; five days leaves room for an early start
 
 
 def number(url):
@@ -45,21 +47,27 @@ def main():
 
         page.goto(BASE + "/", wait_until="domcontentloaded", timeout=120000)
         page.wait_for_timeout(8000)
-        if not CHARS.exists():
+        known = json.loads(CHARS.read_text()) if CHARS.exists() else {}
+        if time.time() - known.get("fetched", 0) > WEEK:  # new units need their portrait numbers here to get Senkaimon picks
             try:
                 with page.expect_response(lambda r: "api.bbs-simulator.com/characters" in r.url and r.request.method == "POST", timeout=90000) as info:
                     page.eval_on_selector("a[href='/characters']", "a => a.click()")
-                CHARS.write_text(json.dumps({"url": info.value.url, "data": info.value.json()["data"]}, ensure_ascii=False, separators=(",", ":")))
+                data = info.value.json()["data"]
+                if len(data) >= len(known.get("data", [])):  # never swap a full list for a partial one
+                    CHARS.write_text(json.dumps({"fetched": int(started), "url": info.value.url, "data": data}, ensure_ascii=False, separators=(",", ":")))
                 page.wait_for_timeout(3000)
             except Exception as e:
                 print("characters:", str(e)[:200])
         listed = menu("/senkaimon", "/senkaimon/list")
         wanted = [(kind, q) for kind in ("Quests", "Main", "Extra Floors") for q in listed.get(kind, [])]
+        towers = json.loads(TOWERS.read_text()) if TOWERS.exists() else {}
+        active = {t["id"] for t in towers.get("permanent", []) + towers.get("limited", [])}
+        wanted.sort(key=lambda kq: str(kq[1]["id"]) not in active)  # open towers first, in case time runs out
         failures = 0
         for kind, q in wanted:
             key = str(q["id"])
             old = store["quests"].get(key, {})
-            if time.time() - old.get("fetched", 0) < 35 * 86400 and all("rewards" in f for f in old.get("floors", [])):  # towers gain stages now and then
+            if time.time() - old.get("fetched", 0) < (WEEK if key in active else 35 * 86400) and all("rewards" in f for f in old.get("floors", [])):  # open towers gain stages weekly
                 continue
             if time.time() - started > LIMIT_SECONDS or failures >= 6:
                 break
@@ -74,6 +82,8 @@ def main():
                                    "rewards": [reward(r) for r in f.get("rewards", []) if isinstance(r, dict)],
                                    **{g: [number(c.get("image")) for c in f["list"].get(g, []) if isinstance(c, dict)]
                                       for g in ("perfect", "okay", "hard")}})
+                if len(floors) < len(old.get("floors", [])):
+                    raise ValueError(f"only {len(floors)} of {len(old['floors'])} stages came back")
                 store["quests"][key] = {"fetched": int(started), "name": d.get("name"), "kind": kind, "floors": floors}
                 OUT.write_text(json.dumps(store, ensure_ascii=False, separators=(",", ":")))
                 failures = 0
