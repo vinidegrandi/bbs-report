@@ -225,39 +225,6 @@
   "featured": "Thousand-Year Blood War Summons: Refined 3 Ichigo Kurosaki (Thousand-Year Blood War: Refined version 5) [5],Shunsui Kyoraku (Thousand-Year Blood War 2026 version) [1],Giselle Gewelle (Santa Society version) [2],Yoruichi Shihoin (2025 Swimsuit version) [4],Äs Nödt (Thousand-Year Blood War 2025 version) [4],Robert Accutrone (Thousand-Year Blood War 2024 version) [1]"
  },
  {
-  "name": "Virtuous Summons: Thousand-Year Blood War",
-  "start": "2026-12-07T07:00:00.000Z",
-  "end": "2026-12-21T06:59:59.000Z",
-  "price": {
-   "single": {
-    "Step 1": 25
-   },
-   "multi": {
-    "Step 1": 150,
-    "Step 2": 200,
-    "Step 12": 250,
-    "Step 13": 250,
-    "Step 10": 200,
-    "Step 11": 250,
-    "Step 4": 250,
-    "Step 3": 250,
-    "Step 6": 200,
-    "Step 7": 250,
-    "Step 8": 250,
-    "Step 9": 150,
-    "Step 5": 150
-   },
-   "multiX": {
-    "Step 1": 2800
-   }
-  },
-  "guaranteed_steps": [
-   4,
-   8
-  ],
-  "featured": "Virtuous Summons: Thousand-Year Blood War Rukia Kuchiki (Thousand-Year Blood War 2026 version) [3],Byakuya Kuchiki (Thousand-Year Blood War 2026 version) [1],Ikkaku Madarame (Thousand-Year Blood War 2026 version) [5],Ganju Shiba (Thousand-Year Blood War 2025 version) [2],Askin Nakk Le Vaar (Magic Society version) [1],Riruka Dokugamine (Japanese Parasol version) [2],Oh-Etsu Nimaiya (Thousand-Year Blood War 2024 version) [4],Yumichika Ayasegawa (Thousand-Year Blood War 2024 version) [5],Senjumaru Shutara  (Thousand-Year Blood War 2023 version) [4]"
- },
- {
   "name": "The Calamity Tie-In Project Summons: Round 2 Redux",
   "start": "2026-12-04T07:00:00.000Z",
   "end": "2027-01-03T06:59:59.000Z",
