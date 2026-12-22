@@ -121,7 +121,8 @@
    },
    "multiX": {
     "Step 1": 10000
-   }
+   },
+   "single_note": "from the in-game notice"
   },
   "guaranteed_steps": [
    5,
