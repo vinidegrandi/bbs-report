@@ -21,14 +21,16 @@
   "start": "2026-12-25T07:00:00.000Z",
   "end": "2026-12-31T06:59:59.000Z",
   "price": {
-   "single": null,
+   "single": {
+    "Step 1": 25
+   },
    "multi": {
     "Step 1": 250
    },
    "multiX": {
     "Step 1": 250
    },
-   "single_note": "unknown: the simulator's price list is not reliable here"
+   "single_note": "from the in-game notice"
   },
   "guaranteed_steps": [],
   "featured": "CFYOW Summons: The Alternate Rebirth, New Phase 1 (Selection 2) Hikone Ubuginu (CFYOW 2026 version) [4]"
@@ -38,14 +40,16 @@
   "start": "2026-12-25T07:00:00.000Z",
   "end": "2026-12-31T06:59:59.000Z",
   "price": {
-   "single": null,
+   "single": {
+    "Step 1": 25
+   },
    "multi": {
     "Step 1": 250
    },
    "multiX": {
     "Step 1": 250
    },
-   "single_note": "unknown: the simulator's price list is not reliable here"
+   "single_note": "from the in-game notice"
   },
   "guaranteed_steps": [],
   "featured": "Christmas Summons: Dancing (Selection 1) Ururu Tsumugiya (The Lost Agent/Christmas version) [2]"
